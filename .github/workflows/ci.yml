@@ -1,0 +1,56 @@
+name: Stream Wallet CI
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main, feature/recurring-payments-preparation]
+
+permissions:
+  contents: read
+
+jobs:
+  validate-scheduled-payments:
+    name: Validate scheduled payments page
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Validate page structure and embedded JavaScript
+        run: |
+          node <<'NODE'
+          const fs = require('node:fs');
+          const vm = require('node:vm');
+          const file = 'scheduled-payments.html';
+          if (!fs.existsSync(file)) {
+            console.error(`Missing required file: ${file}`);
+            process.exit(1);
+          }
+          const html = fs.readFileSync(file, 'utf8');
+          for (const tag of ['<!doctype html>', '<html', '<head>', '<body>', '</html>', '</head>', '</body>']) {
+            if (!html.toLowerCase().includes(tag)) {
+              console.error(`Missing HTML marker: ${tag}`);
+              process.exit(1);
+            }
+          }
+          const scripts = [...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)];
+          if (!scripts.length) {
+            console.error('No embedded JavaScript block found.');
+            process.exit(1);
+          }
+          for (const [index, match] of scripts.entries()) {
+            try {
+              new vm.Script(match[1], { filename: `${file}:script-${index + 1}` });
+            } catch (error) {
+              console.error(error);
+              process.exit(1);
+            }
+          }
+          console.log('Scheduled payments HTML markers and embedded JavaScript syntax are valid.');
+          NODE
