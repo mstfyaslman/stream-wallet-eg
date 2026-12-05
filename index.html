@@ -82,33 +82,26 @@ dialog::backdrop,.modal-backdrop,.popup-backdrop{background:rgba(5,10,20,.94)!im
 </div>
 </div>
 
-<div class="section" id="economy-news-entry"><div class="card"><b>📊 اقتصاد وأعمال وأسواق المال</b><p>تابع الأخبار الاقتصادية من مصادر صحفية موثوقة، ومؤشرات البورصة المصرية والعالمية وأسعار العملات المرجعية مع وقت التحديث ومصدر البيانات.</p><a class="btn" href="/economy.html">فتح غرفة الأخبار والأسواق</a></div></div>
-
-<div class="section" id="stream-store-entry"><div class="card"><b>🛍️ متجر ستريم للأجهزة والتسوق</b><p>اطلب الهواتف والكمبيوتر والأجهزة من الشركات والفروع والموردين بعد التحقق. تنفذ التحصيل والتسوية جهة مصرفية أو مقدم دفع معتمد بعد التعاقد والموافقات.</p><a class="btn" href="/store.html">فتح متجر ستريم · 7 لغات</a></div></div>
-
-<div class="section" id="stream-services-entry">
-<div class="card">
-<b>📱 خدمات الشحن والدفع</b>
-<p>شحن رصيد Vodafone وOrange وe& وWE، باقات الإنترنت والمكالمات، كروت الشحن، المحافظ الإلكترونية ووسائل الدفع الأخرى. حالة كل خدمة موضحة بوضوح.</p>
-<a class="btn" href="/services/">عرض خدمات Stream Wallet</a>
+<section class="section" id="portal-directory-entry">
+<div class="card directory-card">
+<div class="directory-heading"><div><b>🌐 دليل المواقع والخدمات — كل قسم في مكانه</b><p>تم تجميع روابط المواقع في أدلة مختصرة لتقليل ازدحام الصفحة. الصفحات الأصلية والخدمات الحالية محفوظة.</p></div><a class="btn" href="/portal-directory.html">فتح دليل المواقع الكامل</a></div>
+<div class="directory-shortcuts">
+<a href="/portal-directory.html#social">📱 التواصل الاجتماعي</a>
+<a href="/portal-directory.html#entertainment">🎬 الترفيه والإعلام</a>
+<a href="/portal-directory.html#shopping">🛍️ التسوق والخدمات</a>
+<a href="/portal-directory.html#payments">💳 الدفع والمحافظ</a>
+<a href="/portal-directory.html#government">🏛️ الحكومة والوزارات</a>
+<a href="/portal-directory.html#economy">📊 الاقتصاد والأسواق</a>
 </div>
 </div>
-
-<div class="section" id="government-services-entry">
-<div class="card">
-<b>🏛️ الخدمات الحكومية المصرية</b>
-<p>ابحث عن خدمات الوزارات والجهات الحكومية، وانتقل إلى البوابة الرسمية لإتمام الطلب والسداد إذا كانت الخدمة تدعم ذلك. الدفع من رصيد ستريم يتطلب تكاملًا رسميًا معتمدًا.</p>
-<a class="btn" href="/government-services.html">بحث الخدمات الحكومية</a>
-</div>
-</div>
-
-<div class="section" id="national-services-travel-entry">
-<div class="card">
-<b>🇪🇬 دليل الوزارات والتأمينات والسفر</b>
-<p>دليل موسع للجهات الحكومية والتأمينات والمعاشات والهجرة والجوازات والطيران والمطارات والبواخر وشركات السياحة المرخصة، مع روابط الجهات الرسمية.</p>
-<a class="btn" href="/national-services-travel.html">فتح الدليل الشامل</a>
-</div>
-</div>
+</section>
+<style>
+.directory-card{padding:12px}
+.directory-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.directory-heading p{color:var(--muted);font-size:10px;margin-top:2px}
+.directory-shortcuts{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:6px;margin-top:10px}
+.directory-shortcuts a{display:block;text-align:center;padding:7px 6px;border:1px solid var(--border);border-radius:9px;background:#0a1428;color:var(--text);text-decoration:none;font-size:10px}
+</style>
 
 <div class="section" id="pay">
 <h3>💳 دفع عبر المحفظة</h3>
