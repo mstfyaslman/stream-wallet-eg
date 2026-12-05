@@ -55,6 +55,11 @@ details.sw-compact-group>summary:after{content:'＋';color:#9fb0d0;font-size:15p
 details.sw-compact-group[open]>summary:after{content:'−'}
 details.sw-compact-group>.section{width:100%;margin:0;padding:0 10px 12px}
 details.sw-compact-group .section{scroll-margin-top:55px}
+
+/* Economy dashboard quick access — additive only */
+.sw-economy-entry{width:min(1280px,94%);margin:12px auto;padding:13px;border:1px solid #31466f;border-radius:15px;background:linear-gradient(125deg,#0b1830,#111d36 68%,#28121d);display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center}
+.sw-economy-entry h2{font-size:16px;margin:0 0 3px;color:#f2f6ff}.sw-economy-entry p{font-size:11px;color:#aebfdd;margin:0 0 7px}.sw-economy-tags{display:flex;gap:6px;flex-wrap:wrap}.sw-economy-tags span{font-size:10px;padding:3px 8px;border:1px solid #34496d;border-radius:20px;color:#d4e2fa;background:#0a1428}.sw-economy-link{display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;text-decoration:none;background:#173a68;color:#fff;border:1px solid #416a9c;border-radius:10px;padding:9px 13px;font-size:11px;font-weight:800}
+@media(max-width:600px){.sw-economy-entry{grid-template-columns:1fr}.sw-economy-link{width:100%}}
 </style>
 <link rel="manifest" href="/manifest.json"><meta name="theme-color" content="#0b1830"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Stream Wallet"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"></head>
 <body>
@@ -91,6 +96,10 @@ details.sw-compact-group .section{scroll-margin-top:55px}
 <div class="stat"><b>24/7</b> دفع فوري</div>
 </div>
 </div>
+
+<section class="sw-economy-entry" id="economy-live-entry" aria-label="أخبار الاقتصاد وأسواق المال">
+<div><h2>📊 أخبار المال والاقتصاد وأسواق العملات</h2><p>تابع أخبار الاقتصاد والشركات والبنوك، أسعار العملات مقابل الجنيه، البورصة المصرية والمؤشرات العالمية والذهب والنفط.</p><div class="sw-economy-tags"><span>أخبار المال والأعمال</span><span>الدولار والعملات</span><span>EGX30 والأسهم</span><span>الذهب والنفط</span><span>تاريخ ووقت التحديث</span></div></div>
+<a class="sw-economy-link" href="/economy.html">فتح غرفة الأخبار والأسواق ←</a></section>
 
 <div class="section" id="sites-directory-entry"><div class="card"><b>🗂️ دليل المواقع والخدمات الموحد</b><p>التواصل الاجتماعي والترفيه والموسيقى والوزارات والخدمات الحكومية والدفع والمحافظ، كل مجموعة في مكان واحد مع بحث سريع.</p><a class="btn" href="/sites-directory.html">فتح دليل المواقع المصنّف</a></div></div>
 
