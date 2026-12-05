@@ -24,7 +24,7 @@ footer{text-align:center;color:#8194b6;padding:20px;font-size:12px}
 <header><strong>محفظة ستريم | Stream Wallet</strong><nav><a href="/">الرئيسية</a>　<a href="/payment-plans.html">خطط الدفع</a>　<a href="/wallet.html">المحفظة</a></nav></header>
 <main>
 <section class="panel"><h1>المدفوعات والاشتراكات المجدولة</h1><p class="muted">جهّز تفاصيل الدفع المتكرر، وحدد وسيلة الدفع المناسبة لكل التزام. يمكنك إعداد اشتراكات وتجديدات وأقساط ومستحقات دورية.</p>
-<div class="notice"><b>وضع التجهيز فقط — لا توجد خصومات أو تحويلات تلقائية مفعّلة.</b><br>هذه الصفحة لا تحفظ الطلب ولا ترسل معاملة مالية. يلزم ربط خادم آمن، ومزود دفع معتمد، وموافقة العميل الصريحة قبل أي خصم فعلي.</div></section>
+<div class="notice"><b>وضع التجهيز فقط — لا توجد خصومات أو تحويلات تلقائية مفعّلة.</b><br>هذه الصفحة لا تحفظ الطلب ولا ترسل معاملة مالية. يلزم ربط خادم آمن ومزود دفع معتمد. والخصم من رصيد الشريحة يتطلب اتفاقًا وتكاملًا مباشرًا مع مشغل الاتصالات، مع موافقة العميل الصريحة قبل أي خصم فعلي.</div></section>
 <form id="scheduleForm" class="panel">
 <h2>تفاصيل الجدولة</h2>
 <div class="grid">
@@ -39,6 +39,11 @@ footer{text-align:center;color:#8194b6;padding:20px;font-size:12px}
 <div class="methods">
 <div class="method"><label><input type="radio" name="method" value="Visa / Mastercard" required> Visa / Mastercard</label><small class="muted">عبر رمز دفع محفوظ لدى مزود معتمد؛ لا تدخل بيانات البطاقة هنا.</small></div>
 <div class="method"><label><input type="radio" name="method" value="رصيد Stream Wallet"> رصيد Stream Wallet</label><small class="muted">يتطلب رصيدًا فعليًا ودفتر معاملات موثقًا وتفويض خصم.</small></div>
+<div class="method"><label><input type="radio" name="method" value="محفظة إلكترونية خارجية"> محفظة إلكترونية خارجية</label><small class="muted">مثل Vodafone Cash أو المحافظ البنكية؛ عبر مزود دفع متكامل ومعتمد.</small></div>
+<div class="method"><label><input type="radio" name="method" value="رصيد شريحة Vodafone"> رصيد شريحة Vodafone</label><small class="muted">خصم من رصيد الخط عبر خدمة فوترة المشغل المباشرة، إذا كانت متاحة بعقد معتمد.</small></div>
+<div class="method"><label><input type="radio" name="method" value="رصيد شريحة Orange"> رصيد شريحة Orange</label><small class="muted">خصم من رصيد الخط عبر خدمة فوترة المشغل المباشرة، إذا كانت متاحة بعقد معتمد.</small></div>
+<div class="method"><label><input type="radio" name="method" value="رصيد شريحة e&amp;"> رصيد شريحة e&amp;</label><small class="muted">خصم من رصيد الخط عبر خدمة فوترة المشغل المباشرة، إذا كانت متاحة بعقد معتمد.</small></div>
+<div class="method"><label><input type="radio" name="method" value="رصيد شريحة WE"> رصيد شريحة WE</label><small class="muted">خصم من رصيد الخط عبر خدمة فوترة المشغل المباشرة، إذا كانت متاحة بعقد معتمد.</small></div>
 <div class="method"><label><input type="radio" name="method" value="بنك أو مزود دفع آخر"> بنك أو مزود دفع آخر</label><small class="muted">بحسب التكامل والعقد المتاحين.</small></div>
 </div>
 <label style="margin-top:14px"><input id="consent" type="checkbox" style="width:auto;vertical-align:middle" required> أقر أنني أطلب إعداد هذا الجدول، وأفهم أن هذه الصفحة لا تمنح تفويض خصم ولا تنفذ أي عملية مالية.</label>
