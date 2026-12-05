@@ -62,4 +62,4 @@ $("decryptFile").onclick=async()=>{try{const f=$("cryptoFile").files[0],p=$("cry
 $("buildReport").onclick=()=>{$("report").value=["MyMusic AI Repair Center","Receiver: "+$("receiverModel").value,"Board: "+$("receiverBoard").value,"Receiver task: "+$("receiverTask").value,"Receiver status: "+$("receiverState").textContent,"Phone: "+$("phoneModel").value,"Android: "+$("androidVersion").value,"Phone task: "+$("phoneTask").value,"Phone status: "+$("phoneState").textContent,"Paid service: "+$("serverType").value,"Provider: "+$("providerName").value,"Expiry: "+$("expiryDate").value,"ملاحظة: لم يتم إرسال بيانات الاشتراك أو تنفيذ تحديثات."].join("\n")};
 $("copyReport").onclick=async()=>{try{await navigator.clipboard.writeText($("report").value);say("report","تم نسخ التقرير.")}catch(e){$("report").select();say("report","حدد النص وانسخه يدويًا.")}};
 })();
-</script></body></html>
+</script><script src="/chatgpt-assistant.js" defer></script></body></html>
