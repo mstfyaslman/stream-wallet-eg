@@ -39,3 +39,10 @@ Firmware writing must remain disabled until the exact hardware model and board r
 ## Current limitations
 
 This branch does not include a signed native Bridge installer, vendor-specific receiver protocol drivers, firmware flashing, or automatic subscription activation. The API endpoint cannot become active until the Cloudflare secret is configured and the branch is deployed. A GitHub pull request alone does not publish the feature to the live website.
+
+
+## General ChatGPT site assistant
+
+The reusable floating assistant is implemented in `/chatgpt-assistant.js` and loaded by the main wallet, services, AI lab, and repair pages. It calls the same server-only `/api/openai` endpoint. The browser does not receive the API secret. The widget is a text assistant; it does not scan the server, remove malware, or execute GitHub/Cloudflare administration actions.
+
+After the branch is deployed, configure the `OPENAI_API_KEY` encrypted Secret in the Cloudflare Pages project that serves this domain, then redeploy. Open `/api/openai` and confirm `configured: true`. Without this secret the chat interface appears but clearly reports that API activation is still required. API billing is separate from a ChatGPT consumer subscription.
