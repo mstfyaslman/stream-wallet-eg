@@ -206,5 +206,26 @@ details.sw-compact-group .section{scroll-margin-top:55px}
   window.setInterval(updateEgyptClock,1000);
 })();
 </script>
+<!-- sw-compact-groups-init -->
+<script>
+(function(){
+  var groups=[
+    ['stream-store-entry','🛍️ التسوق والمتجر'],
+    ['stream-services-entry','📱 الشحن وخدمات الدفع'],
+    ['government-services-entry','🏛️ الخدمات الحكومية'],
+    ['national-services-travel-entry','🇪🇬 الوزارات والسفر والجهات الرسمية'],
+    ['pay','💳 الاشتراكات والإعلانات ووسائل الدفع'],
+    ['channels','📺 الترفيه والقنوات'],
+    ['branches','🏢 الفروع والشركاء']
+  ];
+  groups.forEach(function(item){
+    var section=document.getElementById(item[0]);
+    if(!section||section.parentElement.classList.contains('sw-compact-group'))return;
+    var details=document.createElement('details');details.className='sw-compact-group';
+    var summary=document.createElement('summary');summary.textContent=item[1];
+    section.parentNode.insertBefore(details,section);details.appendChild(summary);details.appendChild(section);
+  });
+})();
+</script>
 <script src="/stream-wallet-app.js" defer></script><script src="/chatgpt-assistant.js" defer></script></body>
 </html>
