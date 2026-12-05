@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="أخبار الاقتصاد والأعمال وأسواق المال والبورصة المصرية والعالمية وأسعار العملات من مصادر موثوقة.">
+<title>اقتصاد وأسواق المال | Stream Wallet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#050a14;--card:#0f1a33;--panel:#0a1428;--border:#24365f;--text:#e8eefc;--muted:#9fb0d0;--red:#8e263d;--green:#34c58a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Cairo,Arial,sans-serif;line-height:1.7}
+a{color:#9fc4ff}.wrap{width:min(1180px,94%);margin:auto}
+header{position:sticky;top:0;z-index:5;background:#050a14ed;border-bottom:1px solid var(--border);backdrop-filter:blur(10px)}
+.head{min-height:54px;display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{font-weight:800}.head a{text-decoration:none;border:1px solid var(--border);padding:5px 12px;border-radius:20px;font-size:12px}
+.hero{margin:18px auto;padding:20px;border:1px solid var(--border);border-radius:18px;background:linear-gradient(130deg,#0b1830,#15172c 65%,#28101d)}
+.eyebrow{font-size:11px;color:#e3a0ae}.hero h1{margin:4px 0;font-size:clamp(22px,4vw,34px)}.hero p{margin:4px 0;color:var(--muted);font-size:13px}
+.section{margin:22px auto}.section-title{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}.section-title h2{font-size:18px;margin:0}.subtle{font-size:10px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:9px}
+.tile,.panel{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:12px}
+.tile .name{font-size:11px;color:var(--muted)}.tile .price{font-size:20px;font-weight:800;direction:ltr;text-align:right;font-variant-numeric:tabular-nums}.tile .change{font-size:11px;direction:ltr;text-align:right}.up{color:var(--green)}.down{color:#ff8291}.neutral{color:var(--muted)}
+.news-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:10px}
+.news{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:13px;display:flex;flex-direction:column;min-height:132px}
+.news .meta{font-size:10px;color:#c18c9a}.news h3{font-size:13px;line-height:1.65;margin:6px 0 10px}.news a{margin-top:auto;font-size:11px;text-decoration:none}
+.toolbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.btn{background:#18294b;color:var(--text);border:1px solid var(--border);padding:7px 12px;border-radius:20px;font:inherit;font-size:11px;cursor:pointer}
+.status{font-size:11px;color:var(--muted)}.disclaimer{font-size:11px;color:var(--muted);border-right:3px solid var(--red);padding:8px 12px;background:var(--panel);border-radius:8px}
+.table-wrap{overflow:auto}.fx-table{width:100%;border-collapse:collapse;min-width:360px;font-size:12px}.fx-table th,.fx-table td{text-align:right;padding:9px;border-bottom:1px solid var(--border)}.fx-table th{color:var(--muted);font-weight:600}
+footer{border-top:1px solid var(--border);margin-top:30px;padding:20px 0;color:var(--muted);font-size:10px}
+.skeleton{height:74px;border-radius:12px;background:linear-gradient(90deg,#0f1a33,#172746,#0f1a33);background-size:200% 100%;animation:shimmer 1.4s infinite}
+@keyframes shimmer{to{background-position:-200% 0}}@media(max-width:520px){.hero{padding:15px}.tile .price{font-size:17px}.head{min-height:48px}}
+</style>
+</head>
+<body>
+<header><div class="wrap head"><div class="brand">📊 Stream Wallet · اقتصاد وأسواق المال</div><a href="/">العودة للمحفظة</a></div></header>
+<main class="wrap">
+<section class="hero"><div class="eyebrow">غرفة الأخبار الاقتصادية · تحديثات مستمرة</div><h1>الاقتصاد والأعمال والأسواق</h1><p>أخبار مختارة من مؤسسات صحفية ومصادر اقتصادية معروفة، ومؤشرات السوق والعملات مع بيان المصدر ووقت آخر تحديث.</p></section>
+<section class="section"><div class="section-title"><h2>نبض الأسواق والمؤشرات</h2><div class="toolbar"><span class="status" id="market-updated">جارٍ تحميل البيانات…</span><button class="btn" id="refresh">تحديث الآن ↻</button></div></div><div class="grid" id="markets"><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div></div><p class="subtle" style="margin-top:8px">مؤشرات البورصات والسلع قد تكون متأخرة وفق ترخيص ومصدر مزود البيانات. إذا لم تتوفر قراءة موثوقة فستظهر «غير متاحة» بدل تخمين السعر.</p></section>
+<section class="section"><div class="section-title"><h2>أسعار العملات مقابل الجنيه المصري</h2><span class="subtle">أسعار مرجعية متوسطة وليست أسعار بيع وشراء البنوك</span></div><div class="panel table-wrap"><table class="fx-table"><thead><tr><th>العملة</th><th>الرمز</th><th>قيمة الوحدة بالجنيه</th></tr></thead><tbody id="fx"><tr><td colspan="3">جارٍ تحميل أسعار الصرف…</td></tr></tbody></table><div class="subtle" id="fx-source" style="margin-top:9px"></div></div><p class="disclaimer" style="margin-top:10px">للسعر الرسمي وأسعار الشراء والبيع لدى البنوك المصرية، راجع البنك المركزي المصري أو البنك الذي تتعامل معه. هذه بيانات مرجعية للمعلومات وليست عرض صرف أو تنفيذ معاملة.</p></section>
+<section class="section"><div class="section-title"><h2>آخر أخبار الاقتصاد والأعمال</h2><span class="subtle">مقالات من مصادر خارجية — افتح الخبر الأصلي</span></div><div class="news-grid" id="news"><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div></div><p class="subtle" id="news-status" style="margin-top:8px">جارٍ جلب الأخبار…</p></section>
+<section class="section"><div class="section-title"><h2>مصادر المتابعة</h2></div><div class="grid">
+<div class="tile"><b>Reuters</b><div class="subtle">أخبار دولية وأسواق</div><a href="https://www.reuters.com/markets/" target="_blank" rel="noopener">الموقع الرسمي</a></div>
+<div class="tile"><b>البنك المركزي المصري</b><div class="subtle">أسعار الصرف والسياسة النقدية</div><a href="https://www.cbe.org.eg/" target="_blank" rel="noopener">الموقع الرسمي</a></div>
+<div class="tile"><b>البورصة المصرية</b><div class="subtle">إفصاحات وبيانات السوق</div><a href="https://www.egx.com.eg/" target="_blank" rel="noopener">الموقع الرسمي</a></div>
+<div class="tile"><b>Ahram Online</b><div class="subtle">اقتصاد وأعمال مصر</div><a href="https://english.ahram.org.eg/" target="_blank" rel="noopener">الموقع الرسمي</a></div>
+<div class="tile"><b>Arab Finance</b><div class="subtle">شركات وبنوك وبورصة</div><a href="https://www.arabfinance.com/" target="_blank" rel="noopener">الموقع الرسمي</a></div>
+<div class="tile"><b>IMF</b><div class="subtle">تقارير ومؤشرات الاقتصاد</div><a href="https://www.imf.org/en/Countries/EGY" target="_blank" rel="noopener">الموقع الرسمي</a></div>
+</div></section>
+<p class="disclaimer">تنبيه مهم: المحتوى لأغراض الأخبار والمعلومات العامة فقط، وليس توصية استثمارية أو دعوة لشراء أو بيع أوراق مالية أو عملات. قد تتغير الأسعار بسرعة، وقد تتأخر البيانات أو تتوقف مؤقتاً؛ تحقق من المصدر الرسمي قبل اتخاذ أي قرار.</p>
+</main>
+<footer><div class="wrap">© Stream Wallet · غرفة الأخبار الاقتصادية · جميع الأخبار والبيانات تعود إلى مصادرها الأصلية. <span id="last-updated"></span></div></footer>
+<script>
+(function(){
+"use strict";
+const $=id=>document.getElementById(id);
+const fmt=(n,d=2)=>Number(n).toLocaleString("en-US",{maximumFractionDigits:d,minimumFractionDigits:d});
+const dateText=v=>{if(!v)return "وقت التحديث غير محدد";const d=new Date(v);return isNaN(d)?"":d.toLocaleString("ar-EG",{dateStyle:"medium",timeStyle:"short",timeZone:"Africa/Cairo"})+" بتوقيت مصر";};
+function renderMarkets(items){
+ const root=$("markets");
+ if(!Array.isArray(items)){root.textContent="بيانات المؤشرات غير متاحة حالياً.";return;}
+ root.replaceChildren();
+ items.forEach(item=>{
+  const el=document.createElement("article");el.className="tile";
+  const name=document.createElement("div");name.className="name";name.textContent=item.name;
+  const price=document.createElement("div");price.className="price";
+  const change=document.createElement("div");change.className="change";
+  if(item.available){price.textContent=fmt(item.price,item.price>100?2:3)+(item.currency?" "+item.currency:"");
+   const positive=Number(item.change)>=0;change.className="change "+(item.change===null?"neutral":positive?"up":"down");
+   change.textContent=item.change===null?"التغير غير متاح":(positive?"▲ ":"▼ ")+fmt(Math.abs(item.change),2)+" ("+(positive?"+":"")+fmt(item.percent,2)+"%)";
+  }else{price.textContent="غير متاح";change.className="change neutral";change.textContent="لم تصل قراءة موثوقة من المزود";}
+  el.append(name,price,change);root.append(el);
+ });
+}
+function renderFx(data){
+ const body=$("fx");body.replaceChildren();
+ if(!data||!Array.isArray(data.currencies)){body.innerHTML='<tr><td colspan="3">أسعار الصرف غير متاحة حالياً. يرجى المحاولة لاحقاً.</td></tr>';return;}
+ data.currencies.forEach(item=>{
+  const tr=document.createElement("tr");
+  [item.name,item.code,fmt(item.egp,4)+" ج.م"].forEach(value=>{const td=document.createElement("td");td.textContent=value;tr.append(td);});
+  body.append(tr);
+ });
+ $("fx-source").textContent=data.provider+" · آخر تحديث للمصدر: "+dateText(data.updated);
+}
+function renderNews(items){
+ const root=$("news");root.replaceChildren();
+ if(!Array.isArray(items)||!items.length){root.textContent="لا توجد أخبار من المصادر المحددة حالياً. أعد المحاولة لاحقاً.";return;}
+ items.forEach(item=>{
+  const card=document.createElement("article");card.className="news";
+  const meta=document.createElement("div");meta.className="meta";meta.textContent=(item.category||"اقتصاد وأعمال")+" · "+(item.source||"مصدر صحفي")+" · "+dateText(item.published);
+  const title=document.createElement("h3");title.textContent=item.title;
+  const link=document.createElement("a");link.href=item.url;link.target="_blank";link.rel="noopener noreferrer";link.textContent="قراءة الخبر في المصدر الأصلي ←";
+  card.append(meta,title,link);root.append(card);
+ });
+}
+async function refresh(){
+ $("refresh").disabled=true;$("market-updated").textContent="جارٍ التحديث…";
+ try{
+  const response=await fetch("/api/economy",{cache:"no-store"});
+  if(!response.ok)throw new Error("HTTP "+response.status);
+  const data=await response.json();
+  if(data.markets&&data.markets.ok)renderMarkets(data.markets.data);else renderMarkets([]);
+  if(data.fx&&data.fx.ok)renderFx(data.fx.data);else renderFx(null);
+  if(data.news&&data.news.ok)renderNews(data.news.data);else renderNews([]);
+  const stamp=dateText(data.updatedAt);$("market-updated").textContent="آخر تحقق: "+stamp;$("last-updated").textContent=" · آخر تحقق: "+stamp;
+  $("news-status").textContent=data.news&&data.news.ok?"تُعرض الأخبار المتاحة من الناشرين المدرجين فقط.":"تعذر الوصول إلى موجز الأخبار مؤقتاً.";
+ }catch(error){
+  $("market-updated").textContent="تعذر التحديث — حاول مرة أخرى";
+  $("news-status").textContent="تعذر الاتصال بخدمة البيانات. لن نعرض أرقاماً قديمة على أنها لحظية.";
+ }
+ $("refresh").disabled=false;
+}
+$("refresh").addEventListener("click",refresh);
+refresh();
+window.setInterval(refresh,5*60*1000);
+})();
+</script>
+</body></html>
