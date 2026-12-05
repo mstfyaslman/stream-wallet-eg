@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="إعداد مواعيد الاشتراكات والمدفوعات المتكررة في Stream Wallet.">
+<title>المدفوعات المجدولة | Stream Wallet</title>
+<style>
+:root{color-scheme:dark;--bg:#030813;--panel:#0b1830;--line:#193d70;--blue:#1478f5;--muted:#a9bad7;--white:#f5f8ff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% 0,#10234b 0,transparent 42%),var(--bg);color:var(--white);font-family:Tahoma,Arial,sans-serif;line-height:1.8}
+header{padding:14px 5%;background:#050b18;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}a{color:#b8d5ff;text-decoration:none}
+main{width:min(900px,92%);margin:24px auto}.panel{background:linear-gradient(145deg,var(--panel),#08152b);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:14px}
+h1{font-size:clamp(23px,5vw,32px);margin:0 0 8px}h2{font-size:18px;margin:0 0 10px}.muted{color:var(--muted);font-size:13px}
+.notice{border:1px solid #8a6420;background:#30240d;color:#ffe0a0;border-radius:12px;padding:13px;margin:14px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+label{display:block;font-size:13px;font-weight:700;margin:8px 0 5px}
+input,select{width:100%;padding:12px;border:1px solid #294b7a;border-radius:10px;background:#050d1d;color:#fff;font:inherit}
+.methods{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}.method{padding:12px;border:1px solid var(--line);border-radius:12px;background:#08162e}.method label{display:flex;gap:8px;align-items:center}.method input{width:auto}
+button{border:0;border-radius:10px;padding:12px 18px;background:var(--blue);color:#fff;font-weight:800;cursor:pointer;margin-top:12px}
+#preview{display:none;white-space:pre-line;border:1px solid #315d91;border-radius:12px;padding:14px;margin-top:12px;background:#071b35}
+footer{text-align:center;color:#8194b6;padding:20px;font-size:12px}
+</style>
+</head>
+<body>
+<header><strong>محفظة ستريم | Stream Wallet</strong><nav><a href="/">الرئيسية</a>　<a href="/payment-plans.html">خطط الدفع</a>　　<a href="/telecom-partners.html">شركاء الاتصالات والدفع</a><a href="/wallet.html">المحفظة</a></nav></header>
+<main>
+<section class="panel"><h1>المدفوعات والاشتراكات المجدولة</h1><p class="muted">جهّز تفاصيل الدفع المتكرر، وحدد وسيلة الدفع المناسبة لكل التزام. يمكنك إعداد اشتراكات وتجديدات وأقساط ومستحقات دورية.</p>
+<div class="notice"><b>وضع التجهيز فقط — لا توجد خصومات أو تحويلات تلقائية مفعّلة.</b><br>هذه الصفحة لا تحفظ الطلب ولا ترسل معاملة مالية. يلزم ربط خادم آمن ومزود دفع معتمد. والخصم من رصيد الشريحة يتطلب اتفاقًا وتكاملًا مباشرًا مع مشغل الاتصالات، مع موافقة العميل الصريحة قبل أي خصم فعلي.</div></section>
+<form id="scheduleForm" class="panel">
+<h2>تفاصيل الجدولة</h2>
+<div class="grid">
+<div><label for="kind">نوع العملية</label><select id="kind" required><option value="اشتراك أو تجديد">اشتراك أو تجديد</option><option value="قسط">قسط</option><option value="فاتورة دورية">فاتورة دورية</option><option value="راتب موظف">راتب موظف (يتطلب تفويض جهة العمل)</option><option value="معاش أو مستحق دوري">معاش أو مستحق دوري (يتطلب جهة صرف مخولة)</option><option value="دفعة أخرى">دفعة أخرى</option></select></div>
+<div><label for="description">وصف العملية</label><input id="description" maxlength="100" placeholder="مثال: اشتراك خدمة أو قسط" required></div>
+<div><label for="amount">المبلغ بالجنيه المصري</label><input id="amount" type="number" min="0.01" max="1000000" step="0.01" required placeholder="0.00"></div>
+<div><label for="start">تاريخ أول استحقاق</label><input id="start" type="date" required></div>
+<div><label for="frequency">التكرار</label><select id="frequency"><option>يومي</option><option>أسبوعي</option><option selected>شهري</option><option>كل 3 أشهر</option><option>نصف سنوي</option><option>سنوي</option></select></div>
+<div><label for="end">تاريخ انتهاء الجدولة (اختياري)</label><input id="end" type="date"></div>
+</div>
+<h2 style="margin-top:18px">وسيلة الدفع المفضلة</h2>
+<div class="methods">
+<div class="method"><label><input type="radio" name="method" value="Visa / Mastercard" required> Visa / Mastercard</label><small class="muted">عبر رمز دفع محفوظ لدى مزود معتمد؛ لا تدخل بيانات البطاقة هنا.</small></div>
+<div class="method"><label><input type="radio" name="method" value="رصيد Stream Wallet"> رصيد Stream Wallet</label><small class="muted">يتطلب رصيدًا فعليًا ودفتر معاملات موثقًا وتفويض خصم.</small></div>
+<div class="method"><label><input type="radio" name="method" value="محفظة إلكترونية خارجية"> محفظة إلكترونية خارجية</label><small class="muted">مثل Vodafone Cash أو المحافظ البنكية؛ عبر مزود دفع متكامل ومعتمد.</small></div>
+<div class="method"><label><input type="radio" name="method" value="رصيد شريحة Vodafone"> رصيد شريحة Vodafone</label><small class="muted">خصم من رصيد الخط عبر خدمة فوترة المشغل المباشرة، إذا كانت متاحة بعقد معتمد.</small></div>
+<div class="method"><label><input type="radio" name="method" value="رصيد شريحة Orange"> رصيد شريحة Orange</label><small class="muted">خصم من رصيد الخط عبر خدمة فوترة المشغل المباشرة، إذا كانت متاحة بعقد معتمد.</small></div>
+<div class="method"><label><input type="radio" name="method" value="رصيد شريحة e&amp;"> رصيد شريحة e&amp;</label><small class="muted">خصم من رصيد الخط عبر خدمة فوترة المشغل المباشرة، إذا كانت متاحة بعقد معتمد.</small></div>
+<div class="method"><label><input type="radio" name="method" value="رصيد شريحة WE"> رصيد شريحة WE</label><small class="muted">خصم من رصيد الخط عبر خدمة فوترة المشغل المباشرة، إذا كانت متاحة بعقد معتمد.</small></div>
+<div class="method"><label><input type="radio" name="method" value="بنك أو مزود دفع آخر"> بنك أو مزود دفع آخر</label><small class="muted">بحسب التكامل والعقد المتاحين.</small></div>
+</div>
+<label style="margin-top:14px"><input id="consent" type="checkbox" style="width:auto;vertical-align:middle" required> أقر أنني أطلب إعداد هذا الجدول، وأفهم أن هذه الصفحة لا تمنح تفويض خصم ولا تنفذ أي عملية مالية.</label>
+<button type="submit">معاينة تفاصيل الجدولة</button>
+<div id="preview" role="status" aria-live="polite"></div>
+</form>
+<section class="panel"><h2>الأمان والتحكم</h2><p class="muted">قبل الإطلاق الفعلي: موافقة منفصلة وصريحة على الخصم المتكرر، عرض الرسوم وتاريخ الخصم، إمكانية الإيقاف والإلغاء، إشعار مسبق، إعادة محاولة منضبطة، سجل تدقيق، ومنع تكرار الخصم. لا تخزن Stream Wallet رقم البطاقة الكامل أو CVV أو PIN أو OTP. يجب التحقق من إشعارات المزود على الخادم، وليس من المتصفح.</p></section>
+</main><footer>© 2026 Stream Wallet — إعداد الجدولة لا يعني وجود خدمة تحصيل أو تحويل مفعّلة.</footer>
+<script>
+(function(){
+ const form=document.getElementById('scheduleForm');
+ const preview=document.getElementById('preview');
+ form.addEventListener('submit',function(event){
+  event.preventDefault();
+  if(!form.reportValidity()) return;
+  const method=form.querySelector('input[name="method"]:checked');
+  if(!method) return;
+  const end=document.getElementById('end').value;
+  const start=document.getElementById('start').value;
+  if(end && end<start){document.getElementById('end').setCustomValidity('تاريخ الانتهاء يجب أن يكون بعد تاريخ أول استحقاق.');document.getElementById('end').reportValidity();return;}
+  document.getElementById('end').setCustomValidity('');
+  const rows=[
+   'معاينة محلية فقط — لم يتم حفظ الجدول أو إرسال طلب.',
+   'نوع العملية: '+document.getElementById('kind').value,
+   'الوصف: '+document.getElementById('description').value,
+   'المبلغ: '+document.getElementById('amount').value+' جنيه مصري',
+   'أول استحقاق: '+start,
+   'التكرار: '+document.getElementById('frequency').value,
+   'الانتهاء: '+(end||'بدون تاريخ محدد'),
+   'وسيلة الدفع: '+method.value,
+   'الحالة: غير مفعّل — لا يوجد خصم أو تحويل.'
+  ];
+  preview.textContent=rows.join('\n');preview.style.display='block';
+ });
+})();
+</script>
+</body></html>
