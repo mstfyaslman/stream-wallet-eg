@@ -74,4 +74,4 @@ function render(list){for(const [target,cats] of Object.entries(groups)){const r
 function escapeHtml(v){return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 fetch('/api/stream-services/catalog').then(r=>r.ok?r.json():Promise.reject()).then(d=>render(d.services||fallback)).catch(()=>render(fallback));
 </script>
-<script src="/stream-wallet-app.js" defer></script></body></html>
+<script src="/stream-wallet-app.js" defer></script><script src="/chatgpt-assistant.js" defer></script></body></html>
