@@ -27,10 +27,12 @@ header{position:sticky;top:0;z-index:5;background:#050a14ed;border-bottom:1px so
 footer{border-top:1px solid var(--border);margin-top:30px;padding:20px 0;color:var(--muted);font-size:10px}
 .skeleton{height:74px;border-radius:12px;background:linear-gradient(90deg,#0f1a33,#172746,#0f1a33);background-size:200% 100%;animation:shimmer 1.4s infinite}
 @keyframes shimmer{to{background-position:-200% 0}}@media(max-width:520px){.hero{padding:15px}.tile .price{font-size:17px}.head{min-height:48px}}
+
+.head-tools{display:flex;align-items:center;gap:9px;flex-wrap:wrap;justify-content:flex-end}.live-clock{font-size:11px;color:#d7e5ff;background:#0b1830;border:1px solid var(--border);border-radius:20px;padding:5px 10px;font-variant-numeric:tabular-nums;white-space:nowrap;direction:ltr}
 </style>
 </head>
 <body>
-<header><div class="wrap head"><div class="brand">📊 Stream Wallet · اقتصاد وأسواق المال</div><a href="/">العودة للمحفظة</a></div></header>
+<header><div class="wrap head"><div class="brand">📊 Stream Wallet · اقتصاد وأسواق المال</div><div class="head-tools"><span id="economy-clock" class="live-clock">--:--:-- · توقيت مصر</span><a href="/">العودة للمحفظة</a></div></div></header>
 <main class="wrap">
 <section class="hero"><div class="eyebrow">غرفة الأخبار الاقتصادية · تحديثات مستمرة</div><h1>الاقتصاد والأعمال والأسواق</h1><p>أخبار مختارة من مؤسسات صحفية ومصادر اقتصادية معروفة، ومؤشرات السوق والعملات مع بيان المصدر ووقت آخر تحديث.</p></section>
 <section class="section"><div class="section-title"><h2>نبض الأسواق والمؤشرات</h2><div class="toolbar"><span class="status" id="market-updated">جارٍ تحميل البيانات…</span><button class="btn" id="refresh">تحديث الآن ↻</button></div></div><div class="grid" id="markets"><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div></div><p class="subtle" style="margin-top:8px">مؤشرات البورصات والسلع قد تكون متأخرة وفق ترخيص ومصدر مزود البيانات. إذا لم تتوفر قراءة موثوقة فستظهر «غير متاحة» بدل تخمين السعر.</p></section>
@@ -51,8 +53,11 @@ footer{border-top:1px solid var(--border);margin-top:30px;padding:20px 0;color:v
 (function(){
 "use strict";
 const $=id=>document.getElementById(id);
+
+function updateEconomyClock(){const node=$("economy-clock");if(!node)return;node.textContent=new Date().toLocaleString("ar-EG",{timeZone:"Africa/Cairo",weekday:"short",day:"2-digit",month:"2-digit",year:"numeric",hour:"2-digit",minute:"2-digit",second:"2-digit",hourCycle:"h23"})+" · مصر";}
+updateEconomyClock();window.setInterval(updateEconomyClock,1000);
 const fmt=(n,d=2)=>Number(n).toLocaleString("en-US",{maximumFractionDigits:d,minimumFractionDigits:d});
-const dateText=v=>{if(!v)return "وقت التحديث غير محدد";const d=new Date(v);return isNaN(d)?"":d.toLocaleString("ar-EG",{dateStyle:"medium",timeStyle:"short",timeZone:"Africa/Cairo"})+" بتوقيت مصر";};
+const dateText=v=>{if(!v)return "وقت التحديث غير محدد";const d=new Date(v);return isNaN(d)?"":d.toLocaleString("ar-EG",{dateStyle:"medium",timeStyle:"medium",timeZone:"Africa/Cairo"})+" بتوقيت مصر";};
 function renderMarkets(items){
  const root=$("markets");
  if(!Array.isArray(items)){root.textContent="بيانات المؤشرات غير متاحة حالياً.";return;}
@@ -109,7 +114,7 @@ async function refresh(){
 }
 $("refresh").addEventListener("click",refresh);
 refresh();
-window.setInterval(refresh,5*60*1000);
+window.setInterval(refresh,60*1000);
 })();
 </script>
 </body></html>
