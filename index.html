@@ -46,6 +46,15 @@ body{font-family:'Cairo',sans-serif;background:var(--bg);color:var(--text);line-
 :root{--bg:#050a14;--card:#0f1a33;--border:#24365f;--text:#e8eefc;--muted:#9fb0d0}
 dialog,[role="dialog"],.modal,.modal-content,.popup,.popup-content,.sw-modal{background-color:var(--card)!important;color:var(--text)!important;border-color:var(--border)!important;filter:none!important}
 dialog::backdrop,.modal-backdrop,.popup-backdrop{background:rgba(5,10,20,.94)!important}
+
+/* Compact expandable groups: all original content remains in the DOM */
+details.sw-compact-group{width:min(1280px,94%);margin:10px auto;border:1px solid var(--border);border-radius:12px;background:#091329;overflow:hidden}
+details.sw-compact-group>summary{cursor:pointer;list-style:none;padding:9px 13px;color:#dce8ff;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:space-between;gap:8px}
+details.sw-compact-group>summary::-webkit-details-marker{display:none}
+details.sw-compact-group>summary:after{content:'＋';color:#9fb0d0;font-size:15px}
+details.sw-compact-group[open]>summary:after{content:'−'}
+details.sw-compact-group>.section{width:100%;margin:0;padding:0 10px 12px}
+details.sw-compact-group .section{scroll-margin-top:55px}
 </style>
 <link rel="manifest" href="/manifest.json"><meta name="theme-color" content="#0b1830"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Stream Wallet"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"></head>
 <body>
@@ -57,6 +66,7 @@ dialog::backdrop,.modal-backdrop,.popup-backdrop{background:rgba(5,10,20,.94)!im
 <div class="nav">
 <a href="#wallet">المحفظة</a>
 <a href="/economy.html">📊 الاقتصاد والأسواق</a>
+<a href="/sites-directory.html">🗂️ دليل المواقع</a>
 <a href="/payment-plans.html">خطط الدفع</a>
 <a href="#pay">الدفع</a>
 <a href="/services/">خدمات الشحن</a>
@@ -81,6 +91,8 @@ dialog::backdrop,.modal-backdrop,.popup-backdrop{background:rgba(5,10,20,.94)!im
 <div class="stat"><b>24/7</b> دفع فوري</div>
 </div>
 </div>
+
+<div class="section" id="sites-directory-entry"><div class="card"><b>🗂️ دليل المواقع والخدمات الموحد</b><p>التواصل الاجتماعي والترفيه والموسيقى والوزارات والخدمات الحكومية والدفع والمحافظ، كل مجموعة في مكان واحد مع بحث سريع.</p><a class="btn" href="/sites-directory.html">فتح دليل المواقع المصنّف</a></div></div>
 
 <div class="section" id="economy-news-entry"><div class="card"><b>📊 اقتصاد وأعمال وأسواق المال</b><p>تابع الأخبار الاقتصادية من مصادر صحفية موثوقة، ومؤشرات البورصة المصرية والعالمية وأسعار العملات المرجعية مع وقت التحديث ومصدر البيانات.</p><a class="btn" href="/economy.html">فتح غرفة الأخبار والأسواق</a></div></div>
 
@@ -192,6 +204,27 @@ dialog::backdrop,.modal-backdrop,.popup-backdrop{background:rgba(5,10,20,.94)!im
   }
   updateEgyptClock();
   window.setInterval(updateEgyptClock,1000);
+})();
+</script>
+<!-- sw-compact-groups-init -->
+<script>
+(function(){
+  var groups=[
+    ['stream-store-entry','🛍️ التسوق والمتجر'],
+    ['stream-services-entry','📱 الشحن وخدمات الدفع'],
+    ['government-services-entry','🏛️ الخدمات الحكومية'],
+    ['national-services-travel-entry','🇪🇬 الوزارات والسفر والجهات الرسمية'],
+    ['pay','💳 الاشتراكات والإعلانات ووسائل الدفع'],
+    ['channels','📺 الترفيه والقنوات'],
+    ['branches','🏢 الفروع والشركاء']
+  ];
+  groups.forEach(function(item){
+    var section=document.getElementById(item[0]);
+    if(!section||section.parentElement.classList.contains('sw-compact-group'))return;
+    var details=document.createElement('details');details.className='sw-compact-group';
+    var summary=document.createElement('summary');summary.textContent=item[1];
+    section.parentNode.insertBefore(details,section);details.appendChild(summary);details.appendChild(section);
+  });
 })();
 </script>
 <script src="/stream-wallet-app.js" defer></script><script src="/chatgpt-assistant.js" defer></script></body>
