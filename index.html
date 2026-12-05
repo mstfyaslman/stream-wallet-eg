@@ -32,6 +32,20 @@ body{font-family:'Cairo',sans-serif;background:var(--bg);color:var(--text);line-
 .card p{color:var(--muted);font-size:11px;line-height:1.7}
 .btn{display:inline-block;padding:7px 12px;border-radius:999px;background:var(--blue);color:#fff;text-decoration:none;font-size:11px;font-weight:700;margin-top:8px}
 .footer{margin-top:30px;padding:18px 0;border-top:1px solid var(--border);background:#060b18;text-align:center;color:var(--muted);font-size:10px}
+
+/* Stream Wallet compact header + shared home-page palette */
+.topbar{height:42px;min-height:42px;padding:3px 0!important;overflow:hidden}
+.top-inner{height:36px;min-height:36px;gap:8px;flex-wrap:nowrap}
+.brand{flex:0 0 auto;gap:7px;white-space:nowrap;font-size:13px}
+.brand-icon{width:30px;height:30px;border-radius:8px}
+.clock{flex:0 0 auto;min-width:82px;padding:1px 6px;border-radius:8px;line-height:1.15}
+.clock-time{font-size:13px}.clock-date{font-size:8px}
+.nav{flex:1 1 auto;min-width:0;max-width:66%;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;white-space:nowrap;scrollbar-width:none;gap:4px}
+.nav::-webkit-scrollbar{display:none}.nav a{flex:0 0 auto;padding:3px 7px;font-size:10px;line-height:1.4}
+@media(max-width:600px){.top-inner{gap:5px}.brand{font-size:11px}.brand-icon{width:27px;height:27px}.clock{min-width:72px}.clock-time{font-size:11px}.nav{max-width:none}.nav a{padding:3px 6px;font-size:9px}}
+:root{--bg:#050a14;--card:#0f1a33;--border:#24365f;--text:#e8eefc;--muted:#9fb0d0}
+dialog,[role="dialog"],.modal,.modal-content,.popup,.popup-content,.sw-modal{background-color:var(--card)!important;color:var(--text)!important;border-color:var(--border)!important;filter:none!important}
+dialog::backdrop,.modal-backdrop,.popup-backdrop{background:rgba(5,10,20,.94)!important}
 </style>
 <link rel="manifest" href="/manifest.json"><meta name="theme-color" content="#0b1830"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Stream Wallet"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"></head>
 <body>
