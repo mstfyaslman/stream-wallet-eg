@@ -36,20 +36,20 @@ jobs:
           ];
           for (const file of pages) {
             if (!fs.existsSync(file)) {
-              console.error(\`Missing required file: \${file}\`);
+              console.error('Missing required file: ' + file);
               process.exit(1);
             }
             const html = fs.readFileSync(file, 'utf8');
             for (const tag of ['<!doctype html>', '<html', '<head>', '<body>', '</head>', '</body>', '</html>']) {
               if (!html.toLowerCase().includes(tag)) {
-                console.error(\`Missing HTML marker \${tag} in \${file}\`);
+                console.error('Missing HTML marker ' + tag + ' in ' + file);
                 process.exit(1);
               }
             }
             const scripts = [...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)];
             for (const [index, match] of scripts.entries()) {
               try {
-                new vm.Script(match[1], { filename: \`\${file}:script-\${index + 1}\` });
+                new vm.Script(match[1], { filename: file + ':script-' + (index + 1) });
               } catch (error) {
                 console.error(error);
                 process.exit(1);
@@ -59,7 +59,7 @@ jobs:
           for (const file of ['index.html', 'wallet.html', 'payment-plans.html', 'scheduled-payments.html']) {
             const html = fs.readFileSync(file, 'utf8');
             if (!html.includes('telecom-partners.html')) {
-              console.error(\`Missing partners navigation link in \${file}\`);
+              console.error('Missing partners navigation link in ' + file);
               process.exit(1);
             }
           }
