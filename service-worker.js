@@ -1,5 +1,5 @@
-const CACHE_NAME = "stream-wallet-shell-v5";
-const SHELL = ["/", "/manifest.json", "/icon.svg", "/stream-wallet-app.js"];
+const CACHE_NAME = "stream-wallet-shell-v6";
+const SHELL = ["/", "/manifest.json", "/icon.svg", "/stream-wallet-app.js", "/shopping.html"];
 
 self.addEventListener("install", event => {
   event.waitUntil(
