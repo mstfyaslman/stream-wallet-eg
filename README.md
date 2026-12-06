@@ -29,6 +29,9 @@
 - wallet.html: صفحة واجهة المحفظة.
 - functions/: وظائف الخادم وواجهات API.
 
+## بوابة الشركاء
+- صفحة الدخول التعريفية: https://streamwallet-eg.com/partner-portal.html (التسجيل غير مفتوح حتى تفعيل التخزين والمصادقة الآمنة)
+
 ## الوثائق التنظيمية والشراكات
 - [نموذج الشراكة البنكية ومتطلبات التشغيل والتفعيل](docs/BANK-PARTNERSHIP-PROPOSAL-AR.md)
 - [بوابة الشركاء الخاصة — الأمن والامتثال ومتطلبات الإطلاق](docs/PRIVATE-PARTNER-PORTAL-SECURITY-AND-COMPLIANCE-AR.md)
