@@ -19,6 +19,7 @@
   <url><loc>https://streamwallet-eg.com/store.html</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://streamwallet-eg.com/wallet.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://streamwallet-eg.com/imported-device-registration.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://streamwallet-eg.com/import-export-clearance.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://streamwallet-eg.com/economy.html</loc><changefreq>hourly</changefreq><priority>0.8</priority></url>
   <url><loc>https://streamwallet-eg.com/sites-directory.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
 </urlset>
