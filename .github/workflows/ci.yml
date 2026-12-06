@@ -32,7 +32,13 @@ jobs:
             'telecom-partners.html',
             'index.html',
             'wallet.html',
-            'payment-plans.html'
+            'payment-plans.html',
+            'sites-directory.html',
+            'embassy-services.html',
+            'payment-services.html',
+            'service-payment.html',
+            'government-services.html',
+            'national-services-travel.html'
           ];
           for (const file of pages) {
             if (!fs.existsSync(file)) {
@@ -63,5 +69,19 @@ jobs:
               process.exit(1);
             }
           }
-          console.log('All wallet pages, partner navigation links, and embedded JavaScript syntax are valid.');
+          for (const [file, required] of [
+            ['index.html', ['embassy-services.html', 'payment-services.html', 'diplomatic-payments-entry']],
+            ['sites-directory.html', ['embassy-services.html', 'payment-services.html', 'service-payment.html']],
+            ['government-services.html', ['embassy-services.html', 'payment-services.html']],
+            ['national-services-travel.html', ['embassy-services.html']]
+          ]) {
+            const html = fs.readFileSync(file, 'utf8');
+            for (const marker of required) {
+              if (!html.includes(marker)) {
+                console.error('Missing required navigation marker ' + marker + ' in ' + file);
+                process.exit(1);
+              }
+            }
+          }
+          console.log('All wallet pages, embassy/payment navigation links, and embedded JavaScript syntax are valid.');
           NODE
