@@ -14,6 +14,8 @@
   <url><loc>https://streamwallet-eg.com/trade-protection.html</loc><changefreq>yearly</changefreq><priority>0.5</priority></url>
   <url><loc>https://streamwallet-eg.com/partners.html</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
   <url><loc>https://streamwallet-eg.com/payment-plans.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://streamwallet-eg.com/payment-center.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://streamwallet-eg.com/receipt-center.html</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://streamwallet-eg.com/store.html</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://streamwallet-eg.com/wallet.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://streamwallet-eg.com/economy.html</loc><changefreq>hourly</changefreq><priority>0.8</priority></url>
