@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b1830">
+<meta name="description" content="بوابة Stream Wallet لتسجيل الأجهزة المستوردة ومتابعة مستندات الشحن والجمارك والضرائب والتخليص والتوصيل.">
+<title>بوابة الأجهزة والاستيراد والتخليص | Stream Wallet</title>
+<style>
+:root{color-scheme:dark;--bg:#050a14;--card:#0f1a33;--line:#24365f;--text:#e8eefc;--muted:#9fb0d0;--red:#7f2439;--blue:#1877f2}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,Tahoma,sans-serif;line-height:1.8;padding:16px}
+main{max-width:980px;margin:16px auto}.panel{background:linear-gradient(145deg,#0f1a33,#10182c 72%,#25121d);border:1px solid var(--line);border-radius:17px;padding:18px;margin:13px 0}
+h1{font-size:23px;margin:0 0 6px}h2{font-size:18px;margin:0 0 10px}.muted,small{color:var(--muted);font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
+label{display:block;font-size:13px;font-weight:bold;margin:8px 0 3px}
+input,select,textarea{width:100%;padding:11px;border-radius:10px;border:1px solid #365078;background:#071226;color:white;font:inherit}
+input[type=file]{font-size:12px}textarea{min-height:85px}
+button,.btn{display:inline-flex;justify-content:center;align-items:center;gap:7px;border:1px solid #416a9c;border-radius:10px;padding:10px 14px;background:#173a68;color:white;text-decoration:none;font-weight:bold;cursor:pointer;font-size:13px}
+.secondary{background:#211722;border-color:#713149}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.actions>*{flex:1 1 180px}
+.notice{padding:12px;border-radius:11px;background:#201a22;border:1px solid #6f3445;color:#f2d8df;font-size:13px}
+.info{padding:12px;border-radius:11px;background:#0b1d31;border:1px solid #294b72;color:#d6e8ff;font-size:13px}
+.status{padding:10px;border:1px solid var(--line);border-radius:10px;background:#081327;color:#dce8ff;margin-top:10px;font-size:13px}
+.tag{display:inline-block;padding:3px 8px;border-radius:20px;background:#211722;border:1px solid #713149;color:#f1d6df;font-size:11px;margin:2px}
+a{color:#a9caff}ul,ol{padding-right:22px}footer{text-align:center;color:var(--muted);font-size:12px;padding:18px}
+@media(max-width:550px){body{padding:9px}.panel{padding:13px}h1{font-size:20px}}
+</style>
+</head>
+<body><main>
+<section class="panel">
+<div class="muted">STREAM WALLET · بوابة الأجهزة والتجارة الدولية</div>
+<h1>🌐 مركز الأجهزة المستوردة والجمارك والتخليص والتوصيل</h1>
+<p class="muted">مسار موحد للأجهزة الإلكترونية والكهربائية، من تسجيل بيانات المنتج وفاتورته إلى تنظيم مستندات الشحن وطلب مراجعة إجراءات الاستيراد ومتابعة الإفراج والتوصيل.</p>
+<div><span class="tag">هواتف وأجهزة ذكية</span><span class="tag">كمبيوتر وشبكات</span><span class="tag">أجهزة منزلية</span><span class="tag">كاميرات وصوت</span><span class="tag">معدات كهربائية</span><span class="tag">قطع غيار</span></div>
+<div class="notice" style="margin-top:12px"><b>شفافية الخدمة:</b> هذه البوابة حاليًا نموذج تسجيل وتجهيز بيانات ومتابعة يدوية. لا تمثل مصلحة الجمارك أو نافذة أو شركة شحن، ولا تصدر تقديرًا جمركيًا ملزمًا أو تصريح إفراج، ولا تستقبل مدفوعات حكومية. تفعيل الطلبات الإلكترونية والتحصيل والتتبع المباشر يحتاج خادمًا آمنًا واتفاقات وتكاملات رسمية.</div>
+</section>
+
+<section class="panel">
+<h2>1. بيانات الجهاز أو الشحنة</h2>
+<form id="deviceForm">
+<div class="grid">
+<div><label for="category">فئة الجهاز</label><select id="category" required><option value="">اختر الفئة</option><option>هواتف وأجهزة خلوية</option><option>تابلت وساعات ذكية</option><option>لابتوب وكمبيوتر وملحقاته</option><option>تلفزيونات وشاشات وأجهزة عرض</option><option>ثلاجات وغسالات ومكيفات وأجهزة منزلية</option><option>كاميرات ومراقبة وأجهزة صوت</option><option>راوترات وشبكات واتصالات</option><option>طابعات وماكينات مكتبية</option><option>معدات ومحركات ومولدات وأدوات كهربائية</option><option>قطع غيار ومكونات إلكترونية</option><option>أخرى</option></select></div>
+<div><label for="brand">الشركة المصنعة / العلامة التجارية</label><input id="brand" maxlength="100" placeholder="مثال: Samsung"></div>
+<div><label for="model">الموديل / رقم الطراز</label><input id="model" maxlength="120"></div>
+<div><label for="serial">الرقم التسلسلي Serial Number</label><input id="serial" maxlength="120" dir="ltr"></div>
+<div><label for="imei">IMEI (للهواتف والأجهزة الخلوية فقط)</label><input id="imei" inputmode="numeric" maxlength="30" dir="ltr" placeholder="15 رقمًا لكل شريحة عند وجودها"></div>
+<div><label for="barcode">باركود / QR (اختياري)</label><input id="barcode" maxlength="160" dir="ltr"></div>
+<div><label for="origin">بلد المنشأ</label><input id="origin" maxlength="80" placeholder="بلد التصنيع كما بالفاتورة"></div>
+<div><label for="purchaseCountry">بلد الشراء / الإرسال</label><input id="purchaseCountry" maxlength="80"></div>
+<div><label for="useType">غرض الاستيراد</label><select id="useType" required><option value="">اختر الغرض</option><option value="personal">استعمال شخصي أو عائلي</option><option value="business">استخدام خاص لنشاط أو شركة</option><option value="trade">استيراد بغرض التجارة أو إعادة البيع</option><option value="parts">قطع غيار أو مستلزمات</option></select></div>
+<div><label for="quantity">الكمية</label><input id="quantity" type="number" min="1" max="10000" value="1" required></div>
+<div><label for="currency">عملة الفاتورة</label><select id="currency"><option>USD</option><option>EUR</option><option>GBP</option><option>SAR</option><option>AED</option><option>EGP</option><option>أخرى</option></select></div>
+<div><label for="value">قيمة الفاتورة الإجمالية</label><input id="value" type="number" min="0" step="0.01" placeholder="أدخل القيمة كما بالفاتورة"></div>
+<div><label for="shippingCost">تكلفة الشحن والتأمين (إن عُرفت)</label><input id="shippingCost" type="number" min="0" step="0.01"></div>
+<div><label for="shippingMode">وسيلة الشحن</label><select id="shippingMode"><option>غير محدد</option><option>شحن جوي</option><option>شحن بحري</option><option>بري</option><option>بريد سريع / شركة شحن</option><option>بصحبة راكب</option></select></div>
+<div><label for="tracking">رقم التتبع / بوليصة الشحن</label><input id="tracking" maxlength="120" dir="ltr"></div>
+<div><label for="invoiceNo">رقم الفاتورة</label><input id="invoiceNo" maxlength="100"></div>
+<div><label for="customsRef">رقم البيان أو المرجع الجمركي / ACID إن وجد</label><input id="customsRef" maxlength="120" dir="ltr"></div>
+</div>
+<label for="notes">تفاصيل إضافية أو متطلبات خاصة</label><textarea id="notes" maxlength="1500" placeholder="اكتب وصف الجهاز أو حالة الشحنة دون إدخال كلمات مرور أو بيانات بطاقات."></textarea>
+<div class="actions"><button type="submit">مراجعة البيانات وتجهيز قائمة المستندات</button><button type="reset" class="secondary">مسح النموذج</button></div>
+<div id="formStatus" class="status" aria-live="polite">املأ البيانات المتاحة؛ لا يلزم إدخال IMEI للأجهزة التي لا تستخدمه.</div>
+</form>
+</section>
+
+<section class="panel">
+<h2>2. المستندات المطلوبة للمراجعة</h2>
+<p class="muted">حدد الملفات من جهازك لمراجعتها محليًا. لا يتم رفعها إلى خادم Stream Wallet في هذه النسخة.</p>
+<div class="grid">
+<div><label for="invoiceFile">الفاتورة التجارية / إثبات الشراء</label><input id="invoiceFile" type="file" accept="image/*,.pdf,application/pdf"></div>
+<div><label for="shippingFile">بوليصة الشحن / مستند النقل</label><input id="shippingFile" type="file" accept="image/*,.pdf,application/pdf"></div>
+<div><label for="originFile">شهادة المنشأ (إن لزمت)</label><input id="originFile" type="file" accept="image/*,.pdf,application/pdf"></div>
+<div><label for="packingFile">قائمة التعبئة أو تفاصيل العبوة</label><input id="packingFile" type="file" accept="image/*,.pdf,application/pdf"></div>
+<div><label for="idFile">مستند هوية المستورد - عند الحاجة</label><input id="idFile" type="file" accept="image/*,.pdf,application/pdf"></div>
+<div><label for="otherFile">موافقات أو مستندات أخرى</label><input id="otherFile" type="file" accept="image/*,.pdf,application/pdf" multiple></div>
+</div>
+<div id="fileStatus" class="status" aria-live="polite">المستندات المختارة تظل على جهازك؛ لا ترسلها عبر صفحة عامة أو رابط غير موثوق.</div>
+</section>
+
+<section class="panel">
+<h2>3. أنواع المعاملات التي يمكن تنظيمها</h2>
+<div class="grid">
+<div class="info"><b>🧾 مراجعة رسوم الجمارك والضرائب</b><br>تجهيز وصف السلعة والقيمة والمنشأ والمستندات لطلب مراجعة الجهة المختصة. لا توجد نسبة ثابتة عامة لكل الأجهزة.</div>
+<div class="info"><b>📦 الشحن والتأمين</b><br>تسجيل شركة الشحن ورقم التتبع وتكاليف النقل والتأمين ومواعيد الوصول عند توفر بيانات الناقل.</div>
+<div class="info"><b>🛃 التخليص والإفراج</b><br>تنظيم البيان والمستندات والموافقات المطلوبة، مع متابعة يدوية حتى تفعيل ربط رسمي مع مخلص جمركي مرخص.</div>
+<div class="info"><b>🚚 التوصيل والاستلام</b><br>تسجيل عنوان التسليم وملاحظات الاستلام بعد الإفراج. حجز الناقل والدفع والتتبع الفعلي غير مفعّلين بعد.</div>
+<div class="info"><b>🛠️ الضمان والصيانة</b><br>إضافة بيانات الضمان والرقم التسلسلي ومركز الصيانة وإيصالات الخدمة.</div>
+<div class="info"><b>📱 مسار تليفوني</b><br>للأجهزة المحمولة الخاضعة للمنظومة فقط؛ أدخل IMEI في صفحة تليفوني المنفصلة ولا تستخدمه للأجهزة المنزلية.</div>
+</div>
+</section>
+
+<section class="panel">
+<h2>4. مراحل الطلب وحالته</h2>
+<ol>
+<li><b>بيانات أولية:</b> تسجيل المنتج والمستورد ومستندات الشراء.</li>
+<li><b>مراجعة المستندات:</b> التحقق من اكتمال الفاتورة والشحن والمنشأ والموافقات عند الحاجة.</li>
+<li><b>تحديد التصنيف والإجراءات:</b> يرجع تقدير الرسوم والضرائب النهائي إلى مصلحة الجمارك والجهات المختصة.</li>
+<li><b>بانتظار السداد الرسمي:</b> لا تدفع إلا من خلال القنوات الحكومية أو مزود الدفع المعتمد الظاهر في مطالبة رسمية.</li>
+<li><b>التخليص والإفراج:</b> بعد استيفاء المتطلبات وتأكيد الإفراج من الجهة المختصة.</li>
+<li><b>التوصيل والاستلام:</b> بعد الإفراج وتأكيد شركة النقل.</li>
+</ol>
+<div class="notice">لا تعتبر صورة إيصال أو كود أو رقم تتبع إثباتًا نهائيًا لسداد الرسوم أو الإفراج. لا تصدر Stream Wallet إيصال تحصيل حكوميًا ولا تغيّر حالة الجهاز تلقائيًا دون تأكيد موثوق من الجهة المعنية.</div>
+</section>
+
+<section class="panel">
+<h2>5. القنوات الرسمية للمراجعة</h2>
+<ul>
+<li><a href="https://customs.gov.eg/" target="_blank" rel="noopener noreferrer">مصلحة الجمارك المصرية</a> — التعريف بالإجراءات والتصنيف والرسوم المقررة لكل حالة.</li>
+<li><a href="https://www.nafeza.gov.eg/" target="_blank" rel="noopener noreferrer">منصة نافذة</a> — خدمات التجارة والإجراءات الإلكترونية ذات الصلة بالشحنات التي تنطبق عليها.</li>
+<li><a href="https://www.telephony.gov.eg/" target="_blank" rel="noopener noreferrer">منظومة تليفوني</a> — استعلام وسداد رسوم الأجهزة المحمولة الخاضعة للمنظومة فقط.</li>
+</ul>
+<p class="muted">قد تختلف المستندات والإجراءات بحسب كون الاستيراد للاستعمال الشخصي أو الاستخدام الخاص أو التجارة، وبحسب نوع السلعة وقيمتها ومنشئها والجهات الرقابية المختصة.</p>
+</section>
+
+<section class="panel">
+<h2>6. ملخص طلب المراجعة</h2>
+<p class="muted">يمكنك إنشاء ملخص نصي من بيانات النموذج لمراجعته أو نسخه وإرساله بنفسك إلى جهة مختصة. لا يتم إرسال أي بيانات تلقائيًا.</p>
+<div class="actions"><button id="summaryBtn" type="button">إنشاء ملخص الطلب</button><button id="copySummary" type="button" class="secondary">نسخ الملخص</button></div>
+<textarea id="summary" readonly placeholder="سيظهر ملخص البيانات هنا."></textarea>
+<div id="summaryStatus" class="muted" aria-live="polite"></div>
+</section>
+<footer><a href="/">العودة إلى Stream Wallet</a> · <a href="/imported-device-registration.html">خدمة تسجيل الهواتف عبر تليفوني</a></footer>
+</main>
+<script>
+(function(){
+const $=id=>document.getElementById(id);
+const fields=['category','brand','model','serial','imei','barcode','origin','purchaseCountry','useType','quantity','currency','value','shippingCost','shippingMode','tracking','invoiceNo','customsRef','notes'];
+function getData(){const o={};fields.forEach(k=>o[k]=($(k).value||'').trim());return o;}
+$('deviceForm').addEventListener('submit',e=>{e.preventDefault();const d=getData();if(!d.category||!d.useType||!d.quantity){$('formStatus').textContent='أكمل فئة الجهاز وغرض الاستيراد والكمية أولًا.';return;}if(d.imei && !/^\d{15}(?:[,;\s]+\d{15})*$/.test(d.imei.replace(/\s+/g,' ').trim())){$('formStatus').textContent='راجع IMEI: أدخل 15 رقمًا لكل رقم، وافصل الأرقام المتعددة بفاصلة.';return;}let msg='تمت مراجعة الحقول الأساسية محليًا. ';msg+=d.imei?'تم إدخال IMEI؛ استخدمه فقط للأجهزة الخلوية. ':'لا يلزم IMEI لهذه الفئة ما لم يكن الجهاز خلويًا. ';msg+='هذه ليست موافقة استيراد أو حسبة رسوم أو إرسال طلب.';$('formStatus').textContent=msg;});
+const ids=['invoiceFile','shippingFile','originFile','packingFile','idFile','otherFile'];
+ids.forEach(id=>$(id).addEventListener('change',()=>{const all=ids.flatMap(k=>Array.from($(k).files||[]));const tooBig=all.find(f=>f.size>15*1024*1024);if(tooBig){$(id).value='';$('fileStatus').textContent='الملف '+tooBig.name+' يتجاوز 15 ميجابايت؛ اختر ملفًا أصغر.';return;}$('fileStatus').textContent='تم اختيار '+all.length+' ملف/ملفات. الملفات محلية ولا يتم رفعها أو فحص صحتها في هذه النسخة.';}));
+function build(){const d=getData();const labels={category:'الفئة',brand:'الشركة',model:'الموديل',serial:'الرقم التسلسلي',imei:'IMEI',barcode:'الباركود',origin:'بلد المنشأ',purchaseCountry:'بلد الشراء/الإرسال',useType:'غرض الاستيراد',quantity:'الكمية',currency:'العملة',value:'قيمة الفاتورة',shippingCost:'الشحن والتأمين',shippingMode:'وسيلة الشحن',tracking:'رقم التتبع',invoiceNo:'رقم الفاتورة',customsRef:'مرجع جمركي/ACID',notes:'ملاحظات'};return 'طلب مراجعة استيراد أجهزة - Stream Wallet\n' + fields.filter(k=>d[k]).map(k=>labels[k]+': '+d[k]).join('\n')+'\n\nالحالة: بيانات أولية فقط - لم يتم تقديم طلب أو سداد رسوم أو تأكيد إفراج.';}
+$('summaryBtn').addEventListener('click',()=>{$('summary').value=build();$('summaryStatus').textContent='تم إنشاء الملخص داخل متصفحك فقط.';});
+$('copySummary').addEventListener('click',async()=>{if(!$('summary').value)$('summary').value=build();try{await navigator.clipboard.writeText($('summary').value);$('summaryStatus').textContent='تم نسخ الملخص. لم يتم إرساله لأي جهة.';}catch(e){$('summary').select();$('summaryStatus').textContent='حدد النص وانسخه يدويًا.';}});
+})();
+</script>
+</body></html>
