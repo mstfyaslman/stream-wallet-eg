@@ -45,6 +45,8 @@ function validStore(input) {
   return { store, hint, url, storeKey };
 }
 export async function onRequest({ request, env }) {
+  const origin = request.headers.get("Origin");
+  if (origin && new URL(origin).host !== new URL(request.url).host) return json({ error: "طلب غير مسموح." }, 403);
   if (!env.DB) return json({ error: "قاعدة بيانات حسابات التسوق غير مربوطة بعد. يلزم إعداد D1 باسم DB وتشغيل migration 0004." }, 503);
   const user = await currentUser(request, env);
   if (!user) return json({ error: "سجّل الدخول إلى حساب Stream Wallet أولاً.", authenticated: false }, 401);
