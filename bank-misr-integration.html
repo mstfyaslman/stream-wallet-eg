@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#050a14">
+<meta name="description" content="تهيئة طلب ربط Stream Wallet بقبول المدفوعات الإلكترونية لدى بنك مصر.">
+<title>ربط بنك مصر | Stream Wallet</title>
+<style>
+:root{color-scheme:dark;--bg:#050a14;--panel:#0f1a33;--line:#24365f;--text:#e8eefc;--muted:#9fb0d0;--red:#8e2941;--blue:#1768c5}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Tahoma,Arial,sans-serif;line-height:1.85}
+header,main,footer{width:min(940px,94%);margin:auto}header{padding:16px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+a{color:#b9d4ff}.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;margin:16px 0}
+h1{font-size:clamp(23px,5vw,32px);margin:0 0 8px}.muted{color:var(--muted);font-size:13px}
+.status{border:1px solid #8a6420;background:#30240d;color:#ffe3a5;padding:13px;border-radius:12px;margin:14px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}.step{padding:13px;border:1px solid var(--line);border-radius:12px;background:#09142a}.step b{display:block;margin-bottom:4px}
+.btn{display:inline-block;background:var(--blue);color:#fff;text-decoration:none;padding:11px 15px;border-radius:10px;font-weight:700;margin:5px 5px 5px 0}
+.secondary{background:#172744;border:1px solid var(--line)}.small{font-size:11px;color:var(--muted)}
+ul{padding-right:22px;color:var(--muted);font-size:13px}
+footer{padding:20px;text-align:center;color:var(--muted);font-size:12px}
+</style>
+</head>
+<body>
+<header><b>Stream Wallet | تهيئة الربط المصرفي</b><a href="/payment-center.html">العودة إلى مركز الدفع</a></header>
+<main>
+<section class="panel">
+<h1>🏦 ربط قبول المدفوعات عبر بنك مصر</h1>
+<p class="muted">تم تحديد بنك مصر كبنك التسوية المستهدف للمشروع. هذه الصفحة تجهّز مسار طلب قبول المدفوعات الإلكترونية وتوضح متطلبات الربط، لكنها لا تمثل موافقة مصرفية أو بوابة دفع مفعّلة.</p>
+<div class="status"><b id="connectionStatus">جارٍ التحقق من حالة التهيئة…</b><br><span id="connectionDetail">لا يتم خصم أي أموال من هذه الصفحة.</span></div>
+<a class="btn" href="https://www.banquemisr.com/ar-EG/Services/Digital-Payment-Acceptance" target="_blank" rel="noopener noreferrer">فتح طلب قبول المدفوعات الإلكتروني الرسمي لدى بنك مصر</a>
+<a class="btn secondary" href="/payment-center.html">مركز الدفع والعمولات</a>
+</section>
+<section class="panel">
+<h2>خطوات الربط المطلوبة</h2>
+<div class="grid">
+<div class="step"><b>1. طلب قبول التاجر</b><span class="muted">تقديم بيانات النشاط والكيان والموقع وطلب خدمة التجارة الإلكترونية من بنك مصر.</span></div>
+<div class="step"><b>2. المراجعة والموافقة</b><span class="muted">استكمال مستندات البنك والتحقق من أهلية النشاط ونوع الحساب التجاري.</span></div>
+<div class="step"><b>3. استلام مواصفات الربط</b><span class="muted">الحصول من البنك على بيئة الاختبار والإنتاج، وطريقة الدفع المستضافة، والمفاتيح الرسمية.</span></div>
+<div class="step"><b>4. التكامل الآمن</b><span class="muted">إعداد خادم Cloudflare آمن للتحقق من المعاملة والتوقيع والمبلغ والعملة ومنع تكرار الإشعارات.</span></div>
+<div class="step"><b>5. الاختبار والتسوية</b><span class="muted">اختبار عمليات ناجحة ومرفوضة ومستردة، ثم مطابقة التسويات البنكية قبل التشغيل.</span></div>
+<div class="step"><b>6. التفعيل بعد الاعتماد</b><span class="muted">إظهار خيار الدفع للعملاء فقط بعد موافقة البنك ونجاح اختبارات القبول.</span></div>
+</div>
+</section>
+<section class="panel">
+<h2>المتطلبات الفنية والتجارية</h2>
+<ul>
+<li>حساب تاجر أو اتفاق قبول مدفوعات إلكترونية؛ الحساب الشخصي وحده لا يثبت صلاحية تحصيل مدفوعات العملاء.</li>
+<li>اعتماد بنك مصر لنشاط Stream Wallet والموقع ونموذج تحصيل الرسوم.</li>
+<li>توثيق حساب التسوية واسم المستفيد وفق مستندات البنك، دون وضع بيانات الحساب في ملفات الواجهة أو GitHub.</li>
+<li>توفير مستندات API الرسمية، وبيانات بيئة الاختبار والإنتاج، ورابط صفحة الدفع المستضافة إن كانت متاحة.</li>
+<li>إشعارات خادم إلى خادم موقعة أو آلية استعلام رسمية لتأكيد حالة الدفع؛ لا نعتمد على صفحة الرجوع أو صورة إيصال فقط.</li>
+<li>إظهار قيمة الخدمة ورسوم Stream Wallet بشكل منفصل وواضح قبل موافقة العميل.</li>
+<li>لا تُحصّل الجمارك أو الضرائب أو الرسوم الحكومية نيابة عن جهة رسمية دون تفويض واتفاقية وقناة تحصيل معتمدة.</li>
+</ul>
+<p class="small">لا ترسل أرقام البطاقات أو كلمات المرور أو OTP أو مفاتيح API في المحادثة أو في ملفات HTML العامة. تُضاف الأسرار لاحقًا في Cloudflare Secrets بعد صدورها رسميًا.</p>
+</section>
+<section class="panel">
+<h2>حالة كل جزء</h2>
+<div class="grid">
+<div class="step"><b>اختيار بنك مصر</b><span class="muted">تم تحديده كبنك مستهدف.</span></div>
+<div class="step"><b>طلب التاجر لدى البنك</b><span class="muted">لم يتم تقديمه من خلال هذه الصفحة.</span></div>
+<div class="step"><b>موافقة البنك والعقد</b><span class="muted">غير مثبتة حتى الآن.</span></div>
+<div class="step"><b>بيانات API ومفاتيح الإنتاج</b><span class="muted">غير متوفرة في المشروع.</span></div>
+<div class="step"><b>الدفع الحقيقي</b><span class="muted">غير مفعّل؛ لا توجد معاملات أو خصومات.</span></div>
+<div class="step"><b>إيصالات التحصيل</b><span class="muted">لن تصدر كمدفوعة إلا بعد تحقق مصرفي على الخادم.</span></div>
+</div>
+</section>
+</main>
+<footer>Stream Wallet — تهيئة تقنية فقط؛ ليست إعلان شراكة أو اعتماد من بنك مصر.</footer>
+<script>
+(async function(){
+ const status=document.getElementById("connectionStatus"),detail=document.getElementById("connectionDetail");
+ try{
+  const response=await fetch("/api/payments/bank-misr",{headers:{Accept:"application/json"},cache:"no-store"});
+  const data=await response.json();
+  if(data.enabled){status.textContent="تم إعداد بيانات الربط — يلزم اختبار واعتماد التشغيل";detail.textContent="حالة الدفع الفعلية لا تُعد مفعّلة إلا بعد نجاح اختبار البنك.";
+  }else{status.textContent="غير متصل حالياً — بانتظار موافقة البنك وبيانات التاجر";detail.textContent="يمكن استخدام رابط طلب قبول المدفوعات الرسمي أعلاه. لا توجد وسيلة دفع أو تحصيل تعمل الآن.";}
+ }catch(e){status.textContent="تعذر قراءة حالة التهيئة";detail.textContent="لا يتم خصم أي أموال. استخدم رابط بنك مصر الرسمي لطلب الخدمة.";}
+})();
+</script>
+</body></html>
