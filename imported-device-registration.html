@@ -59,8 +59,42 @@ small{color:var(--muted)}a{color:#a9caff}ol{padding-right:22px}
 </div>
 <p id="usbStatus" class="muted" aria-live="polite">طريقة الكمبيوتر متاحة كإرشادات آمنة؛ أدخل IMEI في الحقل أعلاه بعد عرضه على الجهاز.</p>
 </section>
+<section class="panel" id="paymentOptions">
+<h2>3. وسائل السداد والإيصالات والأكواد</h2>
+<p class="muted">اختر القناة التي تظهر لك داخل منظومة تليفوني الرسمية. قد تختلف الخيارات المتاحة حسب المعاملة.</p>
+<div class="notice">
+<b>وسائل الدفع الرقمية الرسمية:</b>
+<ul>
+<li>بطاقات الائتمان والخصم البنكية.</li>
+<li>بطاقة ميزة.</li>
+<li>المحافظ الإلكترونية البنكية ومحافظ شركات الاتصالات.</li>
+</ul>
+<b>السداد النقدي:</b>
+<ol>
+<li>استخرج كود السداد من تطبيق تليفوني الرسمي بعد الاستعلام عن IMEI.</li>
+<li>استخدم الكود لدى شركة تحصيل معتمدة أو فرع بنك متاح ضمن القنوات الرسمية.</li>
+<li>استلم الإيصال واحتفظ به حتى تتأكد من تحديث حالة الجهاز.</li>
+</ol>
+<p>تشمل شركات التحصيل المذكورة رسميًا: خدماتي، أمان، بي، أموال، إدفعلي، إيجي باي، جيديا، سمارت باي، موجه، طلقة، كونتاكت باي، سوبر باي، ضامن، إي مساري، إشحنلي باي، أو باي إيجيبت، ووقتي. تحقق من القناة المتاحة حاليًا داخل تليفوني قبل الدفع.</p>
+</div>
+<label for="paymentCode">كود السداد أو رقم مرجع العملية (اختياري)</label>
+<input id="paymentCode" class="field" inputmode="text" autocomplete="off" placeholder="أدخل الكود أو رقم المرجع">
+<div class="actions">
+<button type="button" id="scanPayCode">▦ قراءة باركود / QR للكود</button>
+<button type="button" class="secondary" id="copyPayCode">نسخ الكود</button>
+</div>
+<p id="payScanStatus" class="muted" aria-live="polite">إذا أصدرت القناة الرسمية باركودًا أو QR، يمكنك محاولة قراءته بالكاميرا. ليس كل كود سداد يأتي في صورة باركود.</p>
+<video id="payCamera" playsinline muted></video>
+<div class="actions">
+<button type="button" class="secondary" id="stopPayCamera" hidden>إيقاف الكاميرا</button>
+</div>
+<label for="receiptFile">إرفاق صورة الإيصال أو ملف PDF للاحتفاظ به على جهازك</label>
+<input id="receiptFile" class="field" type="file" accept="image/*,.pdf,application/pdf">
+<p id="receiptStatus" class="muted" aria-live="polite">المرفق للمعاينة المحلية فقط؛ لا يتم رفعه إلى خوادم Stream Wallet.</p>
+<div class="notice">هذه الأدوات تساعدك على حفظ الكود والإيصال وقراءتهما فقط. لا تتحقق المحفظة من صحة الدفع ولا تصدر إيصال تحصيل رسميًا ولا تؤكد تشغيل الجهاز دون تكامل معتمد وإشعار نجاح موثوق من جهة التحصيل والمنظومة.</div>
+</section>
 <section class="panel">
-<h2>3. إتمام التسجيل والسداد</h2>
+<h2>4. إتمام التسجيل والسداد</h2>
 <ol>
 <li>افتح الموقع الرسمي أو تطبيق تليفوني.</li>
 <li>أدخل رقم IMEI وتحقق من حالة التسجيل والرسوم الفعلية.</li>
@@ -70,7 +104,7 @@ small{color:var(--muted)}a{color:#a9caff}ol{padding-right:22px}
 <div class="notice good">وفقًا للأسئلة الرسمية، إعادة تشغيل الجهاز الموقوف تتم لحظيًا بعد إتمام السداد بنجاح، ويجب التأكد من حالة الجهاز في المنظومة.</div>
 </section>
 <section class="panel">
-<h2>4. الدعم والاستفسارات الرسمية</h2>
+<h2>5. الدعم والاستفسارات الرسمية</h2>
 <p class="muted">مركز خدمة تليفوني: 15380</p>
 <p class="muted">البريد: <a href="mailto:Contactus@telephony.gov.eg">Contactus@telephony.gov.eg</a></p>
 <a class="btn secondary" href="https://www.telephony.gov.eg/" target="_blank" rel="noopener noreferrer">زيارة الموقع الرسمي</a>
@@ -84,6 +118,12 @@ const input=document.getElementById('imei'),video=document.getElementById('camer
 let stream=null,detector=null,raf=0;
 function clean(v){return String(v||'').replace(/[^0-9]/g,'').slice(0,15)}
 input.addEventListener('input',()=>{input.value=clean(input.value);});
+const payInput=document.getElementById('paymentCode'), payVideo=document.getElementById('payCamera'), payStatus=document.getElementById('payScanStatus'), stopPay=document.getElementById('stopPayCamera'); let payStream=null,payRaf=0;
+document.getElementById('copyPayCode').addEventListener('click',async()=>{if(!payInput.value.trim()){payStatus.textContent='أدخل كود السداد أو رقم المرجع أولًا.';return;}try{await navigator.clipboard.writeText(payInput.value);payStatus.textContent='تم نسخ الكود.';}catch(e){payInput.select();payStatus.textContent='حدد الكود وانسخه يدويًا.';}});
+async function stopPayScan(){if(payRaf)cancelAnimationFrame(payRaf);payRaf=0;if(payStream)payStream.getTracks().forEach(t=>t.stop());payStream=null;payVideo.srcObject=null;payVideo.style.display='none';stopPay.hidden=true;document.getElementById('scanPayCode').disabled=false;}
+stopPay.addEventListener('click',stopPayScan);
+document.getElementById('scanPayCode').addEventListener('click',async()=>{if(!navigator.mediaDevices?.getUserMedia||!('BarcodeDetector' in window)){payStatus.textContent='قراءة الباركود غير مدعومة في هذا المتصفح. أدخل الكود يدويًا كما يظهر في القناة الرسمية.';return;}try{const d=new BarcodeDetector({formats:['qr_code','code_128','code_39','ean_13','ean_8','itf','pdf417','data_matrix']});payStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'}},audio:false});payVideo.srcObject=payStream;payVideo.style.display='block';await payVideo.play();stopPay.hidden=false;document.getElementById('scanPayCode').disabled=true;payStatus.textContent='وجّه الكاميرا إلى باركود أو QR الصادر من قناة الدفع الرسمية.';const loop=async()=>{if(!payStream)return;try{const found=await d.detect(payVideo);if(found.length){payInput.value=found[0].rawValue;payStatus.textContent='تمت قراءة محتوى الرمز. راجع الكود وطابقه مع تفاصيل العملية الرسمية؛ القراءة لا تؤكد الدفع.';await stopPayScan();return;}}catch(e){}payRaf=requestAnimationFrame(loop);};loop();}catch(e){payStatus.textContent='تعذر تشغيل الكاميرا؛ أدخل الكود يدويًا.';await stopPayScan();}});
+document.getElementById('receiptFile').addEventListener('change',e=>{const file=e.target.files?.[0];const out=document.getElementById('receiptStatus');if(!file){out.textContent='لم يتم اختيار مرفق.';return;}if(file.size>10*1024*1024){e.target.value='';out.textContent='حجم الملف أكبر من 10 ميجابايت. اختر ملفًا أصغر.';return;}out.textContent='تم اختيار '+file.name+' ('+Math.ceil(file.size/1024)+' كيلوبايت). الملف محلي على جهازك ولا يتم رفعه أو التحقق من صحته.';});
 const usbSteps='1) افتح Stream Wallet على Chrome أو Edge بالكمبيوتر.\\n2) وصّل الهاتف بكابل USB وافتح قفله.\\n3) وضع نقل الملفات لا يكشف IMEI للمتصفح.\\n4) اعرض الرقم بطلب *#06# على الهاتف وأدخله في الحقل.\\n5) استخدم أدوات الشركة المصنّعة الرسمية فقط.'; 
 document.getElementById('usbHelpBtn').addEventListener('click',()=>{const box=document.getElementById('usbHelp');box.hidden=!box.hidden;});
 document.getElementById('usbCopyBtn').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(usbSteps);document.getElementById('usbStatus').textContent='تم نسخ خطوات التوصيل.';}catch(e){document.getElementById('usbStatus').textContent='تعذر النسخ التلقائي؛ افتح إرشادات التوصيل وانسخها يدويًا.';}});
