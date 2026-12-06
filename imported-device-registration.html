@@ -41,8 +41,26 @@ small{color:var(--muted)}a{color:#a9caff}ol{padding-right:22px}
 <a id="officialBtn" class="btn" href="https://www.telephony.gov.eg/" target="_blank" rel="noopener noreferrer">الاستعلام والسداد عبر تليفوني الرسمي ↗</a>
 </div>
 </section>
+<section class="panel" id="computerConnect">
+<h2>2. توصيل الهاتف بالكمبيوتر وقراءة IMEI</h2>
+<p class="muted">يمكنك فتح المحفظة من متصفح الكمبيوتر ثم توصيل الهاتف بكابل USB. لكن وضع نقل الملفات (MTP) لا يكشف رقم IMEI للمتصفح، ولا يستطيع الموقع قراءة الرقم من أي هاتف بشكل عام دون بروتوكول رسمي مدعوم من الشركة المصنّعة.</p>
+<div class="actions">
+<button type="button" id="usbHelpBtn">🔌 إرشادات التوصيل بالكمبيوتر</button>
+<button type="button" class="secondary" id="usbCopyBtn">نسخ خطوات التوصيل</button>
+</div>
+<div id="usbHelp" class="notice" hidden>
+<ol>
+<li>افتح صفحة Stream Wallet على الكمبيوتر باستخدام Chrome أو Edge محدّث.</li>
+<li>وصّل الهاتف بكابل USB مناسب، وافتح قفل شاشة الهاتف، واختر «نقل الملفات» إذا ظهر الاختيار.</li>
+<li>اعرض IMEI مباشرة على الهاتف بطلب <bdi dir="ltr">*#06#</bdi>، ثم اكتبه في الحقل أعلاه؛ ويمكنك استخدام كاميرا الهاتف لمسح باركود العلبة.</li>
+<li>إذا كانت لدى الشركة المصنّعة أداة رسمية موثوقة لعرض معلومات الجهاز، استخدمها من موقعها الرسمي فقط. لا تثبّت تعريفات أو برامج مجهولة ولا تفعّل USB debugging لمجرد إدخال الرقم.</li>
+</ol>
+<p><b>حدود القراءة المباشرة:</b> لا يتيح USB/MTP عادةً استخراج IMEI إلى صفحة ويب. يمكن إضافة قراءة تلقائية مستقبلًا فقط عند توفير أداة/قارئ معتمد وبروتوكول موثق ومختبر؛ ولن نعرض اتصال USB على أنه قراءة ناجحة قبل ذلك.</p>
+</div>
+<p id="usbStatus" class="muted" aria-live="polite">طريقة الكمبيوتر متاحة كإرشادات آمنة؛ أدخل IMEI في الحقل أعلاه بعد عرضه على الجهاز.</p>
+</section>
 <section class="panel">
-<h2>2. إتمام التسجيل والسداد</h2>
+<h2>3. إتمام التسجيل والسداد</h2>
 <ol>
 <li>افتح الموقع الرسمي أو تطبيق تليفوني.</li>
 <li>أدخل رقم IMEI وتحقق من حالة التسجيل والرسوم الفعلية.</li>
@@ -52,7 +70,7 @@ small{color:var(--muted)}a{color:#a9caff}ol{padding-right:22px}
 <div class="notice good">وفقًا للأسئلة الرسمية، إعادة تشغيل الجهاز الموقوف تتم لحظيًا بعد إتمام السداد بنجاح، ويجب التأكد من حالة الجهاز في المنظومة.</div>
 </section>
 <section class="panel">
-<h2>3. الدعم والاستفسارات الرسمية</h2>
+<h2>4. الدعم والاستفسارات الرسمية</h2>
 <p class="muted">مركز خدمة تليفوني: 15380</p>
 <p class="muted">البريد: <a href="mailto:Contactus@telephony.gov.eg">Contactus@telephony.gov.eg</a></p>
 <a class="btn secondary" href="https://www.telephony.gov.eg/" target="_blank" rel="noopener noreferrer">زيارة الموقع الرسمي</a>
@@ -66,6 +84,9 @@ const input=document.getElementById('imei'),video=document.getElementById('camer
 let stream=null,detector=null,raf=0;
 function clean(v){return String(v||'').replace(/[^0-9]/g,'').slice(0,15)}
 input.addEventListener('input',()=>{input.value=clean(input.value);});
+const usbSteps='1) افتح Stream Wallet على Chrome أو Edge بالكمبيوتر.\\n2) وصّل الهاتف بكابل USB وافتح قفله.\\n3) وضع نقل الملفات لا يكشف IMEI للمتصفح.\\n4) اعرض الرقم بطلب *#06# على الهاتف وأدخله في الحقل.\\n5) استخدم أدوات الشركة المصنّعة الرسمية فقط.'; 
+document.getElementById('usbHelpBtn').addEventListener('click',()=>{const box=document.getElementById('usbHelp');box.hidden=!box.hidden;});
+document.getElementById('usbCopyBtn').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(usbSteps);document.getElementById('usbStatus').textContent='تم نسخ خطوات التوصيل.';}catch(e){document.getElementById('usbStatus').textContent='تعذر النسخ التلقائي؛ افتح إرشادات التوصيل وانسخها يدويًا.';}});
 document.getElementById('copyBtn').addEventListener('click',async()=>{if(!/^\d{15}$/.test(input.value)){status.textContent='أدخل رقم IMEI صحيحًا مكونًا من 15 رقمًا أولًا.';return;}try{await navigator.clipboard.writeText(input.value);status.textContent='تم نسخ الرقم.';}catch(e){input.select();status.textContent='حدد الرقم وانسخه يدويًا.';}});
 async function stopCamera(){if(raf)cancelAnimationFrame(raf);raf=0;if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;video.srcObject=null;video.style.display='none';stop.hidden=true;scan.disabled=false;}
 stop.addEventListener('click',stopCamera);
