@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b1830">
+<title>تسجيل وتشغيل الأجهزة المستوردة | Stream Wallet</title>
+<style>
+:root{color-scheme:dark;--bg:#050a14;--card:#0f1a33;--line:#24365f;--text:#e8eefc;--muted:#9fb0d0;--red:#7f2439;--blue:#1877f2}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,Tahoma,sans-serif;line-height:1.8;padding:18px}
+main{max-width:760px;margin:18px auto}.panel{background:linear-gradient(145deg,#0f1a33,#10182c 72%,#25121d);border:1px solid var(--line);border-radius:18px;padding:20px;margin:14px 0;box-shadow:0 14px 35px #0005}
+h1{font-size:23px;margin:0 0 5px}.muted{color:var(--muted);font-size:13px}.field{display:block;width:100%;padding:14px;border-radius:12px;border:1px solid #365078;background:#071226;color:white;font-size:18px;direction:ltr;text-align:left;margin:10px 0}
+button,.btn{display:inline-flex;justify-content:center;align-items:center;gap:8px;border:1px solid #416a9c;border-radius:11px;padding:11px 15px;background:#173a68;color:white;text-decoration:none;font-weight:bold;cursor:pointer;font-size:14px}
+button.secondary,.btn.secondary{background:#211722;border-color:#713149}.actions{display:flex;gap:9px;flex-wrap:wrap}.actions>*{flex:1 1 190px}
+.notice{padding:12px;border-radius:12px;background:#201a22;border:1px solid #6f3445;color:#f2d8df;font-size:13px}
+.good{background:#0c2826;border-color:#236b60;color:#c7f4e8}
+video{width:100%;max-height:260px;background:#000;border-radius:12px;margin-top:10px;display:none}
+small{color:var(--muted)}a{color:#a9caff}ol{padding-right:22px}
+</style>
+</head>
+<body><main>
+<div class="panel">
+<div class="muted">STREAM WALLET · خدمات الأجهزة والاتصالات</div>
+<h1>📱 تسجيل وتشغيل الأجهزة القادمة من الخارج</h1>
+<p class="muted">استعلم عن حالة تسجيل الهاتف والرسوم المستحقة لدى المنظومة الرسمية، ثم أكمل السداد والتسجيل من قناة تليفوني الرسمية.</p>
+<div class="notice">تنبيه مهم: هذه الصفحة تساعدك على قراءة رقم IMEI والوصول إلى الاستعلام الرسمي. لا يوجد حتى الآن ربط API أو تفويض تحصيل يتيح لستريم تحصيل الرسوم أو تفعيل الهاتف بنفسها؛ لذلك لن نعرض دفعًا داخليًا أو إيصالًا غير حقيقي.</div>
+</div>
+<section class="panel">
+<h2>1. قراءة رقم الجهاز IMEI</h2>
+<p class="muted">يمكنك إظهار الرقم على الهاتف بطلب الرمز <bdi dir="ltr">*#06#</bdi>، أو مسح باركود IMEI الموجود على علبة الجهاز. لا تشارك الرقم مع أي شخص غير موثوق.</p>
+<label for="imei">رقم IMEI (15 رقمًا)</label>
+<input class="field" id="imei" inputmode="numeric" autocomplete="off" maxlength="15" placeholder="أدخل رقم IMEI" aria-describedby="imeiHelp">
+<small id="imeiHelp">في الأجهزة ثنائية الشريحة قد يظهر رقمان؛ افحص كل رقم على حدة في المنظومة الرسمية.</small>
+<div class="actions" style="margin-top:12px">
+<button id="scanBtn" type="button">📷 قراءة الباركود بالكاميرا</button>
+<button class="secondary" id="stopBtn" type="button" hidden>إيقاف الكاميرا</button>
+</div>
+<video id="camera" playsinline muted></video>
+<p id="scanStatus" class="muted" aria-live="polite"></p>
+<div class="actions">
+<button id="copyBtn" type="button" class="secondary">نسخ رقم IMEI</button>
+<a id="officialBtn" class="btn" href="https://www.telephony.gov.eg/" target="_blank" rel="noopener noreferrer">الاستعلام والسداد عبر تليفوني الرسمي ↗</a>
+</div>
+</section>
+<section class="panel">
+<h2>2. إتمام التسجيل والسداد</h2>
+<ol>
+<li>افتح الموقع الرسمي أو تطبيق تليفوني.</li>
+<li>أدخل رقم IMEI وتحقق من حالة التسجيل والرسوم الفعلية.</li>
+<li>إذا كانت هناك رسوم، استخدم وسيلة الدفع التي تعرضها المنظومة الرسمية فقط.</li>
+<li>احتفظ بالإيصال وتحقق من تحديث حالة الجهاز بعد السداد.</li>
+</ol>
+<div class="notice good">وفقًا للأسئلة الرسمية، إعادة تشغيل الجهاز الموقوف تتم لحظيًا بعد إتمام السداد بنجاح، ويجب التأكد من حالة الجهاز في المنظومة.</div>
+</section>
+<section class="panel">
+<h2>3. الدعم والاستفسارات الرسمية</h2>
+<p class="muted">مركز خدمة تليفوني: 15380</p>
+<p class="muted">البريد: <a href="mailto:Contactus@telephony.gov.eg">Contactus@telephony.gov.eg</a></p>
+<a class="btn secondary" href="https://www.telephony.gov.eg/" target="_blank" rel="noopener noreferrer">زيارة الموقع الرسمي</a>
+<p class="muted" style="margin-top:14px">Stream Wallet خدمة مستقلة، وليست جهة حكومية أو وكيل تحصيل معلنًا. لا تدخل بيانات البطاقة أو كلمات المرور داخل هذه الصفحة.</p>
+<a href="/" class="muted">العودة إلى الصفحة الرئيسية لمحفظة ستريم</a>
+</section>
+</main>
+<script>
+(function(){
+const input=document.getElementById('imei'),video=document.getElementById('camera'),status=document.getElementById('scanStatus'),scan=document.getElementById('scanBtn'),stop=document.getElementById('stopBtn');
+let stream=null,detector=null,raf=0;
+function clean(v){return String(v||'').replace(/[^0-9]/g,'').slice(0,15)}
+input.addEventListener('input',()=>{input.value=clean(input.value);});
+document.getElementById('copyBtn').addEventListener('click',async()=>{if(!/^\d{15}$/.test(input.value)){status.textContent='أدخل رقم IMEI صحيحًا مكونًا من 15 رقمًا أولًا.';return;}try{await navigator.clipboard.writeText(input.value);status.textContent='تم نسخ الرقم.';}catch(e){input.select();status.textContent='حدد الرقم وانسخه يدويًا.';}});
+async function stopCamera(){if(raf)cancelAnimationFrame(raf);raf=0;if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;video.srcObject=null;video.style.display='none';stop.hidden=true;scan.disabled=false;}
+stop.addEventListener('click',stopCamera);
+scan.addEventListener('click',async()=>{
+if(!navigator.mediaDevices?.getUserMedia||!('BarcodeDetector' in window)){status.textContent='المتصفح لا يدعم قراءة الباركود بالكاميرا. استخدم *#06# ثم أدخل الرقم يدويًا أو امسح باركود العلبة بتطبيق الكاميرا.';return;}
+try{
+detector=new BarcodeDetector({formats:['code_128','ean_13','ean_8','qr_code','itf','code_39']});
+stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'}},audio:false});
+video.srcObject=stream;video.style.display='block';await video.play();stop.hidden=false;scan.disabled=true;status.textContent='وجّه الكاميرا إلى باركود IMEI على علبة الجهاز.';
+const loop=async()=>{if(!stream)return;try{const codes=await detector.detect(video);for(const c of codes){const digits=clean(c.rawValue);if(digits.length===15){input.value=digits;status.textContent='تمت قراءة رقم IMEI من الباركود. راجعه قبل المتابعة.';await stopCamera();return;}}}catch(e){}raf=requestAnimationFrame(loop);};loop();
+}catch(e){status.textContent='تعذر فتح الكاميرا. تحقق من إذن الكاميرا واستخدم الإدخال اليدوي.';await stopCamera();}
+});
+})();
+</script>
+</body></html>
