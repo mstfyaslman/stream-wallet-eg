@@ -13,7 +13,7 @@ function cookie(request, name) {
 async function sign(value, secret) {
   const key = await crypto.subtle.importKey("raw", new TextEncoder().encode(secret), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
   const sig = await crypto.subtle.sign("HMAC", key, new TextEncoder().encode(value));
-  return btoa(String.fromCharCode(...new Uint8Array(sig))).replace(/\\+/g, "-").replace(/\\//g, "_").replace(/=+$/g, "");
+  return btoa(String.fromCharCode(...new Uint8Array(sig))).replaceAll("+", "-").replaceAll("/", "_").replaceAll("=", "");
 }
 async function currentUser(request, env) {
   if (!env.AUTH_SESSION_SECRET) return null;
@@ -41,7 +41,7 @@ function validStore(input) {
     } catch { return null; }
   }
   if (!store) return null;
-  const storeKey = store.toLocaleLowerCase("en").replace(/[^a-z0-9\\u0600-\\u06ff]+/g, "-").slice(0, 80);
+  const storeKey = store.toLocaleLowerCase("en").trim().replace(/\s+/g, "-").slice(0, 80);
   return { store, hint, url, storeKey };
 }
 export async function onRequest({ request, env }) {
