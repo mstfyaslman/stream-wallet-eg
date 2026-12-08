@@ -26,6 +26,7 @@ main{max-width:850px;margin:20px auto}.top{display:flex;align-items:center;justi
 <section class="panel screen active" id="overview">
 <h2>ملخص الحساب</h2><p class="muted">ستظهر بيانات حسابك بعد تفعيل تسجيل العملاء وربطه بقاعدة البيانات الآمنة.</p>
 <div class="grid"><div class="tile"><b>عدد العمليات</b><span>غير متاح حتى تفعيل السجل</span></div><div class="tile"><b>عمليات قيد المراجعة</b><span>غير متاح حتى تفعيل السجل</span></div><div class="tile"><b>آخر إشعار</b><span>لا توجد بيانات محفوظة بعد</span></div></div>
+<div class="tile" style="margin-top:12px"><b>الرقابة الأمنية</b><span>تُسجل مؤشرات جلسة الدخول بعد المصادقة إذا كانت خدمة الحساب مفعلة. لا يتم التقاط صور الشاشة أو جمع بيانات البطاقة الحساسة.</span></div>
 </section>
 <section class="panel screen" id="history" aria-live="polite">
 <h2>سجل العمليات</h2><p class="muted">اختر أي عملية محفوظة على هذا الجهاز لعرض إيصالها مرة أخرى أو طباعته أو حفظه كصورة.</p>
@@ -38,6 +39,7 @@ main{max-width:850px;margin:20px auto}.top{display:flex;align-items:center;justi
 <h2>مركز الإشعارات</h2><p class="muted">ستظهر هنا تحديثات الطلب والدفع والتأكيد أو الرفض والاسترداد.</p>
 <div class="empty"><strong>لا توجد إشعارات محفوظة بعد</strong><p>الإشعارات الفورية والمحفوظة تحتاج ربط قاعدة البيانات وخدمة الإشعارات ومزود الدفع.</p></div>
 <div class="grid"><div class="tile"><b>تأكيد استلام الطلب</b><span>سيظهر عند إنشاء طلب فعلي</span></div><div class="tile"><b>تأكيد الدفع</b><span>بعد تأكيد المزود الرسمي فقط</span></div><div class="tile"><b>تحديث حالة الخدمة</b><span>بعد وصول تحديث موثوق</span></div></div>
+<div class="tile" style="margin-top:12px"><b>الإبلاغ عن فقدان بطاقة</b><p class="muted">أدخل آخر أربعة أرقام فقط إن رغبت. لا تكتب رقم البطاقة كاملاً أو CVV أو الرقم السري أو OTP.</p><form id="lost-card-form"><label for="lost-last4">آخر أربعة أرقام (اختياري)</label><input id="lost-last4" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" autocomplete="off"><label for="lost-note">ملاحظات مختصرة (اختياري)</label><input id="lost-note" maxlength="300" autocomplete="off"><button class="tab" type="submit" style="margin-top:10px">إرسال بلاغ فقدان البطاقة</button></form><p id="lost-card-status" class="muted" role="status"></p><p class="muted">تنبيه: البلاغ هنا لا يوقف البطاقة تلقائياً. اتصل بالبنك أو مصدر البطاقة فوراً لطلب الإيقاف.</p></div>
 </section>
 <p class="note">حماية العميل: لا تشارك كلمة المرور أو رمز التحقق مع أي شخص. هذه الشاشة واجهة عرض أولية؛ لا تدّعي حالياً حفظ سجل دائم أو إرسال إشعارات فعلية أو تنفيذ مدفوعات.</p>
 </main>
@@ -70,6 +72,10 @@ document.querySelectorAll('.tab').forEach(button=>button.addEventListener('click
  render();
  window.addEventListener("storage",event=>{if(event.key===key)render();});
 })();
+</script>
+<script src="/security-monitor-client.js" defer></script>
+<script>
+document.getElementById("lost-card-form")?.addEventListener("submit",async event=>{event.preventDefault();const status=document.getElementById("lost-card-status");status.textContent="جارٍ إرسال البلاغ…";try{const response=await fetch("/api/security-monitor",{method:"POST",credentials:"same-origin",headers:{"content-type":"application/json"},body:JSON.stringify({action:"lost-card",last4:document.getElementById("lost-last4").value.trim(),note:document.getElementById("lost-note").value.trim()})});const data=await response.json();if(!response.ok)throw new Error(data.error||"تعذر إرسال البلاغ");status.textContent=data.message||"تم تسجيل البلاغ.";event.target.reset();}catch(error){status.textContent=error.message;}});
 </script>
 <script src="/stream-wallet-app.js" defer></script>
 </body></html>
