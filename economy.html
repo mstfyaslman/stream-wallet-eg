@@ -39,55 +39,6 @@ footer{border-top:1px solid var(--border);margin-top:30px;padding:20px 0;color:v
 <section class="section"><div class="section-title"><h2>أسعار العملات مقابل الجنيه المصري</h2><span class="subtle">أسعار مرجعية متوسطة وليست أسعار بيع وشراء البنوك</span></div><div class="panel table-wrap"><table class="fx-table"><thead><tr><th>العملة</th><th>الرمز</th><th>قيمة الوحدة بالجنيه</th></tr></thead><tbody id="fx"><tr><td colspan="3">جارٍ تحميل أسعار الصرف…</td></tr></tbody></table><div class="subtle" id="fx-source" style="margin-top:9px"></div></div><p class="disclaimer" style="margin-top:10px">للسعر الرسمي وأسعار الشراء والبيع لدى البنوك المصرية، راجع البنك المركزي المصري أو البنك الذي تتعامل معه. هذه بيانات مرجعية للمعلومات وليست عرض صرف أو تنفيذ معاملة.</p></section>
 <section class="section"><div class="section-title"><h2>آخر أخبار الاقتصاد والأعمال</h2><span class="subtle">مقالات من مصادر خارجية — افتح الخبر الأصلي</span></div><div class="news-grid" id="news"><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div></div><p class="subtle" id="news-status" style="margin-top:8px">جارٍ جلب الأخبار…</p></section>
 
-<style>
-.bank-news-toolbar{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0}
-.bank-news-toolbar button{border:1px solid var(--border);border-radius:20px;background:#101e39;color:var(--text);padding:7px 12px;font:inherit;font-size:11px;cursor:pointer}
-.bank-news-toolbar button[aria-pressed="true"]{background:#542238;border-color:#a34c68}
-.bank-news-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:10px}
-.bank-news-group{background:var(--card);border:1px solid var(--border);border-radius:13px;padding:12px;min-width:0}
-.bank-news-group h3{font-size:13px;margin:0 0 8px;color:#f2f6ff}
-.bank-news-item{padding:9px 0;border-top:1px solid var(--border)}
-.bank-news-item:first-of-type{border-top:0}
-.bank-news-item strong{display:block;font-size:12px;line-height:1.7}
-.bank-news-meta{font-size:10px;color:#c18c9a;margin:3px 0}
-.bank-news-links{display:flex;gap:12px;flex-wrap:wrap;font-size:10px}
-.bank-news-empty{font-size:11px;color:var(--muted);padding:7px 0}
-.bank-news-status{font-size:10px;color:var(--muted)}
-</style>
-<section class="section" id="bank-news-live">
- <div class="section-title"><h2>موجز أخبار البنوك والأسواق — من مصادر الناشرين</h2><span class="bank-news-status" id="bank-news-updated">جارٍ الاتصال بالمصادر…</span></div>
- <p class="disclaimer">تُعرض الأخبار بعد التحقق من نطاق الناشر في بيانات موجز الأخبار. أخبار البنك الرسمية لا تُقبل إلا إذا كان نطاق المصدر تابعاً لموقع البنك المحدد. أخبار رويترز وبلومبرغ وغيرها تُعرض في تبويب منفصل كتغطية صحفية مستقلة. قد لا تنشر بعض البنوك أخباراً خلال آخر 14 يوماً، لذلك يظهر قسمها مع توضيح عدم وجود نتائج بدلاً من اختلاق أخبار.</p>
- <div class="bank-news-toolbar" role="group" aria-label="تصفية موجز الأخبار">
-  <button type="button" data-bank-news-filter="all" aria-pressed="true">الكل</button>
-  <button type="button" data-bank-news-filter="banks" aria-pressed="false">أخبار البنوك الرسمية</button>
-  <button type="button" data-bank-news-filter="sector" aria-pressed="false">أخبار القطاع المصرفي</button>
-  <button type="button" data-bank-news-filter="global" aria-pressed="false">رويترز والمصادر العالمية</button>
-  <button type="button" id="bank-news-refresh">تحديث ↻</button>
- </div>
- <div id="bank-news-content" class="bank-news-grid"><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div></div>
-</section>
-<script>
-(function(){
- "use strict";
- const root=document.getElementById("bank-news-content");
- const status=document.getElementById("bank-news-updated");
- const filters=[...document.querySelectorAll("[data-bank-news-filter]")];
- const refreshButton=document.getElementById("bank-news-refresh");
- let payload=null, active="all";
- const dateLabel=value=>{if(!value)return "تاريخ النشر غير محدد";const d=new Date(value);return Number.isNaN(d.getTime())?"تاريخ النشر غير محدد":d.toLocaleString("ar-EG",{dateStyle:"medium",timeStyle:"short",timeZone:"Africa/Cairo"})+" بتوقيت مصر";};
- function makeLink(href,label){try{const u=new URL(href);if(u.protocol!=="https:")return null;const a=document.createElement("a");a.href=u.href;a.target="_blank";a.rel="noopener noreferrer";a.textContent=label;return a;}catch{return null;}}
- function renderItem(item){const article=document.createElement("article");article.className="bank-news-item";const title=document.createElement("strong");title.textContent=item.title;const meta=document.createElement("div");meta.className="bank-news-meta";meta.textContent=item.publisher+" · "+dateLabel(item.published);const links=document.createElement("div");links.className="bank-news-links";const original=makeLink(item.url,"فتح الخبر الأصلي");const publisher=makeLink(item.publisherUrl,"موقع الناشر");if(original)links.append(original);if(publisher)links.append(publisher);article.append(title,meta,links);return article;}
- function groupCard(title,items,emptyText){const card=document.createElement("section");card.className="bank-news-group";const heading=document.createElement("h3");heading.textContent=title;card.append(heading);if(!items.length){const empty=document.createElement("div");empty.className="bank-news-empty";empty.textContent=emptyText;card.append(empty);}else items.slice(0,5).forEach(item=>card.append(renderItem(item)));return card;}
- function render(){root.replaceChildren();if(!payload){root.textContent="تعذر تحميل الموجز حالياً. استخدم زر التحديث للمحاولة مرة أخرى.";return;}
-  if(active==="all"||active==="banks"){const catalog=payload.bankSources||[];const all=payload.banks||[];catalog.forEach(bank=>{const items=all.filter(item=>item.sourceId===bank.id);root.append(groupCard(bank.name,items,"لا توجد أخبار منشورة ومتحقق من مصدرها خلال آخر 14 يوماً."));});}
-  if(active==="all"||active==="sector"){const items=payload.sector||[];root.append(groupCard("تغطية القطاع المصرفي — FirstBank Egypt",items,"لا توجد نتائج حديثة من مصدر القطاع حالياً."));}
-  if(active==="all"||active==="global"){const items=payload.global||[];const publishers=["Reuters","Bloomberg","CNBC","Financial Times"];const names={"Reuters":"رويترز","Bloomberg":"بلومبرغ","CNBC":"CNBC","Financial Times":"فاينانشال تايمز"};publishers.forEach(id=>root.append(groupCard(names[id],items.filter(item=>item.sourceId===id),"لا توجد نتائج حديثة من هذا الناشر حالياً.")));}
- }
- async function load(){refreshButton.disabled=true;status.textContent="جارٍ تحديث الأخبار…";try{const response=await fetch("/api/bank-news",{cache:"no-store"});if(!response.ok)throw new Error("HTTP "+response.status);payload=await response.json();render();status.textContent="آخر تحديث: "+dateLabel(payload.updatedAt)+" · تغطية "+Math.max(0,(payload.bankSources||[]).length-1)+" بنكاً + البنك المركزي";}catch(error){status.textContent="تعذر الاتصال بموجز الأخبار";if(!payload)render();}finally{refreshButton.disabled=false;}}
- filters.forEach(button=>button.addEventListener("click",()=>{active=button.dataset.bankNewsFilter;filters.forEach(b=>b.setAttribute("aria-pressed",String(b===button)));render();}));
- refreshButton.addEventListener("click",load);load();window.setInterval(load,5*60*1000);
-})();
-</script>
 
 <section class="section"><div class="section-title"><h2>مصادر المتابعة</h2></div><div class="grid">
 <div class="tile"><b>Reuters</b><div class="subtle">أخبار دولية وأسواق</div><a href="https://www.reuters.com/markets/" target="_blank" rel="noopener">الموقع الرسمي</a></div>
@@ -98,30 +49,7 @@ footer{border-top:1px solid var(--border);margin-top:30px;padding:20px 0;color:v
 <div class="tile"><b>IMF</b><div class="subtle">تقارير ومؤشرات الاقتصاد</div><a href="https://www.imf.org/en/Countries/EGY" target="_blank" rel="noopener">الموقع الرسمي</a></div>
 </div></section>
 
-<section class="section" id="bank-news-sources">
- <div class="section-title"><h2>أخبار البنوك من مصادرها الرسمية</h2><span class="subtle">الأولوية لبيانات البنك نفسه</span></div>
- <p class="disclaimer" style="margin-bottom:10px">افتح صفحة الأخبار أو البيانات الصحفية الرسمية لكل بنك. الخبر المنسوب إلى بنك يجب أن يحمل رابطاً إلى موقع البنك نفسه؛ أما التغطية الصحفية والتحليلات فستظهر منفصلة بوضوح. لا يعني وجود الرابط أن Stream Wallet شريك أو ممثل للبنك.</p>
- <div class="grid">
-  <div class="tile"><b>البنك المركزي المصري CBE</b><div class="subtle">قرارات الرقابة والسياسة النقدية وأخبار القطاع</div><a href="https://www.cbe.org.eg/en/news-publications" target="_blank" rel="noopener noreferrer">الأخبار والمنشورات الرسمية</a></div>
-  <div class="tile"><b>بنك مصر</b><div class="subtle">بيانات البنك وإعلاناته</div><a href="https://www.banquemisr.com/Home/ABOUT%20US/News" target="_blank" rel="noopener noreferrer">أخبار بنك مصر</a></div>
-  <div class="tile"><b>البنك التجاري الدولي CIB</b><div class="subtle">الأخبار والبيانات الصحفية</div><a href="https://www.cibeg.com/en/newsroom" target="_blank" rel="noopener noreferrer">غرفة أخبار CIB</a></div>
-  <div class="tile"><b>البنك الأهلي المصري NBE</b><div class="subtle">الموقع الرسمي وإعلانات البنك</div><a href="https://www.nbe.com.eg/" target="_blank" rel="noopener noreferrer">الموقع الرسمي للبنك الأهلي</a></div>
-  <div class="tile"><b>بنك القاهرة</b><div class="subtle">آخر الأخبار والبيانات الرسمية</div><a href="https://www.bdc.com.eg/bdcwebsite/root-nav/about/news-list.html" target="_blank" rel="noopener noreferrer">أخبار بنك القاهرة</a></div>
-  <div class="tile"><b>QNB مصر</b><div class="subtle">أخبار البنك ونتائجه</div><a href="https://www.qnb.com/sites/qnb/qnbegypt/page/en/enmorenews.html" target="_blank" rel="noopener noreferrer">أخبار QNB مصر</a></div>
-  <div class="tile"><b>ADCB مصر</b><div class="subtle">الأخبار والبيانات الصحفية</div><a href="https://www.adcb.com.eg/news/" target="_blank" rel="noopener noreferrer">أخبار ADCB مصر</a></div>
-  <div class="tile"><b>البنك العربي الأفريقي الدولي AAIB</b><div class="subtle">الأخبار الرسمية بالعربية</div><a href="https://aaib.com/ar/news" target="_blank" rel="noopener noreferrer">أخبار AAIB</a></div>
-  <div class="tile"><b>بنك الإسكندرية ALEXBANK</b><div class="subtle">التحديثات والإعلانات الصحفية</div><a href="https://www.alexbank.com/en/retail/our-group/media-and-news.html" target="_blank" rel="noopener noreferrer">أخبار ALEXBANK</a></div>
-  <div class="tile"><b>بنك قناة السويس</b><div class="subtle">أخبار البنك والبيانات الصحفية</div><a href="https://scbank.com.eg/news.aspx" target="_blank" rel="noopener noreferrer">أخبار بنك قناة السويس</a></div>
-  <div class="tile"><b>HSBC مصر</b><div class="subtle">إعلانات وتحديثات الخدمات</div><a href="https://www.hsbc.com.eg/notices/" target="_blank" rel="noopener noreferrer">إشعارات HSBC مصر</a></div>
-  <div class="tile"><b>بنك أبوظبي الأول مصر FABMISR</b><div class="subtle">البيانات الصحفية والنتائج</div><a href="https://www.fabmisr.com.eg/ar/press-room/2026/9m-2026" target="_blank" rel="noopener noreferrer">غرفة أخبار FABMISR</a></div>
- </div>
- <div class="section-title" style="margin-top:18px"><h2>متابعة تغطي البنوك المصرية على مستوى القطاع</h2></div>
- <div class="grid">
-  <div class="tile"><b>FirstBank Egypt</b><div class="subtle">متابعة متخصصة لأخبار البنوك المصرية، مع صفحات أخبار حسب البنك ومقارنات القطاع. مصدر صحفي مستقل وليس بديلاً عن بيان البنك.</div><a href="https://en.firstbankeg.com/List/10" target="_blank" rel="noopener noreferrer">أخبار القطاع المصرفي</a></div>
-  <div class="tile"><b>دليل البنوك المسجلة لدى البنك المركزي</b><div class="subtle">مرجع رسمي للتحقق من أسماء البنوك العاملة في مصر؛ استخدمه لاستكمال دليل البنوك وعدم إسقاط أي بنك.</div><a href="https://www.cbe.org.eg/-/media/project/cbe/page-content/rich-text/financial-stability/english/headoffices-eng-new26.pdf" target="_blank" rel="noopener noreferrer">قائمة البنوك المسجلة لدى CBE</a></div>
- </div>
- <p class="subtle" style="margin-top:9px">ملاحظة تغطية: أُدرجت هنا صفحات أخبار رسمية أمكن التحقق من وجودها. بقية البنوك تظل ضمن نطاق المتابعة عبر سجل CBE وتغطية القطاع، ولا نضع رابط غرفة أخبار مباشر لأي بنك قبل التحقق من عنوانه الرسمي.</p>
-</section>
+
 <p class="disclaimer">تنبيه مهم: المحتوى لأغراض الأخبار والمعلومات العامة فقط، وليس توصية استثمارية أو دعوة لشراء أو بيع أوراق مالية أو عملات. قد تتغير الأسعار بسرعة، وقد تتأخر البيانات أو تتوقف مؤقتاً؛ تحقق من المصدر الرسمي قبل اتخاذ أي قرار.</p>
 </main>
 <footer><div class="wrap">© Stream Wallet · غرفة الأخبار الاقتصادية · جميع الأخبار والبيانات تعود إلى مصادرها الأصلية. <span id="last-updated"></span></div></footer>
