@@ -2,10 +2,10 @@ const BANKS = [{"id":"CBE","name":"البنك المركزي المصري","doma
 const MEDIA = [{"id":"Reuters","name":"رويترز","domain":"reuters.com","query":"site:reuters.com/world OR site:reuters.com/markets OR site:reuters.com/business"},{"id":"Bloomberg","name":"بلومبرغ","domain":"bloomberg.com","query":"site:bloomberg.com/news OR site:bloomberg.com/markets"},{"id":"CNBC","name":"CNBC","domain":"cnbc.com","query":"site:cnbc.com/finance OR site:cnbc.com/2026"},{"id":"Financial Times","name":"فاينانشال تايمز","domain":"ft.com","query":"site:ft.com/content"},{"id":"FirstBank Egypt","name":"FirstBank Egypt","domain":"en.firstbankeg.com","query":"site:en.firstbankeg.com"}];
 
 function decodeXml(value) {
-  return String(value || "").replace(/<!\\[CDATA\\[([\\s\\S]*?)\\]\\]>/g, "$1")
+  return String(value || "").replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, "$1")
     .replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">")
     .replace(/&quot;/g, '"').replace(/&#39;|&apos;/g, "'")
-    .replace(/&#(\\d+);/g, (_, n) => String.fromCodePoint(Number(n)))
+    .replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(Number(n)))
     .replace(/&#x([0-9a-f]+);/gi, (_, n) => String.fromCodePoint(parseInt(n, 16))).trim();
 }
 function readTag(xml, name) {
@@ -13,7 +13,7 @@ function readTag(xml, name) {
   return m ? decodeXml(m[1]) : "";
 }
 function sourceUrl(item) {
-  const m = item.match(/<source\\b[^>]*\\burl=["']([^"']+)["'][^>]*>/i);
+  const m = item.match(/<source\b[^>]*\burl=["']([^"']+)["'][^>]*>/i);
   return m ? decodeXml(m[1]) : "";
 }
 function hostMatches(url, domain) {
