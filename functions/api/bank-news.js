@@ -72,7 +72,7 @@ export async function onRequestGet({ request }) {
     const data = await promise;
     return [key, data.sort((a, b) => (Date.parse(b.published || 0) || 0) - (Date.parse(a.published || 0) || 0)).slice(0, key === "banks" ? 60 : 24)];
   }));
-  const body = { updatedAt: new Date().toISOString(), coverage: { banks: BANKS.length, globalPublishers: MEDIA.length - 1, sectorPublishers: 1 }, errors: [] };
+  const body = { updatedAt: new Date().toISOString(), bankSources: BANKS.map(({ id, name, domain }) => ({ id, name, domain })), coverage: { banks: BANKS.length, globalPublishers: MEDIA.length - 1, sectorPublishers: 1 }, errors: [] };
   for (const [key, data] of results) body[key] = data;
   return new Response(JSON.stringify(body), {
     headers: {
