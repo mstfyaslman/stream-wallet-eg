@@ -31,6 +31,8 @@ jobs:
             'scheduled-payments.html',
             'telecom-partners.html',
             'index.html',
+            'economy.html',
+            'global-markets.html',
             'wallet.html',
             'payment-plans.html',
             'sites-directory.html',
@@ -83,5 +85,11 @@ jobs:
               }
             }
           }
-          console.log('All wallet pages, embassy/payment navigation links, and embedded JavaScript syntax are valid.');
+          const { spawnSync } = require('node:child_process');
+          const apiCheck = spawnSync(process.execPath, ['--input-type=module', '--check'], { input: fs.readFileSync('functions/api/bank-news.js', 'utf8'), encoding: 'utf8' });
+          if (apiCheck.status !== 0) {
+            console.error(apiCheck.stderr || apiCheck.stdout);
+            process.exit(apiCheck.status || 1);
+          }
+          console.log('All wallet, economy, and global-market pages plus bank-news API syntax are valid.');
           NODE
