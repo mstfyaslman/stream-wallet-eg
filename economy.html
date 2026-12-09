@@ -55,7 +55,7 @@ footer{border-top:1px solid var(--border);margin-top:30px;padding:20px 0;color:v
 .bank-news-status{font-size:10px;color:var(--muted)}
 </style>
 <section class="section" id="bank-news-live">
- <div class="section-title"><h2>موجز أخبار البنوك والأسواق — مباشر من مصادر الناشرين</h2><span class="bank-news-status" id="bank-news-updated">جارٍ الاتصال بالمصادر…</span></div>
+ <div class="section-title"><h2>موجز أخبار البنوك والأسواق — من مصادر الناشرين</h2><span class="bank-news-status" id="bank-news-updated">جارٍ الاتصال بالمصادر…</span></div>
  <p class="disclaimer">تُعرض الأخبار بعد التحقق من نطاق الناشر في بيانات موجز الأخبار. أخبار البنك الرسمية لا تُقبل إلا إذا كان نطاق المصدر تابعاً لموقع البنك المحدد. أخبار رويترز وبلومبرغ وغيرها تُعرض في تبويب منفصل كتغطية صحفية مستقلة. قد لا تنشر بعض البنوك أخباراً خلال آخر 14 يوماً، لذلك يظهر قسمها مع توضيح عدم وجود نتائج بدلاً من اختلاق أخبار.</p>
  <div class="bank-news-toolbar" role="group" aria-label="تصفية موجز الأخبار">
   <button type="button" data-bank-news-filter="all" aria-pressed="true">الكل</button>
@@ -83,7 +83,7 @@ footer{border-top:1px solid var(--border);margin-top:30px;padding:20px 0;color:v
   if(active==="all"||active==="sector"){const items=payload.sector||[];root.append(groupCard("تغطية القطاع المصرفي — FirstBank Egypt",items,"لا توجد نتائج حديثة من مصدر القطاع حالياً."));}
   if(active==="all"||active==="global"){const items=payload.global||[];const publishers=["Reuters","Bloomberg","CNBC","Financial Times"];const names={"Reuters":"رويترز","Bloomberg":"بلومبرغ","CNBC":"CNBC","Financial Times":"فاينانشال تايمز"};publishers.forEach(id=>root.append(groupCard(names[id],items.filter(item=>item.sourceId===id),"لا توجد نتائج حديثة من هذا الناشر حالياً.")));}
  }
- async function load(){refreshButton.disabled=true;status.textContent="جارٍ تحديث الأخبار…";try{const response=await fetch("/api/bank-news",{cache:"no-store"});if(!response.ok)throw new Error("HTTP "+response.status);payload=await response.json();render();status.textContent="آخر تحديث: "+dateLabel(payload.updatedAt)+" · تغطية "+((payload.bankSources||[]).length)+" بنكاً";}catch(error){status.textContent="تعذر الاتصال بموجز الأخبار";if(!payload)render();}finally{refreshButton.disabled=false;}}
+ async function load(){refreshButton.disabled=true;status.textContent="جارٍ تحديث الأخبار…";try{const response=await fetch("/api/bank-news",{cache:"no-store"});if(!response.ok)throw new Error("HTTP "+response.status);payload=await response.json();render();status.textContent="آخر تحديث: "+dateLabel(payload.updatedAt)+" · تغطية "+Math.max(0,(payload.bankSources||[]).length-1)+" بنكاً + البنك المركزي";}catch(error){status.textContent="تعذر الاتصال بموجز الأخبار";if(!payload)render();}finally{refreshButton.disabled=false;}}
  filters.forEach(button=>button.addEventListener("click",()=>{active=button.dataset.bankNewsFilter;filters.forEach(b=>b.setAttribute("aria-pressed",String(b===button)));render();}));
  refreshButton.addEventListener("click",load);load();window.setInterval(load,5*60*1000);
 })();
