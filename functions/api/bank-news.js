@@ -36,16 +36,16 @@ async function readFeed(source, group) {
   });
   if (!response.ok) throw new Error("feed " + response.status);
   const xml = await response.text();
-  const items = [...xml.matchAll(/<item(?:\\s[^>]*)?>([\\s\\S]*?)<\\/item>/gi)].map(match => {
+  const items = [...xml.matchAll(/<item(?:\s[^>]*)?>([\s\S]*?)<\/item>/gi)].map(match => {
     const item = match[1];
     const title = readTag(item, "title");
     const publisherUrl = sourceUrl(item);
     const link = readTag(item, "link");
     const published = readTag(item, "pubDate");
-    const description = readTag(item, "description").replace(/<[^>]*>/g, " ").replace(/\\s+/g, " ").trim();
+    const description = readTag(item, "description").replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim();
     if (!title || !link || !hostMatches(publisherUrl, source.domain)) return null;
     return {
-      title: title.replace(/\\s[-–|]\\s[^–|-]+$/, "").trim(),
+      title: title.replace(/\s[-–|]\s[^–|-]+$/, "").trim(),
       url: link,
       publisher: source.name,
       publisherUrl,
