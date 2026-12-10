@@ -20,4 +20,4 @@ jobs:
         with:
           node-version: 20
       - name: Test PayPal readiness endpoint stays disabled
-        run: node --test tests/paypal-readiness.test.cjs
+        run: node --test tests/paypal-readiness.test.cjs tests/paypal-sandbox-check.test.cjs
