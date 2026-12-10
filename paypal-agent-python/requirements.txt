@@ -1,0 +1,2 @@
+# Optional Python agent integration; separate from Cloudflare Pages Functions.
+paypal-agent-toolkit==1.11.0
