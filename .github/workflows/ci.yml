@@ -40,7 +40,8 @@ jobs:
             'payment-services.html',
             'service-payment.html',
             'government-services.html',
-            'national-services-travel.html'
+            'national-services-travel.html',
+            'revenue-center.html'
           ];
           for (const file of pages) {
             if (!fs.existsSync(file)) {
