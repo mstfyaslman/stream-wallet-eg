@@ -1,0 +1,23 @@
+name: PayPal readiness safety tests
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [feature/paypal-resilience-readiness]
+
+permissions:
+  contents: read
+
+jobs:
+  paypal-readiness-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Test PayPal readiness endpoint stays disabled
+        run: node --test tests/paypal-readiness.test.cjs tests/paypal-sandbox-check.test.cjs
