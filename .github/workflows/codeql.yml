@@ -1,21 +1,14 @@
-name: CodeQL Security Scan
+name: CodeQL Manual Deep Scan
 
+# GitHub's default CodeQL setup is enabled and owns automatic PR/push scanning.
+# This advanced configuration is intentionally manual-only to avoid duplicate
+# SARIF uploads and configuration conflicts with the default setup.
 on:
-  push:
-    branches: [main]
-  pull_request:
-    branches: [main]
-  schedule:
-    - cron: "23 2 * * 1"
   workflow_dispatch:
 
 permissions:
   actions: read
   contents: read
-
-concurrency:
-  group: codeql-${{ github.ref }}
-  cancel-in-progress: true
 
 jobs:
   analyze:
@@ -35,9 +28,6 @@ jobs:
           languages: ${{ matrix.language }}
           queries: security-extended
 
-      # GitHub's default CodeQL setup is enabled for this repository.
-      # Keep this advanced workflow as a local analysis/validation run, but
-      # do not upload a second SARIF configuration that GitHub rejects.
       - name: Perform CodeQL Analysis
         uses: github/codeql-action/analyze@v3
         with:
