@@ -88,3 +88,6 @@ jobs:
           }
           console.log('All wallet, economy, and global-market pages plus embedded JavaScript syntax are valid.');
           NODE
+
+      - name: Run payment integration safety tests
+        run: node --test tests/*.test.cjs
