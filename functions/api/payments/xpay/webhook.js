@@ -26,12 +26,17 @@ async function sign(secret, message) {
   return [...new Uint8Array(digest)].map((byte) => byte.toString(16).padStart(2, "0")).join("");
 }
 
+async function sha256Hex(value) {
+  const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(value));
+  return [...new Uint8Array(digest)].map((byte) => byte.toString(16).padStart(2, "0")).join("");
+}
+
 /*
- * XPay Pages Function: POST /api/payments/xpay/webhook
- * Verifies the raw-body HMAC signature and 5-minute replay window.
- * It deliberately does NOT fulfill orders or change wallet balances:
- * durable event deduplication and the approved payment ledger must be
- * connected before this endpoint can acknowledge events with 2xx.
+ * POST /api/payments/xpay/webhook
+ * Verifies the provider signature, enforces a short replay window, and
+ * persists each verified event in D1 with event-id deduplication.
+ * Persisting a webhook is NOT proof of payment: no order is marked paid,
+ * no wallet balance is changed, and no service is fulfilled here.
  */
 export async function onRequest({ request, env }) {
   if (request.method !== "POST") {
@@ -74,16 +79,57 @@ export async function onRequest({ request, env }) {
     return json({ provider: "xpay", status: "invalid_json" }, 400);
   }
 
-  if (!event || typeof event.id !== "string" || typeof event.type !== "string") {
+  if (!event || typeof event.id !== "string" || !event.id.trim() ||
+      typeof event.type !== "string" || !event.type.trim()) {
     return json({ provider: "xpay", status: "invalid_event" }, 400);
   }
 
-  // Fail closed until durable event deduplication and payment fulfillment exist.
-  return json({
-    provider: "xpay",
-    signatureVerified: true,
-    eventId: event.id,
-    status: "verified_but_processing_not_enabled",
-    message: "Webhook signature is valid; no wallet balance or order was changed."
-  }, 503);
+  if (event.id.length > 255 || event.type.length > 160) {
+    return json({ provider: "xpay", status: "event_fields_too_long" }, 400);
+  }
+
+  if (!env.DB || typeof env.DB.prepare !== "function") {
+    return json({ provider: "xpay", status: "event_storage_unavailable" }, 503);
+  }
+
+  try {
+    const payloadHash = await sha256Hex(rawBody);
+    const receivedAt = new Date().toISOString();
+    const result = await env.DB.prepare(
+      `INSERT OR IGNORE INTO xpay_webhook_events
+        (event_id, event_type, payload_sha256, processing_status, notification_status, received_at)
+       VALUES (?, ?, ?, 'received', 'pending', ?)`
+    ).bind(event.id, event.type, payloadHash, receivedAt).run();
+
+    const inserted = Number(result?.meta?.changes ?? result?.changes ?? 0) > 0;
+    if (!inserted) {
+      return json({
+        provider: "xpay",
+        signatureVerified: true,
+        eventId: event.id,
+        duplicate: true,
+        status: "duplicate_event_ignored",
+        paymentUpdated: false
+      }, 200);
+    }
+
+    return json({
+      provider: "xpay",
+      signatureVerified: true,
+      eventId: event.id,
+      duplicate: false,
+      status: "event_received",
+      notificationStatus: "pending",
+      paymentUpdated: false,
+      message: "تم حفظ إشعار المزود بأمان. لم يتم اعتماد الدفع أو تعديل رصيد المحفظة."
+    }, 202);
+  } catch {
+    return json({
+      provider: "xpay",
+      signatureVerified: true,
+      eventId: event.id,
+      status: "event_storage_failed",
+      paymentUpdated: false
+    }, 503);
+  }
 }
