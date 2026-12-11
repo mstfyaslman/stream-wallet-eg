@@ -95,3 +95,15 @@
 - [ ] تفعيل Live بعد موافقة منفصلة واختبار قبول نهائي.
 
 لم تُجرَ أي معاملة Sandbox أو Live، ولم تُخصم أموال، ولم يُشحن أي رصيد، ولم يُنشر تغيير Cloudflare في هذه المرحلة.
+
+
+## مستقبل إشعارات PayPal — مسار الاستقبال
+
+- المسار المضاف في فرع التكامل: `POST /api/payments/paypal/webhook`.
+- يعتمد على `PAYPAL_WEBHOOK_ID` وبيانات تطبيق PayPal المخزنة كأسرار Cloudflare.
+- يتحقق من كل إشعار عبر واجهة PayPal الرسمية `/v1/notifications/verify-webhook-signature` باستخدام بيانات النقل الأصلية والحدث كما وصل.
+- يحفظ الحدث بعد التحقق في جدول `payment_webhook_events` مع منع تكرار `provider_event_id`.
+- لا يغير رصيد المحفظة ولا يعلن نجاح طلب أو يسلّم خدمة؛ يلزم ربط الحدث بطلب خادمي والتحقق من المبلغ والعملة والمرجع قبل أي تنفيذ مالي.
+- بعد الدمج، يجب تطبيق migrations على قاعدة D1 البعيدة قبل اختبار endpoint. يلزم تسجيل عنوان HTTPS أعلاه داخل إعدادات تطبيق PayPal Developer ونسخ Webhook ID إلى Cloudflare.
+
+مرجع PayPal الرسمي للتحقق من التوقيع: https://developer.paypal.com/api/rest/webhooks/rest/
