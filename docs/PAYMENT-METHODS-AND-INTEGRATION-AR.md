@@ -61,3 +61,26 @@
 - لا يوجد في هذا التغيير ربط API مع بنك أو بوابة دفع أو محفظة هاتف.
 - لا يتم إنشاء أكواد دفع أو معاملات وهمية.
 - أي تفعيل مستقبلي يجب أن يكون في إضافة منفصلة ومراجعة، مع الحفاظ على الصفحات والوظائف الحالية وعدم استبدالها.
+
+## 7. تكامل XPay — الحالة الفنية
+
+- XPay مزود دفع خارجي مستقل؛ Stream Wallet / STREAM SALES منصة مستقلة وليست فرعًا أو شريكًا معلنًا لـ XPay.
+- أضيف مسار استقبال الإشعارات: `/api/payments/xpay/webhook`. يتحقق من ترويسة `XPay-Signature` باستخدام HMAC-SHA256 على النص الخام `timestamp.rawBody`، ويرفض التوقيع غير الصحيح أو الأقدم من 5 دقائق، ويحفظ `event.id` مرة واحدة في جدول صندوق الإشعارات.
+- أضيف مسار فحص حساب للقراءة فقط: `GET /api/payments/xpay`. لا ينفذ دفعات. وهو محمي بترويسة `X-Stream-Admin-Check` ويستعلم من `GET https://api.xpay.app/account` بمفتاح الخادم فقط. لا يرسل المفتاح أو بيانات الحساب الحساسة إلى المتصفح.
+- أسرار/متغيرات Cloudflare المطلوبة:
+  - `XPAY_SECRET_KEY` (أو الاسم البديل `XPAY_PRIVATE_KEY`): المفتاح السري على الخادم فقط.
+  - `XPAY_PUBLIC_KEY` (أو `XPAY_PUBLISHABLE_KEY`): المفتاح العام، ولا يُستخدم لإثبات الدفع.
+  - `XPAY_WEBHOOK_SECRET`: سر توقيع نقطة Webhook، منفصل لبيئة الاختبار والإنتاج.
+  - `XPAY_STATUS_CHECK_TOKEN`: رمز عشوائي قوي إضافي لحماية فحص حالة الحساب؛ لا تضعه في HTML أو JavaScript العام.
+- في لوحة XPay، أضف Webhook بعنوان `https://streamwallet-eg.com/api/payments/xpay/webhook` في وضع الاختبار أولًا، واختر فقط الأحداث التي يتعامل معها التطبيق. احتفظ بسر التوقيع في Cloudflare Secret. كرر الإعداد منفصلًا في وضع Live بعد اعتماد الحساب.
+- صيغة التوقيع الحالية حسب وثائق XPay: `XPay-Signature: t=<unix>,v1=<hex>`؛ التوقيع هو HMAC-SHA256 للمحتوى `<timestamp>.<raw request body>`. لا تعِد تسلسل JSON قبل التحقق.
+- في Hosted Checkout، ينشئ الخادم Checkout Session عبر `POST /checkout/sessions` ويعيد توجيه العميل إلى `session.url`. يجب أن تأتي الأسعار والمبالغ من كتالوج/طلب موثوق على الخادم، لا من قيمة يرسلها المتصفح وحده. مبالغ `unitAmount` بوحدات العملة الصغرى.
+- لا تعتبر `checkout.session.completed` وحده دليلًا على التحصيل: اقرأ `data.object.paymentStatus` ويجب أن تكون `paid`. قد تصل مدفوعات فوري لاحقًا عبر `checkout.session.async_payment_succeeded`. حالة `complete + unpaid` ليست مدفوعة.
+- الوضع الحالي: نقطة Webhook تتحقق وتحفظ الإشعار الموثق فقط، وفحص الحساب يقرأ حالة المفتاح. لم يُنفذ بعد إنشاء Checkout Session مرتبط بطلب موثوق ومستخدم مصادق، أو مطابقة المبلغ/العملة مع الطلب، أو التسوية، أو الاسترداد، أو تفعيل الخدمة. لذلك تظل `checkoutEnabled=false` و`fundsAccepted=false` حتى استكمال هذه الأجزاء واختبارها وموافقة XPay.
+- الوثائق الرسمية:
+  - التحقق من التوقيع: https://docs.xpay.app/en/integrate/webhooks/verifying-signatures
+  - إعداد Webhook: https://docs.xpay.app/en/integrate/webhooks/setting-up-an-endpoint
+  - Hosted Checkout: https://docs.xpay.app/en/integrate/integration-patterns/hosted-checkout
+  - فحص الحساب: https://docs.xpay.app/en/api-reference/account/getAccount
+  - حالة الجلسة: https://docs.xpay.app/en/integrate/webhooks/checking-session-status
+
