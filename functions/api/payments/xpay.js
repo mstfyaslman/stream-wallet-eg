@@ -17,6 +17,19 @@ export async function onRequest({ request, env }) {
     return json({ provider: "xpay", status: "method_not_allowed" }, 405);
   }
 
+  const statusToken = env.XPAY_STATUS_CHECK_TOKEN || "";
+  const presentedToken = request.headers.get("X-Stream-Admin-Check") || "";
+  if (!statusToken || !presentedToken || statusToken.length !== presentedToken.length) {
+    return json({ provider: "xpay", status: "admin_check_authorization_required" }, 401);
+  }
+  let tokenMismatch = 0;
+  for (let i = 0; i < statusToken.length; i += 1) {
+    tokenMismatch |= statusToken.charCodeAt(i) ^ presentedToken.charCodeAt(i);
+  }
+  if (tokenMismatch !== 0) {
+    return json({ provider: "xpay", status: "admin_check_authorization_required" }, 401);
+  }
+
   const secretKey = env.XPAY_SECRET_KEY || env.XPAY_PRIVATE_KEY || "";
   const publicKeyConfigured = Boolean(env.XPAY_PUBLIC_KEY || env.XPAY_PUBLISHABLE_KEY);
   const webhookConfigured = Boolean(env.XPAY_WEBHOOK_SECRET);
