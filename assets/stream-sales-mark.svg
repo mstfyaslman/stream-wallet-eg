@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-labelledby="title desc">
+<title id="title">Stream Sales</title><desc id="desc">Stream Sales app mark: a flowing S inside a secure shield.</desc>
+<defs>
+ <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#101827"/><stop offset="1" stop-color="#05070c"/></linearGradient>
+ <linearGradient id="red" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e34b63"/><stop offset="1" stop-color="#74172e"/></linearGradient>
+</defs>
+<rect x="8" y="8" width="240" height="240" rx="54" fill="url(#bg)" stroke="#401323" stroke-width="5"/>
+<path d="M128 28 207 58v58c0 53-31 91-79 115-48-24-79-62-79-115V58z" fill="#111827" stroke="url(#red)" stroke-width="8" stroke-linejoin="round"/>
+<path d="M169 83c-12-13-28-19-48-19-31 0-51 16-51 39 0 22 17 31 47 38l18 4c15 4 21 8 21 16 0 10-11 17-28 17-19 0-35-7-49-21l-22 23c17 19 42 29 70 29 34 0 58-17 58-44 0-22-15-34-46-41l-19-5c-15-4-21-7-21-14 0-8 9-14 23-14 15 0 28 5 39 15z" fill="#f7f4f5"/>
+<path d="M56 194h36" stroke="#c43a54" stroke-width="7" stroke-linecap="round"/>
+<path d="M164 194h36" stroke="#c43a54" stroke-width="7" stroke-linecap="round"/>
+<circle cx="128" cy="218" r="6" fill="#c43a54"/>
+</svg>
