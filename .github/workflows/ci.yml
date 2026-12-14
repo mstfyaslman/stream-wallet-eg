@@ -88,7 +88,7 @@ jobs:
             }
           }
           const pos = fs.readFileSync('stream-sales-pos.html', 'utf8');
-          if (/document\\s*\\.\\s*write\\s*\\(|\\beval\\s*\\(|new\\s+Function\\s*\\(/i.test(pos)) {
+          if (/document\s*\.\s*write\s*\(|\beval\s*\(|new\s+Function\s*\(/i.test(pos)) {
             console.error('Unsafe dynamic HTML/code execution pattern detected in STREAM SALES POS.');
             process.exit(1);
           }
