@@ -41,7 +41,8 @@ jobs:
             'service-payment.html',
             'government-services.html',
             'national-services-travel.html',
-            'revenue-center.html'
+            'revenue-center.html',
+            'stream-sales-pos.html'
           ];
           for (const file of pages) {
             if (!fs.existsSync(file)) {
@@ -86,7 +87,12 @@ jobs:
               }
             }
           }
-          console.log('All wallet, economy, and global-market pages plus embedded JavaScript syntax are valid.');
+          const pos = fs.readFileSync('stream-sales-pos.html', 'utf8');
+          if (/document\\s*\\.\\s*write\\s*\\(|\\beval\\s*\\(|new\\s+Function\\s*\\(/i.test(pos)) {
+            console.error('Unsafe dynamic HTML/code execution pattern detected in STREAM SALES POS.');
+            process.exit(1);
+          }
+          console.log('All wallet and STREAM SALES POS pages plus embedded JavaScript syntax are valid.');
           NODE
 
       - name: Run payment integration safety tests
