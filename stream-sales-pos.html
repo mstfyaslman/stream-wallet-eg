@@ -98,7 +98,8 @@ function showQR(d){const data=location.origin+location.pathname+'#invoice='+enco
 $('add-line').onclick=()=>addLine();$('save').onclick=()=>save().catch(e=>$('form-status').textContent='خطأ في الحفظ: '+e.message);$('reset').onclick=reset;$('discount').oninput=calc;$('tax').oninput=calc;$('filter').onchange=render;$('search').oninput=render;
 window.addEventListener('afterprint',()=>{$('print-root').classList.add('hidden');if(activePrintDoc)recordPrint(activePrintDoc,activePrinter,'print_dialog_closed').catch(()=>{});});
 window.addEventListener('hashchange',async()=>{const m=location.hash.match(/invoice=([^&]+)/);if(m){const d=await get(decodeURIComponent(m[1]));if(d)printDoc(d);}});
-$('printer-save').onclick=()=>savePrinter().catch(e=>$('printer-status').textContent='تعذر الحفظ: '+e.message);\nopenDB().then(d=>{db=d;addLine();render();renderPrinters();}).catch(e=>{$('mode-status').textContent='تعذر تشغيل التخزين المحلي: '+e.message;});
+$('printer-save').onclick=()=>savePrinter().catch(e=>$('printer-status').textContent='تعذر الحفظ: '+e.message);
+openDB().then(d=>{db=d;addLine();render();renderPrinters();}).catch(e=>{$('mode-status').textContent='تعذر تشغيل التخزين المحلي: '+e.message;});
 })();
 </script>
 </body></html>
