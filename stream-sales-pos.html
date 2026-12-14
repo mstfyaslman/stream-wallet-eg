@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080b12"><title>الفواتير ونقطة البيع | STREAM SALES</title>
+<style>
+:root{color-scheme:dark;--bg:#07090f;--panel:#111827;--panel2:#171b29;--line:#343044;--text:#f4edf1;--muted:#b7aab2;--red:#8f2945;--red2:#b13c5b;--ok:#76c7a1;--warn:#f0c27b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.75 Tahoma,Arial,sans-serif}header,main,footer{width:min(1180px,95%);margin:auto}header{padding:16px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}a{color:#f1b7c6}.muted{color:var(--muted);font-size:13px}.tag{display:inline-block;border:1px solid #704052;border-radius:20px;padding:2px 9px;font-size:11px;color:#f2b7c7}.panel{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:16px;margin:14px 0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}.field label{display:block;font-size:13px;color:#d8cbd1;margin:5px 0}.field input,.field select,.field textarea{width:100%;padding:10px;border:1px solid #51404b;border-radius:9px;background:#0b101b;color:var(--text);font:inherit}.btn{border:1px solid #a34a65;background:var(--red);color:white;padding:9px 14px;border-radius:9px;cursor:pointer;font:inherit}.btn.secondary{background:#222635;border-color:#454153}.btn:disabled{opacity:.5;cursor:not-allowed}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:600px}th,td{padding:9px;border-bottom:1px solid var(--line);text-align:right}th{color:#f1bdca;font-size:13px}.status{padding:10px;border-radius:9px;background:#211a21;color:#f0c5d0}.status.ok{background:#10251e;color:var(--ok)}.status.warn{background:#2b2115;color:var(--warn)}.invoice-card{border:1px solid var(--line);border-radius:11px;padding:12px;margin:9px 0;background:var(--panel2)}.hidden{display:none!important}.paper{background:white;color:#111;padding:22px;max-width:800px;margin:15px auto;direction:rtl}.paper table{min-width:0}.paper th,.paper td{color:#111;border-bottom:1px solid #ddd}.paper .qr{width:140px;height:140px;object-fit:contain}.paper h2{margin-top:0}@media print{body{background:#fff;color:#111}header,main,footer{display:none!important}#print-root{display:block!important}.paper{display:block!important;margin:0;max-width:none}.paper *{color:#111!important}}
+</style>
+</head>
+<body>
+<header><div><strong>STREAM SALES · الفواتير ونقطة البيع POS</strong><div class="muted">إدارة مسودات البيع والشراء والطباعة محليًا</div></div><nav><a href="/">العودة إلى Stream Wallet</a></nav></header>
+<main>
+<section class="panel">
+<span class="tag">نسخة تشغيل تجريبية محلية</span>
+<h1>الفواتير ونقطة البيع</h1>
+<p class="muted">يمكنك إنشاء أكثر من مسودة بيع أو شراء، حفظها على هذا المتصفح، فتحها لاحقًا، وطباعة مستند داخلي أو حفظه PDF. لا يتم تحصيل أموال أو إرسال مستندات إلى مصلحة الضرائب من هذه الصفحة.</p>
+<div class="status warn" id="mode-status">وضع تجريبي: البيانات محفوظة على هذا الجهاز/المتصفح فقط. لم يتم ربط حسابات التجار أو قاعدة بيانات سحابية أو منظومة الضرائب.</div>
+</section>
+<section class="panel">
+<h2>إنشاء فاتورة</h2>
+<div class="grid">
+<div class="field"><label for="kind">نوع العملية</label><select id="kind"><option value="sale">بيع</option><option value="purchase">شراء</option></select></div>
+<div class="field"><label for="customer">اسم العميل / المورد</label><input id="customer" maxlength="120" placeholder="اسم الطرف"></div>
+<div class="field"><label for="taxid">الرقم الضريبي (اختياري)</label><input id="taxid" maxlength="40" placeholder="يُدخل عند الحاجة"></div>
+<div class="field"><label for="currency">العملة</label><select id="currency"><option value="EGP">جنيه مصري EGP</option></select></div>
+</div>
+<div class="tablewrap"><table id="lines"><thead><tr><th>الصنف / الخدمة</th><th>الكمية</th><th>سعر الوحدة</th><th>الإجمالي</th><th></th></tr></thead><tbody id="line-body"></tbody></table></div>
+<div class="actions"><button class="btn secondary" id="add-line" type="button">+ إضافة صنف</button></div>
+<div class="grid" style="margin-top:12px">
+<div class="field"><label for="discount">خصم (جنيه)</label><input id="discount" type="number" min="0" step=".01" value="0"></div>
+<div class="field"><label for="tax">ضريبة (جنيه) — أدخلها وفق وضعك الضريبي</label><input id="tax" type="number" min="0" step=".01" value="0"></div>
+<div class="field"><label for="notes">ملاحظات</label><input id="notes" maxlength="300"></div>
+</div>
+<p><strong>الإجمالي: <span id="total">0.00</span> ج.م</strong></p>
+<div class="actions"><button class="btn" id="save" type="button">حفظ المسودة</button><button class="btn secondary" id="reset" type="button">فاتورة جديدة</button></div>
+<p class="muted" id="form-status" role="status"></p>
+</section>
+<section class="panel">
+<h2>سجل العمليات المحفوظة</h2>
+<div class="grid"><div class="field"><label for="filter">تصفية</label><select id="filter"><option value="all">الكل</option><option value="sale">مبيعات</option><option value="purchase">مشتريات</option></select></div><div class="field"><label for="search">بحث برقم الفاتورة أو الطرف</label><input id="search" placeholder="بحث"></div></div>
+<div id="records"></div>
+</section>
+<section class="panel">
+<h2>الاتصال والطباعة</h2>
+<ul class="muted">
+<li><b>USB أو الطابعة السلكية:</b> استخدم زر الطباعة ثم اختر الطابعة المتصلة من نافذة الطباعة في النظام. لا نعتمد WebUSB العام لأنه محدود الدعم وقد لا يعمل مع كل الطابعات.</li>
+<li><b>Wi-Fi / LAN:</b> اختر طابعة الشبكة من نافذة الطباعة إذا كان الجهاز ونظام التشغيل يريانها.</li>
+<li><b>Bluetooth:</b> اقترن بالطابعة من إعدادات الهاتف/النظام أولًا، ثم اطبع إذا ظهرت كطابعة مدعومة. دعم الطباعة المباشرة يختلف حسب الجهاز والمتصفح والطابعة.</li>
+<li><b>QR:</b> رمز داخلي لفتح نسخة الفاتورة في هذا المتصفح عند توفر سجلها. ليس QR ضريبيًا ولا يثبت التسجيل لدى مصلحة الضرائب.</li>
+</ul>
+</section>
+</main>
+<div id="print-root" class="hidden"></div>
+<footer class="muted" style="text-align:center;padding:22px">STREAM SALES · لا تستخدم هذه النسخة لإصدار فواتير ضريبية رسمية أو تسجيل معاملات حقيقية.</footer>
+<script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.4/build/qrcode.min.js"></script>
+<script>
+(function(){
+'use strict';
+const DB='streamSalesPosLocalV1', STORE='invoices'; let db=null, editing=null;
+const $=id=>document.getElementById(id);
+const money=n=>(Number(n)||0).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+function openDB(){return new Promise((resolve,reject)=>{if(!('indexedDB' in window)){reject(new Error('المتصفح لا يدعم التخزين المحلي المطلوب'));return;}const req=indexedDB.open(DB,1);req.onupgradeneeded=()=>{const d=req.result;if(!d.objectStoreNames.contains(STORE)){const s=d.createObjectStore(STORE,{keyPath:'id'});s.createIndex('createdAt','createdAt');s.createIndex('kind','kind');}};req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);});}
+function tx(mode,fn){return new Promise((resolve,reject)=>{const t=db.transaction(STORE,mode),s=t.objectStore(STORE);let result;try{result=fn(s);}catch(e){reject(e);return;}t.oncomplete=()=>resolve(result);t.onerror=()=>reject(t.error);t.onabort=()=>reject(t.error||new Error('تعذر حفظ البيانات'));});}
+function all(){return new Promise((resolve,reject)=>{const r=db.transaction(STORE).objectStore(STORE).getAll();r.onsuccess=()=>resolve(r.result||[]);r.onerror=()=>reject(r.error);});}
+function addLine(item={name:'',qty:1,price:0}){const tr=document.createElement('tr');tr.innerHTML='<td><input aria-label="الصنف" maxlength="120" class="ln-name" value=""></td><td><input aria-label="الكمية" class="ln-qty" type="number" min="0.001" step="0.001" value="1"></td><td><input aria-label="سعر الوحدة" class="ln-price" type="number" min="0" step=".01" value="0"></td><td class="ln-total">0.00</td><td><button class="btn secondary ln-remove" type="button">حذف</button></td>';tr.querySelector('.ln-name').value=item.name;tr.querySelector('.ln-qty').value=item.qty;tr.querySelector('.ln-price').value=item.price;tr.querySelectorAll('input').forEach(x=>x.addEventListener('input',calc));tr.querySelector('.ln-remove').onclick=()=>{tr.remove();if(!$('line-body').children.length)addLine();calc();};$('line-body').append(tr);calc();}
+function getLines(){return [...$('line-body').querySelectorAll('tr')].map(tr=>({name:tr.querySelector('.ln-name').value.trim(),qty:Number(tr.querySelector('.ln-qty').value),price:Number(tr.querySelector('.ln-price').value)})).filter(x=>x.name&&x.qty>0&&x.price>=0);}
+function totals(lines){const subtotal=lines.reduce((a,x)=>a+x.qty*x.price,0),discount=Math.max(0,Number($('discount').value)||0),tax=Math.max(0,Number($('tax').value)||0);return {subtotal,discount,tax,total:Math.max(0,subtotal-discount+tax)};}
+function calc(){let sum=0;[...$('line-body').children].forEach(tr=>{const q=Math.max(0,Number(tr.querySelector('.ln-qty').value)||0),p=Math.max(0,Number(tr.querySelector('.ln-price').value)||0),v=q*p;tr.querySelector('.ln-total').textContent=money(v);sum+=v;});const t=Math.max(0,sum-Math.max(0,Number($('discount').value)||0)+Math.max(0,Number($('tax').value)||0));$('total').textContent=money(t);}
+function reset(){editing=null;$('kind').value='sale';$('customer').value='';$('taxid').value='';$('discount').value='0';$('tax').value='0';$('notes').value='';$('line-body').replaceChildren();addLine();$('form-status').textContent='';$('save').textContent='حفظ المسودة';}
+async function save(){const lines=getLines();if(!lines.length){$('form-status').textContent='أدخل صنفًا واحدًا صحيحًا على الأقل.';return;}const t=totals(lines);if(t.discount>t.subtotal){$('form-status').textContent='الخصم لا يمكن أن يتجاوز قيمة الأصناف.';return;}const old=editing?await get(editing):null;const doc={id:editing||('SW-'+Date.now().toString(36).toUpperCase()+'-'+crypto.randomUUID().slice(0,8).toUpperCase()),kind:$('kind').value,party:$('customer').value.trim(),taxId:$('taxid').value.trim(),currency:'EGP',lines,discount:t.discount,tax:t.tax,subtotal:t.subtotal,total:t.total,notes:$('notes').value.trim(),createdAt:old?.createdAt||new Date().toISOString(),updatedAt:new Date().toISOString(),status:'draft',recordType:'internal-demo'};await tx('readwrite',s=>s.put(doc));editing=doc.id;$('form-status').textContent='تم حفظ المسودة على هذا المتصفح فقط: '+doc.id;await render();$('save').textContent='تحديث المسودة';}
+function get(id){return new Promise((resolve,reject)=>{const r=db.transaction(STORE).objectStore(STORE).get(id);r.onsuccess=()=>resolve(r.result||null);r.onerror=()=>reject(r.error);});}
+async function render(){const docs=(await all()).sort((a,b)=>b.createdAt.localeCompare(a.createdAt)),f=$('filter').value,q=$('search').value.trim().toLowerCase();$('records').replaceChildren();const filtered=docs.filter(d=>(f==='all'||d.kind===f)&&(!q||(d.id+' '+d.party).toLowerCase().includes(q)));if(!filtered.length){$('records').textContent='لا توجد عمليات مطابقة.';return;}filtered.forEach(d=>{const c=document.createElement('article');c.className='invoice-card';const h=document.createElement('strong');h.textContent=(d.kind==='sale'?'بيع':'شراء')+' · '+d.id;c.append(h);const p=document.createElement('p');p.className='muted';p.textContent=(d.party||'بدون اسم طرف')+' · '+money(d.total)+' ج.م · مسودة داخلية';c.append(p);const a=document.createElement('div');a.className='actions';[['فتح للتعديل',()=>load(d.id)],['طباعة / PDF',()=>printDoc(d)],['QR داخلي',()=>showQR(d)],['حذف',()=>removeDoc(d.id)]].forEach(([label,fn])=>{const b=document.createElement('button');b.type='button';b.className='btn secondary';b.textContent=label;b.onclick=fn;a.append(b);});c.append(a);$('records').append(c);});}
+async function load(id){const d=await get(id);if(!d)return;editing=id;$('kind').value=d.kind;$('customer').value=d.party;$('taxid').value=d.taxId;$('discount').value=d.discount;$('tax').value=d.tax;$('notes').value=d.notes;$('line-body').replaceChildren();d.lines.forEach(addLine);calc();$('save').textContent='تحديث المسودة';$('form-status').textContent='تعديل المسودة '+id;window.scrollTo({top:0,behavior:'smooth'});}
+async function removeDoc(id){if(!confirm('حذف المسودة '+id+'؟'))return;await tx('readwrite',s=>s.delete(id));if(editing===id)reset();render();}
+function makePaper(d,qrData){const root=$('print-root');root.replaceChildren();const paper=document.createElement('article');paper.className='paper';const title=document.createElement('h2');title.textContent='STREAM SALES — '+(d.kind==='sale'?'فاتورة بيع داخلية':'فاتورة شراء داخلية');paper.append(title);const meta=document.createElement('p');meta.textContent='رقم المستند: '+d.id+' | التاريخ: '+new Date(d.createdAt).toLocaleString('ar-EG')+' | الحالة: مسودة';paper.append(meta);const party=document.createElement('p');party.textContent=(d.kind==='sale'?'العميل: ':'المورد: ')+(d.party||'—')+' | الرقم الضريبي: '+(d.taxId||'—');paper.append(party);const table=document.createElement('table');table.innerHTML='<thead><tr><th>الصنف</th><th>الكمية</th><th>سعر الوحدة</th><th>الإجمالي</th></tr></thead>';const body=document.createElement('tbody');d.lines.forEach(x=>{const tr=document.createElement('tr');[x.name,x.qty,money(x.price),money(x.qty*x.price)].forEach(v=>{const td=document.createElement('td');td.textContent=v;tr.append(td);});body.append(tr);});table.append(body);paper.append(table);const sums=document.createElement('p');sums.textContent='الإجمالي قبل الخصم: '+money(d.subtotal)+' ج.م | الخصم: '+money(d.discount)+' | الضريبة المدخلة: '+money(d.tax)+' | الإجمالي: '+money(d.total)+' ج.م';paper.append(sums);if(d.notes){const n=document.createElement('p');n.textContent='ملاحظات: '+d.notes;paper.append(n);}const note=document.createElement('p');note.textContent='مستند داخلي تجريبي غير ضريبي — لا يثبت السداد أو التسجيل لدى مصلحة الضرائب المصرية.';paper.append(note);const img=document.createElement('img');img.className='qr';img.alt='QR داخلي';img.id='paper-qr';paper.append(img);const caption=document.createElement('small');caption.textContent='QR داخلي لعرض سجل المسودة في هذا المتصفح فقط.';paper.append(caption);root.append(paper);if(window.QRCode&&qrData){QRCode.toDataURL(qrData,{width:180,margin:1},(err,url)=>{if(!err)img.src=url;});}}
+function printDoc(d){makePaper(d,location.origin+location.pathname+'#invoice='+encodeURIComponent(d.id));$('print-root').classList.remove('hidden');setTimeout(()=>window.print(),250);}
+function showQR(d){const data=location.origin+location.pathname+'#invoice='+encodeURIComponent(d.id);if(window.QRCode){QRCode.toDataURL(data,{width:240,margin:2},(err,url)=>{if(err)return alert('تعذر إنشاء QR في الوقت الحالي.');const w=window.open('','_blank','width=360,height=430');if(!w)return alert('اسمح بالنوافذ المنبثقة لعرض QR.');w.document.write('<title>QR داخلي</title><body style="font-family:Arial;text-align:center;background:#fff;color:#111"><h3>QR داخلي · '+d.id+'</h3><img width="240" src="'+url+'"><p>ليس رمزًا ضريبيًا.</p></body>');w.document.close();});}else alert('مكتبة QR غير متاحة؛ تحقق من الاتصال بالإنترنت.');}
+$('add-line').onclick=()=>addLine();$('save').onclick=()=>save().catch(e=>$('form-status').textContent='خطأ في الحفظ: '+e.message);$('reset').onclick=reset;$('discount').oninput=calc;$('tax').oninput=calc;$('filter').onchange=render;$('search').oninput=render;
+window.addEventListener('afterprint',()=>{$('print-root').classList.add('hidden');});
+window.addEventListener('hashchange',async()=>{const m=location.hash.match(/invoice=([^&]+)/);if(m){const d=await get(decodeURIComponent(m[1]));if(d)printDoc(d);}});
+openDB().then(d=>{db=d;addLine();render();}).catch(e=>{$('mode-status').textContent='تعذر تشغيل التخزين المحلي: '+e.message;});
+})();
+</script>
+</body></html>
