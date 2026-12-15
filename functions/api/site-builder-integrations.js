@@ -25,7 +25,7 @@ export async function onRequest({request,env}){
   return r.meta?.changes?json({success:true}):json({error:"الطلب غير موجود."},404);
  }
  const t=token(request);if(!t)return json({error:"مفتاح التاجر مطلوب."},401);
- const key=await env.DB.prepare("SELECT id FROM site_builder_keys WHERE token_hash=? AND revoked_at IS NULL").bind(await digest(t)).first();
+ const key=await env.DB.prepare("SELECT k.id FROM site_builder_keys k JOIN stream_partner_consents c ON c.jotform_submission_id=k.consent_submission_id AND c.status='approved' WHERE k.token_hash=? AND k.revoked_at IS NULL").bind(await digest(t)).first();
  if(!key)return json({error:"مفتاح غير صحيح أو ملغى."},401);
  let b;try{b=await request.json()}catch{return json({error:"بيانات غير صالحة."},400)}
  const provider=String(b.provider||"");const environment=["sandbox","live"].includes(b.environment)?b.environment:"sandbox";
