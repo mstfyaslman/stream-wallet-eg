@@ -24,7 +24,7 @@ export async function onRequest({ request, env }) {
   if (!env.DB) return json({ error: "قاعدة البيانات غير مهيأة. يلزم تشغيل migration 0006_site_builder.sql على D1." }, 503);
   const token = getToken(request);
   if (!token) return json({ error: "أدخل مفتاح دخول التاجر الصحيح." }, 401);
-  const row = await env.DB.prepare("SELECT id FROM site_builder_keys WHERE token_hash = ? AND revoked_at IS NULL").bind(await digest(token)).first();
+  const row = await env.DB.prepare("SELECT k.id FROM site_builder_keys k JOIN stream_partner_consents c ON c.jotform_submission_id = k.consent_submission_id AND c.status = 'approved' WHERE k.token_hash = ? AND k.revoked_at IS NULL").bind(await digest(token)).first();
   if (!row?.id) return json({ error: "مفتاح الدخول غير صحيح أو تم إلغاؤه." }, 401);
   if (request.method === "GET") {
     const saved = await env.DB.prepare("SELECT site_json AS site, updated_at AS updatedAt FROM site_builder_sites WHERE key_id = ?").bind(row.id).first();
