@@ -58,6 +58,13 @@ export async function onRequest({ request, env }) {
   if (request.method === "POST") {
     let body;
     try { body = await request.json(); } catch { return json({ error: "بيانات غير صالحة." }, 400); }
+    if (body?.action === "approveConsent") {
+      const submissionId = String(body?.consentSubmissionId || "").trim().replace(/[^0-9]/g, "").slice(0, 20);
+      if (!submissionId) return json({ error: "أدخل رقم طلب Jotform الصحيح." }, 400);
+      const id = crypto.randomUUID();
+      await env.DB.prepare("INSERT INTO stream_partner_consents (id, jotform_submission_id, status, reviewed_by, review_note) VALUES (?, ?, 'approved', ?, ?) ON CONFLICT(jotform_submission_id) DO UPDATE SET status='approved', reviewed_by=excluded.reviewed_by, reviewed_at=datetime('now'), review_note=excluded.review_note").bind(id, submissionId, owner, "تمت المراجعة اليدوية من لوحة مالك Stream").run();
+      return json({ success: true, consentSubmissionId: submissionId, message: "تم تسجيل اعتماد الموافقة بعد مراجعتها يدويًا في Jotform." }, 201);
+    }
     const label = String(body?.label || "").trim().slice(0, 70);
     const consentSubmissionId = String(body?.consentSubmissionId || "").trim().replace(/[^0-9]/g, "").slice(0, 20);
     if (!label) return json({ error: "اكتب اسمًا للتاجر أو المتجر." }, 400);
