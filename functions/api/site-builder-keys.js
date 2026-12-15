@@ -52,19 +52,23 @@ export async function onRequest({ request, env }) {
   const owner = ownerKey(user);
   if (!isAdmin(user, env)) return json({ error: "هذه الوظيفة متاحة لمالك المنصة فقط." }, 403);
   if (request.method === "GET") {
-    const rows = await env.DB.prepare("SELECT id, label, token_prefix AS tokenPrefix, created_at AS createdAt, revoked_at AS revokedAt FROM site_builder_keys WHERE owner_key = ? ORDER BY created_at DESC LIMIT 30").bind(owner).all();
+    const rows = await env.DB.prepare("SELECT id, label, token_prefix AS tokenPrefix, consent_submission_id AS consentSubmissionId, created_at AS createdAt, revoked_at AS revokedAt FROM site_builder_keys WHERE owner_key = ? ORDER BY created_at DESC LIMIT 30").bind(owner).all();
     return json({ authenticated: true, keys: rows.results || [] });
   }
   if (request.method === "POST") {
     let body;
     try { body = await request.json(); } catch { return json({ error: "بيانات غير صالحة." }, 400); }
     const label = String(body?.label || "").trim().slice(0, 70);
+    const consentSubmissionId = String(body?.consentSubmissionId || "").trim().replace(/[^0-9]/g, "").slice(0, 20);
     if (!label) return json({ error: "اكتب اسمًا للتاجر أو المتجر." }, 400);
+    if (!consentSubmissionId) return json({ error: "لا يمكن إصدار مفتاح قبل مراجعة موافقة الشركة في Jotform وإدخال رقم الطلب." }, 400);
+    const consent = await env.DB.prepare("SELECT id FROM stream_partner_consents WHERE jotform_submission_id = ? AND status = 'approved'").bind(consentSubmissionId).first();
+    if (!consent?.id) return json({ error: "لم يتم اعتماد هذا الطلب بعد. راجع موافقة الشركة وسجّل اعتمادها أولاً." }, 409);
     const count = await env.DB.prepare("SELECT COUNT(*) AS total FROM site_builder_keys WHERE owner_key = ? AND revoked_at IS NULL").bind(owner).first();
     if (Number(count?.total || 0) >= 20) return json({ error: "وصلت إلى الحد الأقصى وهو 20 مفتاحًا نشطًا لهذا الحساب." }, 409);
     const token = randomToken();
     const id = crypto.randomUUID();
-    await env.DB.prepare("INSERT INTO site_builder_keys (id, owner_key, label, token_hash, token_prefix) VALUES (?, ?, ?, ?, ?)").bind(id, owner, label, await digest(token), token.slice(0, 10) + "…").run();
+    await env.DB.prepare("INSERT INTO site_builder_keys (id, owner_key, label, token_hash, token_prefix, consent_submission_id) VALUES (?, ?, ?, ?, ?, ?)").bind(id, owner, label, await digest(token), token.slice(0, 10) + "…", consentSubmissionId).run();
     return json({ success: true, key: token, warning: "يظهر المفتاح الكامل مرة واحدة فقط. انسخه واحتفظ به بأمان." }, 201);
   }
   let body;
