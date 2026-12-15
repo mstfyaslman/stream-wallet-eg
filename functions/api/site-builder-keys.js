@@ -26,6 +26,11 @@ async function currentUser(request, env) {
   } catch { return null; }
 }
 function ownerKey(user) { return user.provider + ":" + String(user.id).slice(0, 100); }
+function isAdmin(user, env) {
+  if (!user || !env.STREAM_ADMIN_USERS) return false;
+  const identity = (String(user.provider) + ":" + String(user.username || "")).toLowerCase();
+  return env.STREAM_ADMIN_USERS.split(",").map(x => x.trim().toLowerCase()).includes(identity);
+}
 function sameOrigin(request) {
   const origin = request.headers.get("Origin");
   return !origin || new URL(origin).host === new URL(request.url).host;
@@ -45,6 +50,7 @@ export async function onRequest({ request, env }) {
   const user = await currentUser(request, env);
   if (!user) return json({ error: "سجّل الدخول بحسابك أولاً.", authenticated: false }, 401);
   const owner = ownerKey(user);
+  if (!isAdmin(user, env)) return json({ error: "هذه الوظيفة متاحة لمالك المنصة فقط." }, 403);
   if (request.method === "GET") {
     const rows = await env.DB.prepare("SELECT id, label, token_prefix AS tokenPrefix, created_at AS createdAt, revoked_at AS revokedAt FROM site_builder_keys WHERE owner_key = ? ORDER BY created_at DESC LIMIT 30").bind(owner).all();
     return json({ authenticated: true, keys: rows.results || [] });
