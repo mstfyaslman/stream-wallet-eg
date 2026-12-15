@@ -53,7 +53,7 @@
 2. طبّق migrations بالترتيب، بما فيها:
    - `0006_site_builder.sql`
    - `0007_site_builder_integrations.sql`
-3. أضف متغيرًا عاديًا في إعدادات Pages باسم `STREAM_ADMIN_USERS` وقيمته قائمة سماح لمالك المنصة بصيغة `github:USERNAME` أو `gitlab:USERNAME` (يمكن الفصل بفاصلة). لا تضع أسماء التجار هنا.
+3. أضف متغيرًا عاديًا في إعدادات Pages باسم `STREAM_ADMIN_USERS` وقيمته `github:mstfyaslman` (هوية حساب GitHub المالك الحالية). يمكن إضافة هويات مالك إضافية بصيغة `github:USERNAME` أو `gitlab:USERNAME` مفصولة بفواصل. لا تضع أسماء التجار هنا.
 4. يجب أن يكون `AUTH_SESSION_SECRET` وOAuth credentials الخاصة بتسجيل الدخول مضبوطة كـSecrets في Cloudflare.
 
 ### نموذج الصلاحيات
