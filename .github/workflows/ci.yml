@@ -29,6 +29,7 @@ jobs:
           const vm = require('node:vm');
           const pages = [
             'scheduled-payments.html',
+            'site-builder.html',
             'telecom-partners.html',
             'index.html',
             'economy.html',
