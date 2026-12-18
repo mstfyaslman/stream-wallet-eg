@@ -6,7 +6,7 @@ Status: planning specification. This document does not claim that social-network
 
 Build one unified, platform-neutral Creator Studio inside MyMusic. Do not prioritize YouTube, Facebook, Instagram, TikTok, X, or other supported destinations. The same workspace should prepare content for all destinations, while each destination adapter exposes only capabilities actually approved by that provider.
 
-MyMusic remains ad-free. Stream Wallet and Stream Sales remain separate products; this work must not change their code, services, credentials, or deployment configuration.
+MyMusic must never use disruptive ads that interrupt playback, block content, imitate security warnings, trigger deceptive pop-ups, or force an ad before every song/download. A modest, clearly labeled, frequency-capped ad model may support free access only where it respects user choice and applicable policies. Stream Wallet and Stream Sales remain separate products; this work must not change their code, services, credentials, or deployment configuration.
 
 ## Unified workspace
 
