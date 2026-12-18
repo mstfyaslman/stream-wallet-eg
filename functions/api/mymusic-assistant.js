@@ -18,7 +18,7 @@ export async function onRequest({ request, env }) {
   const prompt = typeof body?.prompt === "string" ? body.prompt.trim().slice(0, 1800) : "";
   if (!prompt) return json({ error: "اكتب سؤالك أولًا." }, 400);
   const system = "أنت مساعد MyMusic لاكتشاف الموسيقى. أجب بالعربية أو الإنجليزية حسب لغة السؤال. ساعد في اقتراح طرق البحث، شرح بيانات الفنانين والألبومات، وترجمة عناوين ووصف قصير يقدمه المستخدم. لا تخترع نتائج تعرف صوتي أو روابط أو أسماء أغنيات. لا تنقل كلمات أغنيات محمية كاملة أو مقاطع طويلة؛ يمكن تلخيص المعنى أو ترجمة مقتطف قصير يقدمه المستخدم ضمن الحدود المسموح بها. وجّه المستخدم إلى مصادر الاستماع الرسمية، ولا توحِ بتنزيل غير مصرح به.";
-  const models = ["gemini-3.8-flash", "gemini-4-hydrogen", "gemini-3.5-flash-lite"];
+  const models = ["gemini-3.8-flash", "gemini-3.5-flash-lite"];
   let last = "";
   for (const model of models) {
     try {
