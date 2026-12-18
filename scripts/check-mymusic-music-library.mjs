@@ -19,7 +19,7 @@ for (const language of ["Arabic","English","French","Spanish","German","Hindi","
 assert.ok(api.includes("GEMINI_API_KEY"), "Gemini server-side key check missing");
 assert.ok(api.includes("SOCIAL_KV"), "Translation rate-limit KV check missing");
 
-const scripts = [...html.matchAll(/<script>([\\s\\S]*?)<\\/script>/g)];
+const scripts = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)];
 assert.equal(scripts.length, 1, "Expected one inline application script");
 const dir = mkdtempSync(join(tmpdir(), "mymusic-check-"));
 try {
