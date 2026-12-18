@@ -281,9 +281,9 @@ export async function onRequest({ request, env }) {
     const state = randomToken(32);
     const verifier = randomToken(48);
     const challenge = b64url(new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(verifier))));
-    await env.SOCIAL_KV.put("mymusic:youtube:oauth-state:" + state, JSON.stringify({
+    await env.SOCIAL_KV.put("mymusic:youtube:oauth-state:" + state, await sealAccount({
       verifier, next: safeNext(url.searchParams.get("next")), createdAt: Date.now()
-    }), { expirationTtl: 600 });
+    }, env.AUTH_SESSION_SECRET), { expirationTtl: 600 });
     const auth = new URL("https://accounts.google.com/o/oauth2/v2/auth");
     auth.searchParams.set("client_id", env.YOUTUBE_CLIENT_ID);
     auth.searchParams.set("redirect_uri", REDIRECT_URI);
@@ -308,7 +308,9 @@ export async function onRequest({ request, env }) {
       return redirect(ORIGIN + "/mymusic/youtube-studio.html?youtube_error=state", clear);
     }
     await env.SOCIAL_KV.delete("mymusic:youtube:oauth-state:" + state);
-    const pending = JSON.parse(stored);
+    let pending;
+    try { pending = await openAccount(stored, env.AUTH_SESSION_SECRET); }
+    catch { return redirect(ORIGIN + "/mymusic/youtube-studio.html?youtube_error=state", clear); }
     if (url.searchParams.get("error")) {
       return redirect(ORIGIN + safeNext(pending.next) + "?youtube_error=consent", clear);
     }
