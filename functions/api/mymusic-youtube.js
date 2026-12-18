@@ -112,6 +112,16 @@ async function publicRequest(path, apiKey) {
   if (!response.ok) throw new Error(data?.error?.message || "تعذر جلب القناة العامة.");
   return data;
 }
+async function publicRateLimit(request, env, limit = 12) {
+  if (!env.SOCIAL_KV) return true;
+  const ip = request.headers.get("CF-Connecting-IP") || "unknown";
+  const digest = new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(ip)));
+  const key = "mymusic:youtube:public:" + [...digest].map(b => b.toString(16).padStart(2, "0")).join("");
+  const count = Number(await env.SOCIAL_KV.get(key) || 0);
+  if (count >= limit) return false;
+  await env.SOCIAL_KV.put(key, String(count + 1), { expirationTtl: 600 });
+  return true;
+}
 async function accessFor(sub, env) {
   const key = "mymusic:youtube:account:" + sub;
   const raw = await env.SOCIAL_KV.get(key);
@@ -305,6 +315,7 @@ export async function onRequest({ request, env }) {
   if (action === "public-search") {
     const issue = env.YOUTUBE_API_KEY ? "" : "يلزم إعداد YOUTUBE_API_KEY للبحث عن القنوات العامة.";
     if (issue) return json({ error: issue }, 503);
+    if (!(await publicRateLimit(request, env, 10))) return json({ error: "وصلت إلى حد البحث المؤقت. انتظر قليلًا ثم أعد المحاولة." }, 429);
     const q = (url.searchParams.get("q") || "").trim().slice(0, 160);
     if (!q) return json({ error: "اكتب اسم القناة أو رابطها." }, 400);
     try {
