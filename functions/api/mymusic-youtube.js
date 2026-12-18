@@ -233,6 +233,7 @@ export async function onRequest({ request, env }) {
   if (request.method !== "GET" && request.method !== "POST") return json({ error: "Method not allowed." }, 405);
   const url = new URL(request.url);
   const action = (url.searchParams.get("action") || "me").toLowerCase();
+  if (action !== "logout" && request.method !== "GET") return json({ error: "Method not allowed." }, 405);
   const clearState = cookie(STATE_COOKIE, "", 0);
   const clearSession = cookie(SESSION_COOKIE, "", 0);
 
