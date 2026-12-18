@@ -102,7 +102,32 @@ jobs:
               process.exit(1);
             }
           }
-          console.log('Wallet and MyMusic pages, navigation, and embedded JavaScript syntax are valid.');
+          const mymusicFunctions = [
+            'functions/api/song-comments.js',
+            'functions/api/translate-captions.js',
+            'functions/share/song/[id].js'
+          ];
+          for (const file of mymusicFunctions) {
+            if (!fs.existsSync(file)) {
+              console.error('Missing MyMusic function: ' + file);
+              process.exit(1);
+            }
+          }
+          const comments = fs.readFileSync('functions/api/song-comments.js', 'utf8');
+          for (const marker of ['export async function onRequest', 'request.method===\"POST\"', 'AUTH_SESSION_SECRET', 'SOCIAL_KV']) {
+            if (!comments.includes(marker)) {
+              console.error('Missing comments safety marker: ' + marker);
+              process.exit(1);
+            }
+          }
+          const captions = fs.readFileSync('functions/api/translate-captions.js', 'utf8');
+          for (const marker of ['export async function onRequest', 'GEMINI_API_KEY', 'SOCIAL_KV', 'responseMimeType']) {
+            if (!captions.includes(marker)) {
+              console.error('Missing caption translation marker: ' + marker);
+              process.exit(1);
+            }
+          }
+          console.log('Wallet and MyMusic pages, routes, and feature markers are valid.');
           NODE
 
       - name: Run payment integration safety tests
