@@ -11,7 +11,8 @@ export async function onRequest({ request, env }) {
   const file = form.get("audio");
   if (!(file instanceof File) || !file.size) return json({ error: "اختر ملفًا صوتيًا أو سجّل مقطعًا أولًا." }, 400);
   if (file.size > MAX_BYTES) return json({ error: "الحد الأقصى للمقطع 18 ميجابايت." }, 413);
-  if (!AUDIO_TYPES.test(file.type || "")) return json({ error: "صيغة الصوت غير مدعومة. جرّب MP3 أو WAV أو M4A أو WebM." }, 415);
+  const mediaType = String(file.type || "").split(";")[0].trim();
+  if (!AUDIO_TYPES.test(mediaType)) return json({ error: "صيغة الصوت غير مدعومة. جرّب MP3 أو WAV أو M4A أو WebM." }, 415);
   try {
     const payload = new FormData();
     payload.set("api_token", token);
