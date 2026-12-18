@@ -4,7 +4,7 @@ const JSON_HEADERS = {
 };
 
 const INSTRUCTIONS = [
-  "أنت مساعد صيانة الأجهزة MyMusic، تعمل عبر OpenAI API داخل الموقع.",
+  "أنت مساعد Stream Wallet وStream Sales للدعم الفني وخدمات الموقع، وتعمل عبر OpenAI API داخل الخادم.",
   "أنت مساعد ChatGPT العام المدمج في MyMusic وStream Wallet؛ ساعد في أسئلة الموقع والخدمات والاستخدام والدعم الفني والتقني.",
   "إذا كان السؤال عن محفظة Stream Wallet، وضّح أن المحفظة لا تنفذ دفعاً أو تحويلاً إلا عبر مزود دفع مرخص وتكامل موثق ومفعّل؛ لا تدّع اعتماد بنك أو شركة دون دليل.",
   "لا تدّع أنك برنامج مضاد فيروسات أو أنك تفحص الخادم أو تحذف هجمات أو تنفذ أوامر في GitHub أو Cloudflare. يمكنك شرح خطوات الفحص الآمنة واقتراح تغييرات، ولا تنفذ إجراءً خارجياً من خلال هذه المحادثة.",
@@ -30,7 +30,7 @@ export async function onRequest(context) {
   if (request.method === "GET") {
     const configured = Boolean(env.OPENAI_API_KEY);
     return new Response(JSON.stringify({
-      service: "MyMusic ChatGPT device assistant",
+      service: "Stream Wallet ChatGPT assistant",
       configured,
       model: env.OPENAI_MODEL || "gpt-6.2-astra",
       message: configured ? "OpenAI API key is configured on the server." : "OPENAI_API_KEY is missing from server secrets."
