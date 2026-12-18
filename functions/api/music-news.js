@@ -12,7 +12,7 @@ export async function onRequest({ request }) {
     const xml = await response.text();
     const items = [...xml.matchAll(/<item>([\s\S]*?)<\/item>/g)].slice(0, 8).map(m => {
       const block = m[1];
-      const get = tag => { const hit = block.match(new RegExp("<" + tag + ">([\\\\s\\\\S]*?)<\\/" + tag + ">")); return hit ? decode(hit[1]) : ""; };
+      const get = tag => { const hit = block.match(new RegExp("<" + tag + ">([\\s\\S]*?)</" + tag + ">")); return hit ? decode(hit[1]) : ""; };
       const link = get("link");
       return { title: get("title").slice(0, 220), link: /^https:\/\//.test(link) ? link : "", date: get("pubDate").slice(0, 80), source: get("source").slice(0, 100) };
     }).filter(x => x.title && x.link);
