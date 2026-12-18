@@ -166,6 +166,15 @@ async function ownedChannels(accessToken) {
   const data = await youtubeRequest("channels?part=snippet%2CcontentDetails%2Cstatistics&mine=true&maxResults=50", accessToken);
   return (data.items || []).map(channelShape);
 }
+async function ownedPlaylists(accessToken) {
+  const data = await youtubeRequest("playlists?part=snippet%2CcontentDetails&mine=true&maxResults=50", accessToken);
+  return (data.items || []).map(item => ({
+    playlistId: item.id,
+    title: item.snippet?.title || "قائمة تشغيل",
+    itemCount: item.contentDetails?.itemCount || 0,
+    thumbnail: item.snippet?.thumbnails?.medium?.url || item.snippet?.thumbnails?.default?.url || ""
+  }));
+}
 async function uploads(accessToken, playlistId, pageToken = "") {
   const params = new URLSearchParams({ part: "snippet,contentDetails", playlistId, maxResults: "50" });
   if (pageToken) params.set("pageToken", pageToken);
@@ -365,8 +374,23 @@ export async function onRequest({ request, env }) {
       const channels = await ownedChannels(accessToken);
       const channel = channels.find(item => item.channelId === channelId);
       if (!channel || !channel.uploadsPlaylistId) return json({ error: "القناة المختارة غير موجودة في حسابك أو لا تحتوي قائمة رفع متاحة." }, 404);
-      return json({ channel, library: await uploads(accessToken, channel.uploadsPlaylistId, url.searchParams.get("pageToken") || "") });
+      const [library, playlists] = await Promise.all([
+        uploads(accessToken, channel.uploadsPlaylistId, url.searchParams.get("pageToken") || ""),
+        ownedPlaylists(accessToken)
+      ]);
+      return json({ channel, library, playlists });
     } catch (error) { return json({ error: String(error.message || "تعذر تحميل مكتبة القناة.").slice(0, 240) }, 502); }
+  }
+
+  if (action === "owned-playlist") {
+    const playlistId = url.searchParams.get("playlistId") || "";
+    if (!/^[\w-]{8,}$/.test(playlistId)) return json({ error: "معرّف قائمة التشغيل غير صحيح." }, 400);
+    try {
+      const { accessToken } = await accessFor(session.sub, env);
+      const playlists = await ownedPlaylists(accessToken);
+      if (!playlists.some(item => item.playlistId === playlistId)) return json({ error: "قائمة التشغيل لا تخص القناة المرتبطة بهذا الحساب." }, 403);
+      return json(await uploads(accessToken, playlistId, url.searchParams.get("pageToken") || ""));
+    } catch (error) { return json({ error: String(error.message || "تعذر تحميل قائمة التشغيل.").slice(0, 240) }, 502); }
   }
 
   return json({ error: "إجراء غير مدعوم." }, 400);
