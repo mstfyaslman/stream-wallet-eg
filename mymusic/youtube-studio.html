@@ -47,7 +47,7 @@ input,select,textarea{width:100%;border:1px solid var(--line);border-radius:10px
 <div class="card wide">
 <div class="split">
 <div><h2 id="libraryTitle">③ مكتبة القناة</h2><p id="libraryInfo" class="muted">اختر قناتك أو قناة عامة لعرض قوائم الفيديوهات.</p></div>
-<div><label for="playlistSelect" class="muted">قوائم التشغيل العامة للقناة</label><select id="playlistSelect" disabled><option value="">لا توجد قائمة محددة</option></select></div>
+<div><label for="playlistSelect" class="muted">قوائم تشغيل القناة</label><select id="playlistSelect" disabled><option value="">لا توجد قائمة محددة</option></select></div>
 </div>
 <div id="videos" class="video-grid"><div class="empty">ستظهر هنا أعمال القناة بعد اختيارها.</div></div>
 <div class="row" style="margin-top:12px"><button id="loadMoreBtn" class="light hidden">تحميل المزيد</button><span id="loadingStatus" class="muted" aria-live="polite"></span></div>
@@ -139,13 +139,16 @@ input,select,textarea{width:100%;border:1px solid var(--line);border-radius:10px
     $("libraryTitle").textContent = "مكتبة قناتك: " + channel.title;
     $("libraryInfo").textContent = "يتم الآن تحميل قائمة الفيديوهات من YouTube في الخلفية أثناء بقاء الصفحة مفتوحة.";
     $("videos").replaceChildren(el("div", "empty", "جارٍ تحميل قائمة القناة…"));
-    $("playlistSelect").disabled = true; $("playlistSelect").replaceChildren(new Option("قوائم التشغيل العامة للقناة", ""));
+    $("playlistSelect").disabled = true; $("playlistSelect").replaceChildren(new Option("قوائم تشغيل القناة", ""));
     $("loadMoreBtn").classList.add("hidden"); setStatus("accountStatus", "القناة مرتبطة. يتم تحميل أعمالها الآن.", "ok");
     try {
       const data = await api("library", { channelId: channel.channelId });
       renderVideos(data.library.items);
       nextPageToken = data.library.nextPageToken || "";
       $("libraryInfo").textContent = (data.library.totalResults ?? data.library.items.length) + " عنصرًا في قائمة فيديوهات القناة.";
+      $("playlistSelect").replaceChildren(new Option("قائمة فيديوهات القناة", ""));
+      (data.playlists || []).forEach(p => $("playlistSelect").add(new Option(p.title + " (" + p.itemCount + ")", p.playlistId)));
+      $("playlistSelect").disabled = !(data.playlists || []).length;
       $("loadMoreBtn").classList.toggle("hidden", !nextPageToken);
       $("loadingStatus").textContent = "تم جلب بيانات القائمة بنجاح.";
     } catch (error) { $("videos").replaceChildren(el("div", "empty", error.message)); $("libraryInfo").textContent = "تعذر تحميل المكتبة."; }
@@ -174,7 +177,9 @@ input,select,textarea{width:100%;border:1px solid var(--line);border-radius:10px
     $("loadMoreBtn").disabled = true; $("loadingStatus").textContent = "جارٍ تحميل المزيد…";
     try {
       const data = mode === "owned"
-        ? await api("library", { channelId: selectedChannel.channelId, pageToken: nextPageToken })
+        ? currentPublicPlaylist
+          ? await api("owned-playlist", { playlistId: currentPublicPlaylist, pageToken: nextPageToken })
+          : await api("library", { channelId: selectedChannel.channelId, pageToken: nextPageToken })
         : currentPublicPlaylist
           ? await api("public-playlist", { playlistId: currentPublicPlaylist, pageToken: nextPageToken })
           : await api("public-channel", { channelId: selectedChannel.channelId, pageToken: nextPageToken });
@@ -215,7 +220,9 @@ input,select,textarea{width:100%;border:1px solid var(--line);border-radius:10px
     const playlistId = $("playlistSelect").value; if (!playlistId) return;
     currentPublicPlaylist = playlistId; nextPageToken = ""; $("videos").replaceChildren(el("div", "empty", "جارٍ تحميل قائمة التشغيل…"));
     try {
-      const data = await api("public-playlist", { playlistId });
+      const data = mode === "owned"
+        ? await api("owned-playlist", { playlistId })
+        : await api("public-playlist", { playlistId });
       renderVideos(data.items || []); nextPageToken = data.nextPageToken || "";
       $("loadMoreBtn").classList.toggle("hidden", !nextPageToken);
       $("libraryInfo").textContent = (data.totalResults ?? data.items.length) + " فيديو في قائمة التشغيل المحددة.";
