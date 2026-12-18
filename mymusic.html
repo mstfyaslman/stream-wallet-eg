@@ -3,95 +3,144 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#080b12">
-<meta name="description" content="MyMusic منصة مستقلة لاكتشاف الموسيقى والفيديو، تشغيل الملفات الشخصية، البحث عن المحتوى ومساعدتك في الترجمة.">
+<meta name="theme-color" content="#090b12">
+<meta name="description" content="MyMusic — اكتشف الموسيقى والفيديو، شغّل ملفاتك، أنشئ قوائمك وترجم النصوص والترجمات المصاحبة.">
 <link rel="canonical" href="https://streamwallet-eg.com/mymusic.html">
 <meta property="og:type" content="website">
-<meta property="og:title" content="MyMusic | اكتشف الموسيقى والفيديو">
-<meta property="og:description" content="منصة MyMusic للموسيقى والفيديو والترجمة واكتشاف المحتوى.">
+<meta property="og:title" content="MyMusic — عالمك، على إيقاعك">
+<meta property="og:description" content="منصة مستقلة لاكتشاف الموسيقى والفيديو وتشغيل ملفاتك الشخصية وأدوات اللغة والترجمة.">
 <meta property="og:url" content="https://streamwallet-eg.com/mymusic.html">
-<title>MyMusic | الموسيقى والفيديو والترجمة</title>
+<title>MyMusic — عالمك، على إيقاعك</title>
 <style>
-:root{color-scheme:dark;--bg:#070a11;--panel:#101725;--panel2:#151f30;--line:#29374a;--txt:#f3f5f8;--muted:#a8b3c2;--red:#9b2947;--red2:#c04460}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 85% 0%,#30101f 0,transparent 36%),var(--bg);color:var(--txt);font:15px/1.75 system-ui,"Cairo",sans-serif}a{color:#f1aabd}button,input,textarea{font:inherit}button{cursor:pointer}.wrap{max-width:1180px;margin:auto;padding:18px}.top{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;padding:10px 0 18px;border-bottom:1px solid var(--line)}.brand{font-size:27px;font-weight:950;letter-spacing:.5px}.brand span{color:#e06a85}.muted,.small{color:var(--muted)}.small{font-size:12px}.nav,.actions,.tabs{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.btn,button{border:1px solid #733047;background:var(--red);color:white;padding:9px 14px;border-radius:10px;font-weight:700}.btn.secondary,button.secondary{background:var(--panel2);border-color:var(--line)}.hero{padding:48px 0 28px;display:grid;grid-template-columns:1.4fr .8fr;gap:24px;align-items:center}.hero h1{font-size:clamp(34px,6vw,62px);line-height:1.15;margin:8px 0}.hero p{color:var(--muted);max-width:680px}.eyebrow{color:#f0a4b8;font-weight:800}.hero-art{min-height:210px;border:1px solid #623044;border-radius:24px;background:linear-gradient(140deg,#321222,#101827 65%,#25101b);display:grid;place-items:center;font-size:78px;box-shadow:0 20px 55px #0008}.searchbar{display:flex;gap:8px;margin:16px 0}.searchbar input,.field input,.field textarea{min-width:0;width:100%;background:#090f1a;color:var(--txt);border:1px solid var(--line);border-radius:10px;padding:12px}.panel,.tile{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.tile h3,.panel h2{margin-top:0}.tile p{color:var(--muted);font-size:13px}.icon{font-size:30px}.section{margin:28px 0}.section-head{display:flex;justify-content:space-between;gap:12px;align-items:end;flex-wrap:wrap}.tabs{margin:12px 0}.tabs button.active{background:#8d2948}.field{display:flex;flex-direction:column;gap:6px;margin:10px 0}.field label{font-size:13px;color:var(--muted)}.status{border:1px solid #694052;background:#1b141c;color:#e9cbd4;padding:12px;border-radius:12px;font-size:13px}.result{white-space:pre-wrap;overflow-wrap:anywhere;color:#f3dce3}.player{width:100%;margin-top:10px}.subtitle{min-height:46px;padding:12px;background:#05080e;border:1px solid var(--line);border-radius:10px;text-align:center;color:#fff}.adslot{border:1px dashed #694052;border-radius:14px;padding:16px;text-align:center;color:var(--muted)}.footer{border-top:1px solid var(--line);margin-top:35px;padding:20px 0;color:var(--muted);font-size:12px}.hidden{display:none!important}
-@media(max-width:760px){.hero{grid-template-columns:1fr;padding-top:30px}.hero-art{min-height:130px;font-size:54px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.two{grid-template-columns:1fr}.wrap{padding:12px}.searchbar{flex-direction:column}}
-@media(max-width:430px){.grid{grid-template-columns:1fr}.brand{font-size:23px}}
+:root{color-scheme:dark;--bg:#090b12;--surface:#111521;--surface2:#171c2b;--line:#292f40;--text:#f5f4f7;--muted:#a9adbb;--red:#a52b4d;--red2:#d34c70;--pink:#f0a4b7;--green:#7ec7a4}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.65 system-ui,"Cairo",sans-serif}button,input,textarea,select{font:inherit}button,a{ -webkit-tap-highlight-color:transparent}a{color:inherit;text-decoration:none}button{cursor:pointer}.shell{max-width:1440px;margin:auto;padding:0 22px}.header{height:76px;display:flex;align-items:center;justify-content:space-between;gap:18px;border-bottom:1px solid var(--line)}.logo{font-size:26px;font-weight:950;letter-spacing:-1px}.logo em{font-style:normal;color:var(--red2)}.nav{display:flex;align-items:center;gap:22px;color:#c6c7d0;font-size:13px}.nav a:hover,.nav a.active{color:#fff}.head-actions{display:flex;gap:9px;align-items:center}.pill,.btn{border:1px solid var(--line);background:var(--surface2);color:#fff;border-radius:999px;padding:9px 15px;font-size:12px;font-weight:750}.btn.primary{background:var(--red);border-color:var(--red)}.btn:hover,.pill:hover{filter:brightness(1.15)}.icon-btn{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:#fff;font-size:17px}.hero{padding:42px 0 26px;display:grid;grid-template-columns:1.1fr .9fr;gap:26px;align-items:stretch}.hero-copy{padding:25px 0}.eyebrow{color:var(--pink);font-size:12px;font-weight:850;letter-spacing:1.4px}.hero h1{font-size:clamp(38px,5.7vw,72px);line-height:1.1;letter-spacing:-2px;margin:14px 0}.hero h1 span{color:var(--red2)}.hero p{max-width:610px;color:var(--muted);font-size:15px}.search{margin-top:25px;max-width:640px;display:flex;gap:9px;padding:7px;border:1px solid #363244;background:#111521;border-radius:15px}.search input{flex:1;min-width:0;background:transparent;border:0;outline:0;color:#fff;padding:7px 10px}.search input::placeholder{color:#888d9d}.hero-visual{min-height:330px;border-radius:26px;overflow:hidden;position:relative;background:radial-gradient(circle at 70% 35%,#a32d51 0,#54182e 24%,#201323 54%,#10131d 78%);border:1px solid #54253a;display:flex;align-items:end;padding:26px;isolation:isolate}.hero-visual:before,.hero-visual:after{content:"";position:absolute;border:1px solid #ffffff20;border-radius:50%;z-index:-1}.hero-visual:before{width:340px;height:340px;right:12%;top:-80px}.hero-visual:after{width:240px;height:240px;right:24%;top:-30px}.disc{position:absolute;width:210px;height:210px;border-radius:50%;background:repeating-radial-gradient(circle,#171923 0 3px,#242532 4px 5px);right:23%;top:16%;box-shadow:0 25px 65px #0009}.disc:after{content:"";position:absolute;inset:42%;border-radius:50%;background:linear-gradient(140deg,#f07a9a,#7b193b);border:5px solid #242532}.hero-visual-copy{position:relative;z-index:1}.hero-visual-copy strong{display:block;font-size:24px}.hero-visual-copy small{color:#e2cbd2}.section{padding:27px 0}.section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin-bottom:16px}.section-head h2{font-size:23px;margin:5px 0 0}.section-head p{margin:3px 0 0;color:var(--muted);font-size:12px}.text-link{color:var(--pink);font-size:12px}.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:17px}.filter{background:#151925;color:#b9bdc9;border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:12px}.filter.active{background:#592039;border-color:#87304c;color:#fff}.cards{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}.media-card{min-width:0;cursor:pointer}.cover{aspect-ratio:1/1;border-radius:16px;display:grid;place-items:center;position:relative;overflow:hidden;border:1px solid #ffffff12;background:linear-gradient(145deg,#402036,#151b2b 70%);font-size:44px}.cover.c2{background:linear-gradient(145deg,#173a40,#17202b 72%)}.cover.c3{background:linear-gradient(145deg,#53302d,#171a27 72%)}.cover.c4{background:linear-gradient(145deg,#33264e,#171a27 72%)}.cover.c5{background:linear-gradient(145deg,#2b3b36,#171a27 72%)}.play-overlay{position:absolute;bottom:10px;left:10px;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:#a52b4d;color:white;opacity:0;transform:translateY(5px);transition:.18s}.media-card:hover .play-overlay{opacity:1;transform:none}.media-card strong{display:block;margin-top:9px;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.media-card small{color:var(--muted);font-size:11px}.feature-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}.feature{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:19px;min-height:165px}.feature .symbol{font-size:25px}.feature h3{margin:8px 0 5px;font-size:16px}.feature p{margin:0;color:var(--muted);font-size:12px}.workbench{display:grid;grid-template-columns:1.2fr .8fr;gap:15px}.panel{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:18px;min-width:0}.panel h3{margin:0 0 7px;font-size:17px}.muted{color:var(--muted);font-size:12px}.field{display:grid;gap:6px;margin:12px 0}.field label{font-size:12px;color:#c6c7d0}.field input,.field textarea,.field select{width:100%;background:#090d16;border:1px solid #34394b;border-radius:10px;color:#fff;padding:11px;min-width:0}.field textarea{resize:vertical}.action-row{display:flex;gap:8px;flex-wrap:wrap}.notice{border:1px solid #633047;background:#21141e;border-radius:12px;padding:11px 13px;color:#e4c5d0;font-size:12px}.player-layout{display:grid;grid-template-columns:1fr 280px;gap:14px}.now-playing{background:linear-gradient(130deg,#25101c,#111725 65%);border:1px solid #54253a;border-radius:18px;padding:18px}.now-top{display:flex;gap:15px;align-items:center}.mini-cover{width:76px;height:76px;border-radius:13px;background:linear-gradient(145deg,#a52b4d,#202033);display:grid;place-items:center;font-size:30px}.now-top strong{display:block}.now-top small{color:var(--muted)}audio,video{width:100%;margin-top:14px}.queue{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:14px}.queue h3{margin:0 0 9px;font-size:14px}.queue-list{display:grid;gap:7px;max-height:200px;overflow:auto}.queue-item{display:flex;align-items:center;gap:8px;border:0;background:#191e2b;color:#ddd;border-radius:9px;padding:9px;text-align:right;font-size:11px}.queue-item span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.empty{padding:18px;text-align:center;color:var(--muted);font-size:12px}.player-video{background:#05070c;border-radius:12px;max-height:380px}.subtitle-preview{background:#070a10;border:1px solid var(--line);border-radius:10px;text-align:center;padding:12px;min-height:48px;color:#fff;font-size:13px}.ad-slot{border:1px dashed #4a3a46;border-radius:15px;text-align:center;padding:19px;color:#8f93a1;font-size:12px}.footer{border-top:1px solid var(--line);margin-top:35px;padding:25px 0 35px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;color:var(--muted);font-size:11px}.footer-links{display:flex;gap:15px;flex-wrap:wrap}.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#222837;border:1px solid #495064;color:#fff;padding:10px 16px;border-radius:999px;z-index:20;transition:.2s;font-size:12px}.toast.show{opacity:1;transform:translate(-50%,0)}.hide{display:none!important}
+@media(max-width:1000px){.cards{grid-template-columns:repeat(3,minmax(0,1fr))}.nav{gap:12px}.hero-visual{min-height:270px}.player-layout{grid-template-columns:1fr 230px}}
+@media(max-width:720px){.shell{padding:0 14px}.header{height:auto;min-height:68px;flex-wrap:wrap;padding:12px 0}.nav{order:3;width:100%;overflow:auto;padding:4px 0 7px}.head-actions{margin-inline-start:auto}.hero{grid-template-columns:1fr;padding-top:20px}.hero-copy{padding:8px 0}.hero-visual{min-height:215px}.disc{width:160px;height:160px;right:30%;top:9%}.feature-grid{grid-template-columns:1fr}.workbench,.player-layout{grid-template-columns:1fr}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.section-head h2{font-size:20px}}
 </style>
 </head>
 <body>
-<main class="wrap">
-<header class="top">
- <div><div class="brand">My<span>Music</span></div><div class="small">اكتشف. استمع. افهم.</div></div>
- <nav class="nav" aria-label="روابط المنظومة"><a href="/">Stream Wallet</a><a href="/stream-sales.html">Stream Sales</a><a href="#discover">اكتشف</a><a href="#studio">استوديو الترجمة</a></nav>
+<div class="shell">
+<header class="header">
+ <a class="logo" href="#home" aria-label="MyMusic الرئيسية">My<em>Music</em></a>
+ <nav class="nav" aria-label="التنقل الرئيسي"><a class="active" href="#home">الرئيسية</a><a href="#discover">اكتشف</a><a href="#player">مشغلي</a><a href="#studio">الترجمة والاستوديو</a><a href="#video">الفيديو</a></nav>
+ <div class="head-actions"><button class="icon-btn" id="favoritesJump" aria-label="المفضلة">♡</button><a class="pill" href="#my-files">ملفاتي</a></div>
 </header>
+<main id="home">
 <section class="hero">
- <div><div class="eyebrow">منصة مستقلة للموسيقى والفيديو</div><h1>عالمك الموسيقي<br>في مكان واحد.</h1><p>اكتشف أعمالًا محلية وعالمية، وابحث عن الفنانين والمحتوى، وشغّل ملفاتك الصوتية الشخصية. أدوات الترجمة والمساعدة تتطور تدريجيًا مع احترام حقوق أصحاب المحتوى.</p>
- <div class="searchbar"><input id="query" type="search" placeholder="ابحث عن أغنية أو فنان أو فيديو…" aria-label="بحث عن موسيقى وفيديو"><button id="searchBtn">ابحث</button></div>
- <div class="actions"><a class="btn" href="#discover">ابدأ الاستكشاف</a><a class="btn secondary" href="#studio">افتح استوديو الترجمة</a></div></div>
- <div class="hero-art" aria-label="رمز الموسيقى">♫</div>
+ <div class="hero-copy"><div class="eyebrow">YOUR SOUND. YOUR WORLD.</div><h1>عالمك،<br><span>على إيقاعك.</span></h1><p>اكتشف أصواتًا جديدة، وابحث عن الموسيقى والفيديو، وشغّل ملفاتك في مساحة واحدة. MyMusic مساحة مستقلة لعشاق الصوت والصورة.</p>
+  <div class="search"><input id="globalSearch" type="search" placeholder="اسم أغنية، فنان، ألبوم أو فيديو…" aria-label="ابحث في MyMusic"><button class="btn primary" id="globalSearchBtn">بحث</button></div>
+  <div class="action-row" style="margin-top:13px"><a class="btn primary" href="#discover">ابدأ الاستكشاف</a><a class="btn" href="#player">شغّل ملفاتك</a></div>
+ </div>
+ <div class="hero-visual"><div class="disc" aria-hidden="true"></div><div class="hero-visual-copy"><strong>اسمعها بطريقتك.</strong><small>Music · Video · Lyrics · Languages</small></div></div>
 </section>
 <section class="section" id="discover">
- <div class="section-head"><div><div class="eyebrow">اكتشف المحتوى</div><h2>موسيقى وفيديوهات من مصادرها</h2></div><span class="small">روابط بحث ومصادر رسمية</span></div>
- <div class="grid">
-  <article class="tile"><div class="icon">🎧</div><h3>الموسيقى والأغاني</h3><p>ابحث عن الأغاني والفنانين عبر خدمات البحث والمصادر الرسمية.</p><button class="secondary" data-search="music">استكشف الموسيقى</button></article>
-  <article class="tile"><div class="icon">🎬</div><h3>الأفلام والفيديو</h3><p>اكتشف الفيديوهات والأفلام المتاحة للمشاهدة قانونيًا عبر أصحاب الحقوق والمنصات.</p><button class="secondary" data-search="video">اكتشف الفيديو</button></article>
-  <article class="tile"><div class="icon">🌍</div><h3>محتوى عربي وعالمي</h3><p>بحث بلغات مختلفة، مع روابط مباشرة إلى نتائج المصادر.</p><button class="secondary" data-search="global">بحث عالمي</button></article>
+ <div class="section-head"><div><div class="eyebrow">DISCOVER</div><h2>ماذا تريد أن تسمع اليوم؟</h2><p>اختر نوع المحتوى، ثم ابحث في المصادر التي تختارها.</p></div><a class="text-link" href="#search-results">نتائج البحث ←</a></div>
+ <div class="filters" id="categoryFilters"><button class="filter active" data-category="all">الكل</button><button class="filter" data-category="arabic">عربي</button><button class="filter" data-category="international">عالمي</button><button class="filter" data-category="soundtrack">موسيقى تصويرية</button><button class="filter" data-category="video">فيديو</button></div>
+ <div class="cards" id="discoveryCards">
+  <article class="media-card" data-category="arabic" data-term="موسيقى عربية جديدة"><div class="cover">🎙<span class="play-overlay">▶</span></div><strong>اكتشف الموسيقى العربية</strong><small>أغانٍ وفنانون ومواهب</small></article>
+  <article class="media-card" data-category="international" data-term="global music hits"><div class="cover c2">🌐<span class="play-overlay">▶</span></div><strong>أصوات من العالم</strong><small>اكتشاف عالمي</small></article>
+  <article class="media-card" data-category="soundtrack" data-term="movie soundtracks"><div class="cover c3">🎼<span class="play-overlay">▶</span></div><strong>موسيقى الأفلام</strong><small>موسيقى تصويرية</small></article>
+  <article class="media-card" data-category="video" data-term="official music videos"><div class="cover c4">🎞<span class="play-overlay">▶</span></div><strong>الفيديو كليب</strong><small>مشاهدة من المصدر</small></article>
+  <article class="media-card" data-category="arabic" data-term="arabic podcasts"><div class="cover c5">🎧<span class="play-overlay">▶</span></div><strong>بودكاست وحكايات</strong><small>صوت يستحق الاستماع</small></article>
  </div>
- <div class="panel" style="margin-top:12px"><div class="field"><label for="sourceSearch">نتائج البحث في المصادر الخارجية</label><div id="searchStatus" class="small">اكتب اسم العمل ثم اختر البحث. ستفتح نتائج YouTube الرسمية في تبويب جديد.</div></div><div id="searchLinks" class="actions"></div></div>
+ <div class="panel" id="search-results" style="margin-top:16px"><div class="section-head"><div><h3 style="margin:0">البحث عبر المصادر</h3><p>الروابط تفتح نتائج البحث لدى الخدمات الأصلية؛ لا ندّعي امتلاك حقوق محتواها.</p></div></div><div class="action-row" id="externalResults"><span class="muted">ابدأ بالبحث لعرض الروابط.</span></div></div>
 </section>
-<section class="section">
- <div class="section-head"><div><div class="eyebrow">ملفاتك الشخصية</div><h2>مشغل الصوت المحلي</h2></div><span class="small">لا يتم رفع الملف إلى الخادم</span></div>
- <div class="panel"><p class="muted">اختر ملفًا تملكه أو لديك إذن باستخدامه لتشغيله على جهازك.</p><div class="field"><label for="audioFile">ملف صوتي</label><input id="audioFile" type="file" accept="audio/*"></div><audio id="audioPlayer" class="player" controls preload="metadata"></audio><div id="audioName" class="small" aria-live="polite">لم يتم اختيار ملف.</div></div>
+<section class="section" id="player">
+ <div class="section-head"><div><div class="eyebrow">MY PLAYER</div><h2>مشغل MyMusic</h2><p>استمع إلى الملفات التي تختارها من جهازك.</p></div><span class="text-link">تشغيل محلي على جهازك</span></div>
+ <div class="player-layout">
+  <div class="now-playing"><div class="now-top"><div class="mini-cover">♫</div><div><strong id="trackTitle">لا يوجد ملف قيد التشغيل</strong><small id="trackMeta">أضف ملفاتك الصوتية للبدء</small></div></div><audio id="audioPlayer" controls preload="metadata"></audio><div class="action-row" style="margin-top:12px"><label class="btn primary" for="audioFiles">＋ إضافة ملفات صوتية</label><input class="hide" id="audioFiles" type="file" accept="audio/*" multiple><button class="btn" id="clearQueue">مسح قائمة التشغيل</button></div><div class="muted" style="margin-top:10px">الملفات لا تُرفع إلى خوادم MyMusic؛ التشغيل محلي داخل المتصفح.</div></div>
+  <aside class="queue"><h3>قائمة التشغيل <span id="queueCount" class="muted">0</span></h3><div id="queueList" class="queue-list"><div class="empty">قائمة التشغيل فارغة.</div></div></aside>
+ </div>
+</section>
+<section class="section" id="my-files">
+ <div class="section-head"><div><div class="eyebrow">YOUR LIBRARY</div><h2>مكتبتك ومفضلاتك</h2><p>احفظ روابط البحث التي تهمك على هذا الجهاز.</p></div></div>
+ <div class="panel"><div class="action-row"><button class="filter active" data-library="recent">آخر عمليات البحث</button><button class="filter" data-library="favorites">المفضلة</button></div><div id="libraryList" class="queue-list"><div class="empty">لا توجد عناصر محفوظة بعد.</div></div></div>
 </section>
 <section class="section" id="studio">
- <div class="section-head"><div><div class="eyebrow">أدوات اللغة والترجمة</div><h2>استوديو الترجمة</h2></div><span class="small">نسخة أولية تعمل محليًا</span></div>
- <div class="two">
-  <div class="panel"><h3>ترجمة النصوص والكلمات</h3><div class="field"><label for="sourceText">النص أو كلمات الأغنية التي تملك حق استخدامها</label><textarea id="sourceText" rows="5" placeholder="الصق النص هنا…"></textarea></div><div class="field"><label for="targetLang">لغة الترجمة</label><select id="targetLang"><option value="ar">العربية</option><option value="en">الإنجليزية</option><option value="fr">الفرنسية</option><option value="es">الإسبانية</option></select></div><div class="status">الترجمة الآلية عبر ChatGPT وGemini غير موصولة بهذه الصفحة بعد. يمكنك فتح المساعد الرسمي في تبويب منفصل ونسخ النص بنفسك.</div><div class="actions" style="margin-top:12px"><button id="chatgptOpen">فتح ChatGPT</button><button id="geminiOpen" class="secondary">فتح Gemini</button><button id="copyText" class="secondary">نسخ النص</button></div><div id="copyStatus" class="small" aria-live="polite"></div></div>
-  <div class="panel"><h3>ملف الترجمة والترجمة المصاحبة</h3><p class="muted">يمكنك تحميل ملف ترجمة بصيغة VTT أو SRT لعرضه مع فيديو محلي متوافق. لا يتم استخراج ترجمة محمية من منصات خارجية.</p><div class="field"><label for="videoFile">فيديو محلي تملكه أو مرخص لك</label><input id="videoFile" type="file" accept="video/*"></div><video id="videoPlayer" class="player" controls playsinline></video><div class="field"><label for="captionFile">ملف ترجمة VTT</label><input id="captionFile" type="file" accept=".vtt,text/vtt"></div><div id="captionStatus" class="small" aria-live="polite">اختر فيديو وملف VTT لعرض الترجمة.</div></div>
+ <div class="section-head"><div><div class="eyebrow">LANGUAGE STUDIO</div><h2>استوديو الكلمات والترجمة</h2><p>جهّز نصوصك وملفات الترجمة، واعرضها مع ملفات الفيديو المحلية.</p></div></div>
+ <div class="workbench">
+  <div class="panel"><h3>ترجمة وشرح النصوص</h3><p class="muted">الصق نصًا تملك حق استخدامه، ثم افتح المساعد الذي تختاره لترجمته أو شرحه.</p>
+   <div class="field"><label for="lyricsText">الكلمات أو النص</label><textarea id="lyricsText" rows="6" placeholder="اكتب أو الصق النص هنا…"></textarea></div>
+   <div class="field"><label for="translateLanguage">اللغة المطلوبة</label><select id="translateLanguage"><option>العربية</option><option>English</option><option>Français</option><option>Español</option><option>Deutsch</option></select></div>
+   <div class="action-row"><button class="btn primary" id="copyLyrics">نسخ النص</button><button class="btn" id="askChatGPT">فتح ChatGPT</button><button class="btn" id="askGemini">فتح Gemini</button></div>
+   <div class="muted" id="lyricsStatus" aria-live="polite" style="margin-top:8px">مساعدا ChatGPT وGemini يفتحان في موقعهما الرسمي؛ الربط المباشر داخل MyMusic غير مفعّل بعد.</div>
+  </div>
+  <div class="panel" id="video"><h3>مشغل الفيديو والترجمة المصاحبة</h3><p class="muted">شغّل فيديو تملكه وأرفق ملف ترجمة VTT أو SRT من جهازك.</p>
+   <div class="field"><label for="videoFile">ملف الفيديو</label><input id="videoFile" type="file" accept="video/*"></div>
+   <video id="videoPlayer" class="player-video" controls playsinline></video>
+   <div class="field"><label for="subtitleFile">ملف الترجمة VTT أو SRT</label><input id="subtitleFile" type="file" accept=".vtt,.srt,text/vtt,application/x-subrip"></div>
+   <div class="subtitle-preview" id="subtitleStatus" aria-live="polite">ستظهر الترجمة من إعدادات CC في مشغل الفيديو.</div>
+  </div>
  </div>
 </section>
 <section class="section">
- <div class="section-head"><div><div class="eyebrow">التعرّف الصوتي</div><h2>Song Finder ومساعد اللغة</h2></div></div>
- <div class="two">
-  <div class="panel"><h3>البحث عن اسم أغنية</h3><p class="muted">يمكنك الاستماع إلى مقطع ثم البحث يدويًا عن كلمات تتذكرها. التعرف بالبصمة الصوتية غير مفعّل بعد ويحتاج مزودًا مرخصًا.</p><div class="field"><label for="songClue">كلمات أو وصف المقطع</label><input id="songClue" placeholder="اكتب كلمات تتذكرها أو اسمًا قريبًا"></div><button id="songSearch">ابحث عن الأغنية</button></div>
-  <div class="panel"><h3>التعرّف على الكلام واللغة</h3><p class="muted">ميزة تجريبية تعتمد على دعم المتصفح للتعرّف على الكلام، وليست أداة للتعرف على هوية الأغاني.</p><button id="speechStart">ابدأ التعرف على الكلام</button><div id="speechResult" class="result" style="margin-top:12px" aria-live="polite">لم يبدأ التسجيل.</div></div>
+ <div class="section-head"><div><div class="eyebrow">SMART TOOLS</div><h2>اكتشف الصوت واللغة</h2></div></div>
+ <div class="feature-grid">
+  <article class="feature"><div class="symbol">🔎</div><h3>Song Finder</h3><p>اكتب كلمات تتذكرها أو وصفًا للمقطع للبحث عن اسم الأغنية عبر المصادر. التعرف بالبصمة الصوتية يحتاج خدمة متخصصة مرخصة ولم يتم تفعيلها بعد.</p><div class="field"><input id="songClue" placeholder="كلمات من الأغنية أو وصفها"></div><button class="btn" id="songFind">ابحث عن الأغنية</button></article>
+  <article class="feature"><div class="symbol">🗣</div><h3>التعرّف على اللغة المنطوقة</h3><p>استخدم ميزة التعرف على الكلام في المتصفح إذا كانت مدعومة. لا يتم رفع الصوت تلقائيًا إلى MyMusic.</p><button class="btn" id="speechButton" style="margin-top:12px">ابدأ التعرف على الكلام</button><p id="speechOutput" aria-live="polite">بانتظار بدء التعرف.</p></article>
+  <article class="feature"><div class="symbol">📥</div><h3>الاستماع دون إنترنت</h3><p>يمكنك تشغيل الملفات المحلية على جهازك. تنزيل الأعمال من المنصات الخارجية لن يتاح إلا إذا سمح صاحب الحقوق أو المصدر بذلك.</p><a class="text-link" href="#player">إضافة ملف محلي ←</a></article>
  </div>
 </section>
 <section class="section">
- <div class="section-head"><div><div class="eyebrow">الميزات القادمة</div><h2>خدمات قيد الربط والاعتماد</h2></div></div>
- <div class="grid">
-  <div class="tile"><h3>حسابات الهاتف وGoogle وMicrosoft</h3><p>تسجيل الدخول غير مفعّل هنا حتى إعداد مزودي الهوية والتحقق من OAuth.</p></div>
-  <div class="tile"><h3>التنزيل والاستماع دون إنترنت</h3><p>سيقتصر على الملفات الشخصية والمحتوى الذي يسمح ترخيصه بالتنزيل والتخزين.</p></div>
-  <div class="tile"><h3>الإعلانات وتحقيق الدخل</h3><p>مساحة الإعلانات لا تعرض إعلانات فعلية قبل ربط شبكة إعلانية والحصول على موافقتها.</p></div>
+ <div class="section-head"><div><div class="eyebrow">COMING TO MYMUSIC</div><h2>ما الذي نطوره بعد ذلك؟</h2></div></div>
+ <div class="feature-grid">
+  <article class="feature"><div class="symbol">🎞</div><h3>مكتبة أفلام مرخّصة</h3><p>ستظهر الأعمال بعد إتاحة الحقوق وروابط التشغيل المصرح بها؛ لا توجد مكتبة بث تجارية مفعّلة حاليًا.</p></article>
+  <article class="feature"><div class="symbol">✨</div><h3>ذكاء اصطناعي مدمج</h3><p>ربط آمن من الخادم مع ChatGPT وGemini للبحث والترجمة، دون كشف المفاتيح السرية في المتصفح.</p></article>
+  <article class="feature"><div class="symbol">📡</div><h3>الإعلانات</h3><p>مساحة الإعلانات ستُفعّل بعد الموافقة على شبكة إعلانية وربطها بسياسة الخصوصية.</p></article>
  </div>
- <div class="adslot" style="margin-top:12px">مساحة إعلانية — ستظهر بعد اعتماد شبكة الإعلانات</div>
+ <div class="ad-slot" style="margin-top:14px">مساحة إعلانية — غير مفعّلة حتى اعتماد شبكة الإعلانات</div>
 </section>
-<footer class="footer">MyMusic مشروع مستقل في الاسم والهوية عن Stream Wallet وStream Sales. لا نستضيف أو نوزع أعمالًا محمية دون إذن. تشغيل المصادر الخارجية يخضع لشروطها وتراخيص أصحاب الحقوق. <div style="margin-top:8px">© <span id="year"></span> MyMusic</div></footer>
 </main>
+<footer class="footer"><div><strong style="color:#fff">MyMusic</strong><div>منصة مستقلة للموسيقى والفيديو واللغة.</div><div>لا نستضيف أو نوزّع محتوى محميًا دون إذن، وروابط المصادر الخارجية تخضع لشروط أصحابها.</div></div><div class="footer-links"><a href="#discover">اكتشف</a><a href="#player">المشغل</a><a href="#studio">الترجمة</a><a href="#home">أعلى الصفحة ↑</a></div><div>© <span id="year"></span> MyMusic</div></footer>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
 (function(){
 "use strict";
 const $=id=>document.getElementById(id);
+const toast=(msg)=>{const t=$("toast");t.textContent=msg;t.classList.add("show");clearTimeout(toast.timer);toast.timer=setTimeout(()=>t.classList.remove("show"),2400);};
 $("year").textContent=new Date().getFullYear();
-function searchExternal(q){
- const term=(q||$("query").value||"").trim();
- if(!term){$("searchStatus").textContent="اكتب اسم أغنية أو فنان أو فيديو أولًا.";return;}
- $("searchStatus").textContent="تم تجهيز روابط البحث للمحتوى: "+term;
- const links=[["بحث YouTube", "https://www.youtube.com/results?search_query="+encodeURIComponent(term)],["بحث Google", "https://www.google.com/search?q="+encodeURIComponent(term+" music official")],["بحث Spotify", "https://open.spotify.com/search/"+encodeURIComponent(term)]];
- $("searchLinks").replaceChildren();
- links.forEach(([label,url])=>{const a=document.createElement("a");a.className="btn secondary";a.href=url;a.target="_blank";a.rel="noopener noreferrer";a.textContent=label;$("searchLinks").append(a);});
+let recent=[];let favorites=[];let queue=[];let current=-1;let audioUrls=[];
+try{recent=JSON.parse(localStorage.getItem("mymusic_recent_v1")||"[]");favorites=JSON.parse(localStorage.getItem("mymusic_favorites_v1")||"[]");}catch(_){recent=[];favorites=[];}
+function saveLibrary(){try{localStorage.setItem("mymusic_recent_v1",JSON.stringify(recent.slice(0,15)));localStorage.setItem("mymusic_favorites_v1",JSON.stringify(favorites.slice(0,40)));}catch(_){toast("تعذر حفظ المكتبة في هذا المتصفح.");}}
+function makeSearchLinks(term){
+ const q=term.trim();if(!q){toast("اكتب ما تريد البحث عنه أولًا.");return;}
+ recent=[q,...recent.filter(x=>x!==q)].slice(0,15);saveLibrary();
+ const targets=[["YouTube","https://www.youtube.com/results?search_query="+encodeURIComponent(q)],["Spotify","https://open.spotify.com/search/"+encodeURIComponent(q)],["بحث Google","https://www.google.com/search?q="+encodeURIComponent(q+" official music video")],["Apple Music","https://music.apple.com/search?term="+encodeURIComponent(q)]];
+ const root=$("externalResults");root.replaceChildren();
+ targets.forEach(([name,url])=>{const a=document.createElement("a");a.className="btn";a.href=url;a.target="_blank";a.rel="noopener noreferrer";a.textContent="فتح "+name;a.addEventListener("click",()=>{});root.append(a);});
+ renderLibrary("recent");$("search-results").scrollIntoView({behavior:"smooth",block:"center"});
 }
-$("searchBtn").addEventListener("click",()=>searchExternal());
-$("query").addEventListener("keydown",e=>{if(e.key==="Enter")searchExternal();});
-document.querySelectorAll("[data-search]").forEach(b=>b.addEventListener("click",()=>{const q=b.dataset.search==="music"?"موسيقى وأغانٍ رسمية":b.dataset.search==="video"?"أفلام وفيديوهات رسمية":"موسيقى عربية وعالمية";$("query").value=q;searchExternal(q);}));
-$("audioFile").addEventListener("change",()=>{const f=$("audioFile").files[0];if(!f)return;const url=URL.createObjectURL(f);$("audioPlayer").src=url;$("audioName").textContent=f.name+" — تشغيل محلي على هذا الجهاز.";});
-$("videoFile").addEventListener("change",()=>{const f=$("videoFile").files[0];if(f)$("videoPlayer").src=URL.createObjectURL(f);});
-$("captionFile").addEventListener("change",()=>{const f=$("captionFile").files[0];if(!f)return;const v=$("videoPlayer");if(!v.src){$("captionStatus").textContent="اختر ملف فيديو أولًا.";return;}const old=v.querySelector("track");if(old)old.remove();const track=document.createElement("track");track.kind="subtitles";track.label="الترجمة";track.srclang="ar";track.default=true;track.src=URL.createObjectURL(f);v.append(track);track.addEventListener("load",()=>{$("captionStatus").textContent="تم تحميل ملف الترجمة. يمكنك تشغيلها من إعدادات CC في مشغل الفيديو.";});$("captionStatus").textContent="تم إرفاق ملف الترجمة بالمشغل؛ قد يختلف دعم الصيغة حسب المتصفح.";});
-$("chatgptOpen").addEventListener("click",()=>window.open("https://chatgpt.com/","_blank","noopener,noreferrer"));
-$("geminiOpen").addEventListener("click",()=>window.open("https://gemini.google.com/","_blank","noopener,noreferrer"));
-$("copyText").addEventListener("click",async()=>{try{await navigator.clipboard.writeText($("sourceText").value);$("copyStatus").textContent="تم نسخ النص."; }catch(e){$("copyStatus").textContent="تعذر النسخ تلقائيًا؛ حدد النص وانسخه يدويًا."; }});
-$("songSearch").addEventListener("click",()=>{const q=$("songClue").value.trim();if(!q){$("speechResult").textContent="اكتب كلمات أو وصفًا أولًا.";return;}searchExternal(q+" اسم الأغنية");});
-$("speechStart").addEventListener("click",()=>{const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){$("speechResult").textContent="التعرف على الكلام غير مدعوم في هذا المتصفح.";return;}const rec=new SR();rec.lang="ar-EG";rec.interimResults=false;rec.maxAlternatives=1;$("speechResult").textContent="استمع الآن…";rec.onresult=e=>{$("speechResult").textContent="النص المتعرف عليه: "+e.results[0][0].transcript;};rec.onerror=e=>{$("speechResult").textContent="تعذر التعرف على الكلام: "+e.error;};rec.onend=()=>{};rec.start();});
+$("globalSearchBtn").addEventListener("click",()=>makeSearchLinks($("globalSearch").value));
+$("globalSearch").addEventListener("keydown",e=>{if(e.key==="Enter")makeSearchLinks(e.currentTarget.value);});
+document.querySelectorAll(".media-card").forEach(card=>card.addEventListener("click",()=>{const term=card.dataset.term||card.querySelector("strong").textContent; $("globalSearch").value=term;makeSearchLinks(term);}));
+document.querySelectorAll("[data-category]").forEach(btn=>btn.addEventListener("click",()=>{document.querySelectorAll("[data-category]").forEach(x=>x.classList.toggle("active",x===btn));const cat=btn.dataset.category;document.querySelectorAll(".media-card").forEach(c=>c.classList.toggle("hide",cat!=="all"&&c.dataset.category!==cat));}));
+function renderLibrary(mode){
+ const root=$("libraryList");root.replaceChildren();const list=mode==="favorites"?favorites:recent;
+ if(!list.length){const d=document.createElement("div");d.className="empty";d.textContent=mode==="favorites"?"لم تضف عناصر للمفضلة بعد.":"لا توجد عمليات بحث حديثة.";root.append(d);return;}
+ list.forEach(term=>{const row=document.createElement("div");row.className="queue-item";const label=document.createElement("span");label.textContent=term;label.style.flex="1";const open=document.createElement("button");open.className="btn";open.textContent="بحث";open.addEventListener("click",()=>{$("globalSearch").value=term;makeSearchLinks(term);});const fav=document.createElement("button");fav.className="btn";fav.textContent=favorites.includes(term)?"♥":"♡";fav.setAttribute("aria-label","تبديل المفضلة");fav.addEventListener("click",()=>{favorites=favorites.includes(term)?favorites.filter(x=>x!==term):[term,...favorites];saveLibrary();renderLibrary(mode);});row.append(label,open,fav);root.append(row);});
+}
+document.querySelectorAll("[data-library]").forEach(btn=>btn.addEventListener("click",()=>{document.querySelectorAll("[data-library]").forEach(x=>x.classList.toggle("active",x===btn));renderLibrary(btn.dataset.library);}));
+$("favoritesJump").addEventListener("click",()=>{document.querySelector('[data-library="favorites"]').click();$("my-files").scrollIntoView({behavior:"smooth"});});
+function renderQueue(){
+ const root=$("queueList");root.replaceChildren();$("queueCount").textContent=String(queue.length);
+ if(!queue.length){const d=document.createElement("div");d.className="empty";d.textContent="قائمة التشغيل فارغة.";root.append(d);return;}
+ queue.forEach((item,i)=>{const b=document.createElement("button");b.className="queue-item";b.innerHTML="<span>"+(i===current?"▶ ":"♫ ")+"</span>";const label=document.createElement("span");label.textContent=item.name;label.style.flex="1";b.append(label);b.addEventListener("click",()=>playIndex(i));root.append(b);});
+}
+function playIndex(i){if(i<0||i>=queue.length)return;current=i;$("audioPlayer").src=queue[i].url;$("trackTitle").textContent=queue[i].name;$("trackMeta").textContent="ملف محلي · "+(queue[i].size/1048576).toFixed(1)+" MB";$("audioPlayer").play().catch(()=>{});renderQueue();}
+$("audioFiles").addEventListener("change",e=>{const files=Array.from(e.target.files||[]);files.forEach(file=>{const url=URL.createObjectURL(file);audioUrls.push(url);queue.push({name:file.name,size:file.size,url});});renderQueue();if(current<0&&queue.length)playIndex(0);e.target.value="";});
+$("clearQueue").addEventListener("click",()=>{audioUrls.forEach(URL.revokeObjectURL);audioUrls=[];queue=[];current=-1;$("audioPlayer").pause();$("audioPlayer").removeAttribute("src");$("trackTitle").textContent="لا يوجد ملف قيد التشغيل";$("trackMeta").textContent="أضف ملفاتك الصوتية للبدء";renderQueue();});
+$("audioPlayer").addEventListener("ended",()=>{if(current+1<queue.length)playIndex(current+1);});
+$("videoFile").addEventListener("change",e=>{const file=e.target.files&&e.target.files[0];if(!file)return;const old=$("videoPlayer").dataset.objectUrl;if(old)URL.revokeObjectURL(old);const url=URL.createObjectURL(file);$("videoPlayer").dataset.objectUrl=url;$("videoPlayer").src=url;$("subtitleStatus").textContent="تم تحميل الفيديو محليًا.";});
+function srtToVtt(s){return "WEBVTT\n\n"+s.replace(/\r/g,"").replace(/^(\d+)\s*\n/gm,"").replace(/(\d{2}:\d{2}:\d{2}),(\d{3})/g,"$1.$2");}
+$("subtitleFile").addEventListener("change",async e=>{const file=e.target.files&&e.target.files[0];if(!file)return;const raw=await file.text();const text=file.name.toLowerCase().endsWith(".srt")?srtToVtt(raw):raw;if(!text.trimStart().startsWith("WEBVTT")){$("subtitleStatus").textContent="صيغة الترجمة غير معروفة؛ استخدم VTT أو SRT صالحًا.";return;}const blob=new Blob([text],{type:"text/vtt"});const url=URL.createObjectURL(blob);const v=$("videoPlayer");v.querySelectorAll("track").forEach(x=>x.remove());const track=document.createElement("track");track.kind="subtitles";track.label="الترجمة";track.srclang="ar";track.default=true;track.src=url;v.append(track);track.addEventListener("load",()=>{try{track.track.mode="showing";}catch(_){}});$("subtitleStatus").textContent="تم إرفاق الترجمة. فعّل CC من مشغل الفيديو إذا لم تظهر تلقائيًا.";});
+$("copyLyrics").addEventListener("click",async()=>{try{await navigator.clipboard.writeText($("lyricsText").value);$("lyricsStatus").textContent="تم نسخ النص."; }catch(_){$("lyricsStatus").textContent="حدد النص وانسخه يدويًا؛ الحافظة غير متاحة."; }});
+$("askChatGPT").addEventListener("click",()=>window.open("https://chatgpt.com/","_blank","noopener,noreferrer"));
+$("askGemini").addEventListener("click",()=>window.open("https://gemini.google.com/","_blank","noopener,noreferrer"));
+$("songFind").addEventListener("click",()=>{const q=$("songClue").value.trim();if(!q){toast("اكتب كلمات أو وصف الأغنية.");return;}makeSearchLinks(q+" identify song");});
+$("speechButton").addEventListener("click",()=>{const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){$("speechOutput").textContent="متصفحك لا يدعم التعرف على الكلام.";return;}const rec=new SR();rec.lang="ar-EG";rec.interimResults=false;rec.maxAlternatives=1;$("speechOutput").textContent="استمع الآن…";rec.onresult=e=>{$("speechOutput").textContent="النص: "+e.results[0][0].transcript;};rec.onerror=e=>{$("speechOutput").textContent="تعذر التعرف: "+e.error;};try{rec.start();}catch(_){$("speechOutput").textContent="تعذر بدء التعرف؛ تحقق من إذن الميكروفون."; }});
+renderQueue();renderLibrary("recent");
 })();
 </script>
-</body></html>
+</body>
+</html>
