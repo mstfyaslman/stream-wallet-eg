@@ -176,14 +176,14 @@ async function uploads(accessToken, playlistId, pageToken = "") {
     totalResults: data.pageInfo?.totalResults || null
   };
 }
-async function publicChannel(channelId, apiKey) {
+async function publicChannel(channelId, apiKey, pageToken = "") {
   const data = await publicRequest("channels?part=snippet%2CcontentDetails%2Cstatistics&id=" + encodeURIComponent(channelId), apiKey);
   const item = (data.items || [])[0];
   if (!item) throw new Error("لم نعثر على القناة أو أنها غير عامة.");
   const channel = channelShape(item);
   const [list, videos] = await Promise.all([
     publicRequest("playlists?part=snippet%2CcontentDetails&channelId=" + encodeURIComponent(channelId) + "&maxResults=20", apiKey),
-    channel.uploadsPlaylistId ? publicRequest("playlistItems?part=snippet%2CcontentDetails&playlistId=" + encodeURIComponent(channel.uploadsPlaylistId) + "&maxResults=50", apiKey) : Promise.resolve({ items: [] })
+    channel.uploadsPlaylistId ? publicRequest("playlistItems?part=snippet%2CcontentDetails&playlistId=" + encodeURIComponent(channel.uploadsPlaylistId) + "&maxResults=50" + (pageToken ? "&pageToken=" + encodeURIComponent(pageToken) : ""), apiKey) : Promise.resolve({ items: [] })
   ]);
   return {
     channel,
@@ -286,7 +286,6 @@ export async function onRequest({ request, env }) {
       await env.SOCIAL_KV.put(key, JSON.stringify(account));
       const session = await createSession(user.sub, env.AUTH_SESSION_SECRET);
       const channels = await ownedChannels(tokens.access_token);
-      await env.SOCIAL_KV.put("mymusic:youtube:channels:" + user.sub, JSON.stringify(channels));
       return redirect(ORIGIN + safeNext(pending.next) + "?youtube=connected", [
         cookie(SESSION_COOKIE, session, SESSION_SECONDS), ...clear
       ]);
@@ -329,7 +328,7 @@ export async function onRequest({ request, env }) {
     if (issue) return json({ error: issue }, 503);
     const channelId = url.searchParams.get("channelId") || "";
     if (!/^UC[\w-]{15,}$/.test(channelId)) return json({ error: "معرّف القناة غير صحيح." }, 400);
-    try { return json(await publicChannel(channelId, env.YOUTUBE_API_KEY)); }
+    try { return json(await publicChannel(channelId, env.YOUTUBE_API_KEY, url.searchParams.get("pageToken") || "")); }
     catch (error) { return json({ error: String(error.message || "تعذر تحميل القناة.").slice(0, 240) }, 502); }
   }
 
@@ -356,7 +355,6 @@ export async function onRequest({ request, env }) {
     try {
       const { account, accessToken } = await accessFor(session.sub, env);
       const channels = await ownedChannels(accessToken);
-      await env.SOCIAL_KV.put("mymusic:youtube:channels:" + session.sub, JSON.stringify(channels));
       return json({ connected: true, user: { name: account.user?.name || "", email: account.user?.email || "", picture: account.user?.picture || "" }, channels });
     } catch (error) { return json({ connected: false, error: String(error.message || "تعذر قراءة الحساب.").slice(0, 240) }, 200); }
   }
