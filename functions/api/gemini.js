@@ -57,6 +57,10 @@ async function generateWithFallback(apiKey, prompt, enableSearch = false, maxOut
       const methodName = details.find(item => item?.metadata?.methodName)?.metadata?.methodName || "";
       lastError = Object.assign(new Error(message), { status, reason, service, methodName });
 
+      // A 403 is a project/key entitlement denial. Trying other model IDs cannot
+      // repair a service-level permission block, so stop and preserve the real status.
+      if (status === 403) throw lastError;
+
       // Retry transient overload/rate-limit/server errors, then try fallback model.
       if ([429, 500, 502, 503, 504].includes(status) && attempt === 0) {
         await new Promise(resolve => setTimeout(resolve, 900));
@@ -141,7 +145,7 @@ export async function onRequest(context) {
 
     // A 403 from Google is an access/entitlement problem, not a browser or player error.
     // Keep the diagnostic actionable without exposing the API key or raw provider payload.
-    const status = upstreamStatus === 429 ? 429 : permissionDenied ? 503 : 502;
+    const status = permissionDenied ? 403 : upstreamStatus === 429 ? 429 : 502;
     const message = permissionDenied
       ? "رفضت Google طلب Gemini (403 PERMISSION_DENIED). هذا ليس خطأ في مشغل VEVO. التشخيص: reason=" + (reason || "غير متاح") + "، service=" + (service || "غير متاح") + "، method=" + (methodName || "غير متاح") + ". افحص في Google AI Studio صفحة Projects وحالة المشروع وModel availability & rate limits، وتأكد أن Generative Language API مفعّلة وأن مفتاح API مرتبط بالمشروع الصحيح ومسموح له باستخدام Gemini API. أكمل التحقق من العمر والهاتف والتحقق بخطوتين إذا طلبها Google. إذا ظهرت حالة Unavailable أو استمر ACCESS_DENIED حتى عند اختبار المفتاح مباشرة، فالمشكلة غالبًا قيد على المشروع/الحساب لدى Google وتحتاج طلب مراجعة من دعم Gemini؛ إنشاء مفاتيح متكررة أو تعديل كود الموقع لن يرفع هذا القيد. لا ترسل المفتاح في المحادثة ولا تضعه في كود المتصفح. Secret الخادم يبقى GEMINI_API_KEY في Cloudflare Pages Production."
       : upstreamStatus === 429
