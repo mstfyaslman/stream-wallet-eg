@@ -7,11 +7,13 @@ const api = read("functions/api/mymusic-youtube.js");
 const page = read("mymusic/youtube-studio.html");
 const home = read("mymusic/index.html");
 const creator = read("mymusic/creator-studio.html");
+const musicLibrary = read("mymusic/music-library.html");
 const sw = read("mymusic/sw.js");
 const privacy = read("mymusic/privacy.html");
 const terms = read("mymusic/terms.html");
 
 new vm.Script(api.replace("export async function onRequest", "async function onRequest"), { filename: "mymusic-youtube.js" });
+for (const [match, index] of [...musicLibrary.matchAll(/<script\\b[^>]*>([\\s\\S]*?)<\\/script>/gi)].entries()) {\n  new vm.Script(match[1], { filename: "music-library-inline-" + index + ".js" });\n}
 for (const [match, index] of [...page.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)].entries()) {
   new vm.Script(match[1], { filename: "youtube-studio-inline-" + index + ".js" });
 }
