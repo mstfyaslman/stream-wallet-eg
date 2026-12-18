@@ -272,7 +272,6 @@ export async function onRequest({ request, env }) {
   if (action === "start") {
     const issue = ready(env);
     if (issue) return json({ error: issue }, 503);
-    if (!env.SOCIAL_KV) return json({ error: "يلزم ربط SOCIAL_KV لتفعيل حماية حصص البحث العام." }, 503);
     if (url.hostname !== "mymusic-egypt.pages.dev") {
       const target = new URL(ORIGIN + "/api/mymusic-youtube");
       target.searchParams.set("action", "start");
