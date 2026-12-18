@@ -285,7 +285,6 @@ export async function onRequest({ request, env }) {
       };
       await env.SOCIAL_KV.put(key, JSON.stringify(account));
       const session = await createSession(user.sub, env.AUTH_SESSION_SECRET);
-      const channels = await ownedChannels(tokens.access_token);
       return redirect(ORIGIN + safeNext(pending.next) + "?youtube=connected", [
         cookie(SESSION_COOKIE, session, SESSION_SECONDS), ...clear
       ]);
