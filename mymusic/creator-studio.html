@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#151a35">
+<meta name="description" content="MyMusic Creator Studio — مساحة موحدة لإعداد محتوى المبدعين وإدارة مسوداتهم.">
+<link rel="icon" href="/mymusic/icon.svg" type="image/svg+xml">
+<title>MyMusic Creator Studio</title>
+<style>
+:root{--paper:#f5f0e8;--white:#fffdf9;--ink:#151a35;--muted:#69708a;--line:#e5dfd5;--coral:#e75c50;--lilac:#aaa1d2}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;line-height:1.65}
+a{color:inherit}.wrap{width:min(1120px,92%);margin:auto}header{background:var(--ink);color:white;padding:16px 0}.top{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}.brand{font-weight:900;font-size:21px;text-decoration:none}.tag{font-size:12px;color:#d9d7e7}
+.hero{padding:34px 0 20px}.eyebrow{color:#b64039;font-weight:800;font-size:12px}.hero h1{font-size:clamp(29px,5vw,46px);line-height:1.2;margin:8px 0}.hero p{color:var(--muted);max-width:760px;margin:0}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:16px;padding:18px 0 44px}.card{background:var(--white);border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:0 12px 30px #151a3509}.wide{grid-column:span 8}.side{grid-column:span 4}.full{grid-column:1/-1}
+h2{font-size:20px;margin:0 0 8px}h3{font-size:15px;margin:0 0 5px}.muted{color:var(--muted);font-size:12px;margin:0 0 14px}
+label{display:block;font-size:12px;font-weight:800;margin:12px 0 5px}input,textarea,select{font:inherit;color:var(--ink);width:100%;border:1px solid var(--line);border-radius:11px;padding:10px;background:white}textarea{min-height:118px;resize:vertical}
+.row{display:flex;gap:9px;flex-wrap:wrap}.btn{border:0;border-radius:11px;padding:10px 15px;background:var(--coral);color:white;font-weight:800;cursor:pointer}.btn.secondary{background:var(--ink)}.btn.light{background:white;color:var(--ink);border:1px solid var(--line)}.btn:disabled{opacity:.48;cursor:not-allowed}
+.platforms{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.platform{border:1px solid var(--line);border-radius:12px;padding:10px;font-size:12px;display:flex;gap:8px;align-items:center;background:white}.platform input{width:auto}
+.tools{display:grid;grid-template-columns:1fr 1fr;gap:10px}.tool{display:block;text-decoration:none;padding:14px;border:1px solid var(--line);border-radius:14px;background:#fff}.tool b{display:block}.tool span{font-size:11px;color:var(--muted)}
+.status{font-size:12px;min-height:20px;margin-top:9px;color:#3b7655}.status.warn{color:#a34a35}
+.account{display:flex;justify-content:space-between;gap:12px;align-items:center;border-bottom:1px solid var(--line);padding:11px 0}.account:last-child{border:0}.state{font-size:10px;color:#865c36;background:#f6ebdf;padding:4px 8px;border-radius:999px;white-space:nowrap}
+.workshops{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.workshop{border:1px solid var(--line);background:white;border-radius:14px;padding:14px}.workshop .symbol{font-size:22px}.workshop p{font-size:11px;color:var(--muted);margin:4px 0 0}
+.preview{white-space:pre-wrap;background:#f4f0e9;border:1px dashed #d7cfc3;border-radius:12px;padding:13px;font-size:12px;min-height:72px}
+footer{background:var(--ink);color:#d8d9e2;padding:20px 0;font-size:11px}
+@media(max-width:760px){.wide,.side{grid-column:1/-1}.workshops{grid-template-columns:repeat(2,1fr)}.platforms{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<header><div class="wrap top"><a class="brand" href="/mymusic/">MyMusic</a><span class="tag">Creator Studio · مساحة المبدعين</span><a class="tag" href="/mymusic/">العودة إلى MyMusic</a></div></header>
+<main class="wrap">
+<section class="hero"><span class="eyebrow">مساحة واحدة لكل أفكارك</span><h1>MyMusic Creator Studio</h1><p>جهّز منشوراتك وصورك وفيديوهاتك وملفاتك الصوتية من مكان واحد، واحفظ المسودات وصدّرها. ربط الحسابات والنشر المباشر لا يظهران كخدمة مفعّلة إلا بعد اكتمال موافقات المنصات واختبارها.</p></section>
+<section class="grid">
+<div class="card wide">
+<h2>إنشاء محتوى جديد</h2><p class="muted">اكتب فكرة واحدة ثم جهّز نصًا مناسبًا للمنصات التي تختارها. لا يتم نشر أي شيء تلقائيًا.</p>
+<label for="contentTitle">عنوان المحتوى</label><input id="contentTitle" maxlength="120" placeholder="مثال: إصدار موسيقي جديد">
+<label for="contentType">نوع المحتوى</label><select id="contentType"><option value="post">منشور نصي</option><option value="image">منشور صورة</option><option value="video">فيديو / Reels / Shorts</option><option value="audio">ملف صوتي / مقطع موسيقي</option><option value="story">قصة / Story</option></select>
+<label for="caption">الوصف أو النص الأساسي</label><textarea id="caption" maxlength="5000" placeholder="اكتب وصفك أو رسالتك هنا..."></textarea>
+<label>المنصات المستهدفة</label><div class="platforms">
+<label class="platform"><input type="checkbox" value="YouTube" checked> YouTube</label><label class="platform"><input type="checkbox" value="Facebook" checked> Facebook</label><label class="platform"><input type="checkbox" value="Instagram" checked> Instagram</label><label class="platform"><input type="checkbox" value="TikTok" checked> TikTok</label><label class="platform"><input type="checkbox" value="X" checked> X</label><label class="platform"><input type="checkbox" value="Other"> منصة أخرى</label>
+</div>
+<div class="row" style="margin-top:16px"><button class="btn" id="prepare">إعداد معاينة المحتوى</button><button class="btn secondary" id="save">حفظ المسودة على هذا الجهاز</button><button class="btn light" id="export">تصدير المسودة TXT</button></div><div id="message" class="status" role="status" aria-live="polite"></div>
+<h3 style="margin-top:18px">معاينة وتجهيز</h3><div id="preview" class="preview">ستظهر معاينة النص هنا بعد الضغط على «إعداد معاينة المحتوى».</div>
+</div>
+<aside class="card side">
+<h2>حسابات التواصل</h2><p class="muted">حالة الربط الفعلية فقط — لا نطلب كلمات مرور حساباتك هنا.</p>
+<div class="account"><div><b>YouTube</b><div class="muted">ربط رسمي عبر OAuth</div></div><span class="state">بانتظار تفعيل الربط</span></div>
+<div class="account"><div><b>Facebook / Instagram</b><div class="muted">صلاحيات Meta الرسمية</div></div><span class="state">بانتظار مراجعة التطبيق</span></div>
+<div class="account"><div><b>TikTok</b><div class="muted">صلاحيات النشر المعتمدة</div></div><span class="state">بانتظار موافقة المنصة</span></div>
+<div class="account"><div><b>X</b><div class="muted">حسب توفر API والصلاحيات</div></div><span class="state">غير مفعّل</span></div>
+<p class="muted" style="margin-top:14px">لن يتم تخزين كلمات مرور اجتماعية. عند تنفيذ الربط، يجب أن يتم التفويض من الموقع الرسمي للمنصة مع حفظ الرموز مشفّرة على الخادم وإتاحة إلغاء الربط.</p>
+</aside>
+<div class="card full">
+<h2>ورش الإنتاج الإبداعي</h2><p class="muted">كل الورش في مساحة واحدة دون تفضيل منصة على أخرى.</p>
+<div class="workshops">
+<div class="workshop"><div class="symbol">▧</div><b>تصميم المنشورات</b><p>قوالب وصور وأغلفة ومقاسات متعددة.</p></div>
+<div class="workshop"><div class="symbol">▶</div><b>استوديو الفيديو</b><p>فيديوهات قصيرة ومقدمات وصور مصغرة وترجمة.</p></div>
+<div class="workshop"><div class="symbol">♫</div><b>استوديو الصوت</b><p>ملفات صوتية وموجات صوتية ومقاطع مرئية.</p></div>
+<div class="workshop"><div class="symbol">文</div><b>الترجمة والتعليقات</b><p>إعداد نصوص وترجمات قابلة للمراجعة.</p></div>
+</div></div>
+<div class="card wide">
+<h2>مسودات هذا الجهاز</h2><p class="muted">المسودات تُحفظ محليًا في متصفح هذا الجهاز فقط؛ ليست مزامنة سحابية أو نسخًا احتياطيًا.</p><div id="drafts" class="muted">لا توجد مسودات محفوظة حتى الآن.</div>
+</div>
+<div class="card side">
+<h2>أدوات العمل</h2><p class="muted">Canva وJotform جزء أساسي من سير العمل.</p>
+<div class="tools">
+<a class="tool" href="https://www.canva.com/" target="_blank" rel="noopener noreferrer"><b>Canva</b><span>فتح مساحة التصميم والقوالب</span></a>
+<a class="tool" href="https://form.jotform.com/263516330619052" target="_blank" rel="noopener noreferrer"><b>Jotform</b><span>التواصل وطلبات الدعم</span></a>
+</div>
+<p class="muted" style="margin-top:12px">فتح الأداتين يتم عبر موقعيهما الرسميين. لم يتم الادعاء بوجود مزامنة API أو ربط حساب تلقائي.</p>
+</div>
+</section>
+</main>
+<footer><div class="wrap">MyMusic Creator Studio — مساحة إعداد المحتوى. لا إعلانات داخل تجربة الموسيقى، ولا نشر دون موافقة المستخدم.</div></footer>
+<script>
+(()=>{'use strict';
+const $=id=>document.getElementById(id), KEY='mymusic_creator_studio_drafts_v1';
+let current=null;
+function selected(){return [...document.querySelectorAll('.platforms input:checked')].map(x=>x.value)}
+function read(){return {id:Date.now(),title:$('contentTitle').value.trim(),type:$('contentType').value,caption:$('caption').value.trim(),platforms:selected(),updatedAt:new Date().toISOString()}}
+function message(s,warn=false){$('message').textContent=s;$('message').className='status'+(warn?' warn':'')}
+function safeDrafts(){try{const v=JSON.parse(localStorage.getItem(KEY)||'[]');return Array.isArray(v)?v:[]}catch{return []}}
+function renderDrafts(){const root=$('drafts'),items=safeDrafts();root.replaceChildren();if(!items.length){root.textContent='لا توجد مسودات محفوظة حتى الآن.';return}items.slice().reverse().forEach(d=>{const row=document.createElement('div');row.className='account';const info=document.createElement('div');const b=document.createElement('b');b.textContent=d.title||'مسودة بدون عنوان';const sm=document.createElement('div');sm.className='muted';sm.textContent=new Date(d.updatedAt).toLocaleString();info.append(b,sm);const btn=document.createElement('button');btn.className='btn light';btn.textContent='فتح';btn.addEventListener('click',()=>{current=d;$('contentTitle').value=d.title||'';$('contentType').value=d.type||'post';$('caption').value=d.caption||'';document.querySelectorAll('.platforms input').forEach(x=>x.checked=(d.platforms||[]).includes(x.value));$('preview').textContent=d.caption||'لا يوجد نص بعد.';message('تم تحميل المسودة.');});row.append(info,btn);root.append(row)})}
+$('prepare').addEventListener('click',()=>{current=read();if(!current.caption){message('اكتب وصف المحتوى أولًا.',true);return}const targets=current.platforms.length?current.platforms.join(' · '):'لم يتم اختيار منصة';$('preview').textContent='العنوان: '+(current.title||'بدون عنوان')+'\nالنوع: '+current.type+'\nالمنصات: '+targets+'\n\n'+current.caption;message('تم إعداد المعاينة محليًا. راجع المحتوى قبل استخدامه.')});
+$('save').addEventListener('click',()=>{const d=read();if(!d.title&&!d.caption){message('أضف عنوانًا أو نصًا قبل الحفظ.',true);return}const all=safeDrafts().filter(x=>x.id!==d.id);all.push(d);try{localStorage.setItem(KEY,JSON.stringify(all));current=d;renderDrafts();message('حُفظت المسودة على هذا الجهاز فقط.')}catch{message('تعذر الحفظ في مساحة المتصفح. صدّر نسخة TXT بدلًا من ذلك.',true)}});
+$('export').addEventListener('click',()=>{const d=read();if(!d.title&&!d.caption){message('لا يوجد محتوى لتصديره.',true);return}const body='MyMusic Creator Studio\n'+(d.title||'بدون عنوان')+'\nالنوع: '+d.type+'\nالمنصات: '+d.platforms.join(', ')+'\n\n'+d.caption;const blob=new Blob([body],{type:'text/plain;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='mymusic-draft.txt';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);message('تم تجهيز ملف TXT للتصدير.')});
+renderDrafts();
+})();
+</script>
+</body></html>
