@@ -8,7 +8,7 @@ const SYSTEM_PROMPT = "أنت مساعد Stream Wallet المدمج داخل ا�
 async function generateWithFallback(apiKey, prompt, enableSearch = false, maxOutputTokens = 1200) {
   // Flash-Lite is optimized for translation and low-latency text tasks.
   // Fall back to Flash if the primary model is temporarily overloaded.
-  const models = ["gemini-3.1-flash-lite", "gemini-3.8-flash", "gemini-3.6-flash"];
+  const models = ["gemini-3.8-flash", "gemini-4-hydrogen", "gemini-3.5-flash-lite"];
   let lastError = null;
 
   for (const model of models) {
@@ -63,8 +63,10 @@ async function generateWithFallback(apiKey, prompt, enableSearch = false, maxOut
         continue;
       }
       if ([429, 500, 502, 503, 504].includes(status)) break;
-      // Try the next supported model if this model ID is unavailable.
-      if ([400, 404].includes(status)) break;
+      // Try another currently supported model when access is model-specific.
+      // If the API is disabled for the whole project, every model will still return 403
+      // and the final response will preserve the actionable permission diagnostic.
+      if ([400, 403, 404].includes(status)) break;
       throw lastError;
     }
   }
@@ -145,7 +147,7 @@ export async function onRequest(context) {
       : upstreamStatus === 429
         ? "وصل الطلب إلى Gemini، لكن تم تجاوز حد الاستخدام أو معدل الطلبات (429). انتظر قليلًا ثم أعد المحاولة أو راجع الحصة المتاحة للمشروع."
         : upstreamStatus === 503 || /high demand|overload|temporarily unavailable/i.test(rawMessage)
-          ? "خدمة Gemini مزدحمة حاليًا. جرّب مرة أخرى بعد قليل؛ حاول MyMusic تلقائيًا استخدام نموذج بديل."
+          ? "خدمة Gemini مزدحمة حاليًا. جرّب مرة أخرى بعد قليل؛ حاول Stream Wallet تلقائيًا استخدام نموذج بديل."
           : rawMessage.slice(0, 500) || "تعذر الاتصال بخدمة Gemini. حاول مرة أخرى.";
     return new Response(JSON.stringify({ error: message, code: permissionDenied ? "GEMINI_ACCESS_DENIED" : undefined }), {
       status,
