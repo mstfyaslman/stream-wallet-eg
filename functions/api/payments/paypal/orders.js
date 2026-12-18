@@ -97,6 +97,7 @@ function money(minor) {
  */
 export async function onRequest({ request, env }) {
   if (request.method !== "POST") return json({ status: "method_not_allowed" }, 405);
+  if (request.headers.get("Origin") !== new URL(request.url).origin) return json({ status: "origin_not_allowed" }, 403);
   if (env.PAYPAL_CHECKOUT_ENABLED !== "true" || env.PAYPAL_ENVIRONMENT !== "sandbox") {
     return json({ enabled: false, status: "checkout_disabled", environment: "sandbox" }, 503);
   }
@@ -115,6 +116,7 @@ export async function onRequest({ request, env }) {
     return json({ status: "invalid_request" }, 400);
   }
 
+  let localId = null;
   try {
     const existing = await env.DB.prepare(
       "SELECT id, provider_order_id, status FROM payment_orders WHERE idempotency_key = ? AND customer_ref = ?"
@@ -131,7 +133,7 @@ export async function onRequest({ request, env }) {
       return json({ status: "service_unavailable_or_unpriced" }, 404);
     }
 
-    const localId = crypto.randomUUID();
+    localId = crypto.randomUUID();
     const now = new Date().toISOString();
     await env.DB.prepare(
       `INSERT INTO payment_orders
@@ -151,8 +153,8 @@ export async function onRequest({ request, env }) {
         amount: { currency_code: "EGP", value: money(Number(item.amount_minor)) }
       }],
       application_context: {
-        return_url: new URL("/?paypal=return", request.url).toString(),
-        cancel_url: new URL("/?paypal=cancel", request.url).toString()
+        return_url: new URL("/paypal-checkout.html?paypal=return", request.url).toString(),
+        cancel_url: new URL("/paypal-checkout.html?paypal=cancel", request.url).toString()
       }
     }, idempotencyKey);
 
@@ -164,6 +166,12 @@ export async function onRequest({ request, env }) {
     const approval = Array.isArray(order.links) ? order.links.find(link => link.rel === "payer-action" || link.rel === "approve") : null;
     return json({ id: order.id, status: order.status, approvalUrl: approval?.href || null, environment: "sandbox" }, 201);
   } catch (error) {
-    return json({ status: error.message === "sandbox_only" ? "sandbox_only" : "order_creation_failed" }, 502);
+    if (localId) {
+      try {
+        await env.DB.prepare("UPDATE payment_orders SET status = 'failed', failure_code = ?, updated_at = ? WHERE id = ? AND status = 'pending' AND provider_order_id IS NULL")
+          .bind(String(error.message || "order_creation_failed").slice(0, 80), new Date().toISOString(), localId).run();
+      } catch { /* Preserve the original failure response; reconciliation may be required. */ }
+    }
+    return json({ status: error.message === "sandbox_only" ? "sandbox_only" : "order_creation_failed", retry: "استخدم مفتاح Idempotency-Key جديدًا بعد فشل التهيئة، ولا تكرر الدفع قبل مراجعة الطلب." }, 502);
   }
 }
