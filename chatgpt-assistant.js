@@ -1,6 +1,6 @@
 (() => {
   "use strict";
-  if (window.__mymusicChatGPTLoaded) return;
+  if (window.__streamWalletChatGPTLoaded) return;
   window.__mymusicChatGPTLoaded = true;
 
   const css = document.createElement("style");
@@ -27,15 +27,15 @@
   launch.type = "button";
   launch.textContent = "✦ ChatGPT";
   launch.setAttribute("aria-expanded", "false");
-  launch.setAttribute("aria-label", "فتح مساعد ChatGPT في MyMusic");
+  launch.setAttribute("aria-label", "فتح مساعد ChatGPT في Stream Wallet");
 
   const panel = document.createElement("section");
   panel.className = "mmgpt-panel";
   panel.setAttribute("role", "dialog");
   panel.setAttribute("aria-label", "مساعد ChatGPT");
   panel.innerHTML = `
-    <header class="mmgpt-head"><div><strong>ChatGPT · MyMusic</strong><small>مساعد الموقع والمحفظة والدعم الفني</small></div><button class="mmgpt-close" type="button" aria-label="إغلاق">إغلاق</button></header>
-    <div class="mmgpt-log" aria-live="polite"><div class="mmgpt-msg assistant">أهلاً بك. اسألني عن MyMusic أو Stream Wallet أو الدعم الفني. لا ترسل كلمات مرور أو بيانات بطاقات أو مفاتيح سرية.</div></div>
+    <header class="mmgpt-head"><div><strong>ChatGPT · Stream Wallet</strong><small>مساعد الموقع والمحفظة والدعم الفني</small></div><button class="mmgpt-close" type="button" aria-label="إغلاق">إغلاق</button></header>
+    <div class="mmgpt-log" aria-live="polite"><div class="mmgpt-msg assistant">أهلاً بك. اسألني عن Stream Wallet أو Stream Sales أو الدعم الفني. لا ترسل كلمات مرور أو بيانات بطاقات أو مفاتيح سرية.</div></div>
     <div class="mmgpt-status" role="status">جارٍ التحقق من تفعيل خدمة ChatGPT…</div>
     <form class="mmgpt-form"><textarea class="mmgpt-input" rows="2" maxlength="7000" placeholder="اكتب رسالتك…" aria-label="رسالتك إلى ChatGPT"></textarea><button class="mmgpt-send" type="submit">إرسال</button></form>
   `;
