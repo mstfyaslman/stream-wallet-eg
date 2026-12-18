@@ -14,7 +14,7 @@ export async function onRequest({ request }) {
       artist: String(t.artist?.name || "").slice(0, 120),
       album: String(t.album?.title || "").slice(0, 160),
       cover: t.album?.cover_medium || t.album?.cover || "",
-      preview: /^https:\/\/cdn-preview-[\w.-]+\.dzcdn\.net\//.test(t.preview || "") ? t.preview : "",
+      preview: /^https:\/\/cdns?-preview-[\w.-]+\.dzcdn\.net\//.test(t.preview || "") ? t.preview : "",
       officialUrl: /^https:\/\/www\.deezer\.com\//.test(t.link || "") ? t.link : "",
       duration: Number(t.duration || 0)
     })).filter(t => t.title && t.artist);
