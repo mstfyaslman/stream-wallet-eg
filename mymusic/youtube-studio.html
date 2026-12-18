@@ -46,7 +46,7 @@ input,select,textarea{width:100%;border:1px solid var(--line);border-radius:10px
 </div>
 <div class="card wide">
 <div class="split">
-<div><h2 id="libraryTitle">③ مكتبة القناة</h2><p id="libraryInfo" class="muted">اختر قناتك أو قناة عامة لعرض قوائم الفيديوهات.</p></div>
+<div><h2 id="libraryTitle">③ مكتبة القناة</h2><p id="libraryInfo" class="muted">اختر قناتك أو قناة عامة لعرض قوائم الفيديوهات.</p><button id="playChannelListBtn" class="light hidden" type="button">شغّل قائمة القناة داخل MyMusic</button></div>
 <div><label for="playlistSelect" class="muted">قوائم تشغيل القناة</label><select id="playlistSelect" disabled><option value="">لا توجد قائمة محددة</option></select></div>
 </div>
 <div id="videos" class="video-grid"><div class="empty">ستظهر هنا أعمال القناة بعد اختيارها.</div></div>
@@ -118,6 +118,14 @@ input,select,textarea{width:100%;border:1px solid var(--line);border-radius:10px
       body.append(actions); card.append(img, body); host.append(card);
     });
   }
+  function playPlaylist(playlistId, title) {
+    if (!/^[A-Za-z0-9_-]{8,}$/.test(playlistId || "")) return;
+    $("playerPlaceholder").classList.add("hidden");
+    const frame = $("youtubePlayer");
+    frame.src = "https://www.youtube.com/embed/videoseries?list=" + encodeURIComponent(playlistId) + "&playsinline=1&rel=0&origin=" + encodeURIComponent(location.origin);
+    frame.classList.remove("hidden");
+    $("nowPlaying").textContent = "قائمة التشغيل: " + (title || "قناة YouTube");
+  }
   function playVideo(video) {
     if (!/^[A-Za-z0-9_-]{11}$/.test(video.videoId || "")) return;
     selectedVideo = video;
@@ -139,7 +147,10 @@ input,select,textarea{width:100%;border:1px solid var(--line);border-radius:10px
     $("libraryTitle").textContent = "مكتبة قناتك: " + channel.title;
     $("libraryInfo").textContent = "يتم الآن تحميل قائمة الفيديوهات من YouTube في الخلفية أثناء بقاء الصفحة مفتوحة.";
     $("videos").replaceChildren(el("div", "empty", "جارٍ تحميل قائمة القناة…"));
-    $("playlistSelect").disabled = true; $("playlistSelect").replaceChildren(new Option("قوائم تشغيل القناة", ""));
+    $("playlistSelect").disabled = true; $("playlistSelect").replaceChildren(new Option("قائمة فيديوهات القناة", ""));
+    $("playChannelListBtn").dataset.playlistId = channel.uploadsPlaylistId || "";
+    $("playChannelListBtn").dataset.playlistTitle = channel.title || "قناة YouTube";
+    $("playChannelListBtn").classList.toggle("hidden", !channel.uploadsPlaylistId);
     $("loadMoreBtn").classList.add("hidden"); setStatus("accountStatus", "القناة مرتبطة. يتم تحميل أعمالها الآن.", "ok");
     try {
       const data = await api("library", { channelId: channel.channelId });
@@ -162,6 +173,9 @@ input,select,textarea{width:100%;border:1px solid var(--line);border-radius:10px
     try {
       const data = await api("public-channel", { channelId: channel.channelId });
       selectedChannel = data.channel;
+      $("playChannelListBtn").dataset.playlistId = data.channel.uploadsPlaylistId || "";
+      $("playChannelListBtn").dataset.playlistTitle = data.channel.title || "قناة YouTube";
+      $("playChannelListBtn").classList.toggle("hidden", !data.channel.uploadsPlaylistId);
       renderVideos(data.library.items);
       nextPageToken = data.library.nextPageToken || "";
       $("libraryInfo").textContent = (data.library.totalResults ?? data.library.items.length) + " فيديو في قائمة الرفع العامة.";
@@ -218,7 +232,11 @@ input,select,textarea{width:100%;border:1px solid var(--line);border-radius:10px
   $("publicQuery").addEventListener("keydown", e => { if (e.key === "Enter") $("publicSearchBtn").click(); });
   $("playlistSelect").addEventListener("change", async () => {
     const playlistId = $("playlistSelect").value; if (!playlistId) return;
-    currentPublicPlaylist = playlistId; nextPageToken = ""; $("videos").replaceChildren(el("div", "empty", "جارٍ تحميل قائمة التشغيل…"));
+    currentPublicPlaylist = playlistId; nextPageToken = "";
+    $("playChannelListBtn").dataset.playlistId = playlistId;
+    $("playChannelListBtn").dataset.playlistTitle = $("playlistSelect").selectedOptions[0]?.textContent || "قائمة تشغيل";
+    $("playChannelListBtn").classList.remove("hidden");
+    $("videos").replaceChildren(el("div", "empty", "جارٍ تحميل قائمة التشغيل…"));
     try {
       const data = mode === "owned"
         ? await api("owned-playlist", { playlistId })
@@ -228,6 +246,7 @@ input,select,textarea{width:100%;border:1px solid var(--line);border-radius:10px
       $("libraryInfo").textContent = (data.totalResults ?? data.items.length) + " فيديو في قائمة التشغيل المحددة.";
     } catch (error) { $("videos").replaceChildren(el("div", "empty", error.message)); }
   });
+  $("playChannelListBtn").addEventListener("click", () => playPlaylist($("playChannelListBtn").dataset.playlistId, $("playChannelListBtn").dataset.playlistTitle));
   $("loadMoreBtn").addEventListener("click", loadMore);
   $("aiDraftBtn").addEventListener("click", async () => {
     const prompt = $("aiPrompt").value.trim(); if (!prompt) return setStatus("aiStatus", "اختر فيديو أو اكتب طلبك أولًا.", "error");
