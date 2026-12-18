@@ -20,6 +20,7 @@ assert.match(api, /youtube\.readonly/, "OAuth must request read-only YouTube acc
 assert.doesNotMatch(api, /youtube\.upload/, "No upload permission should be requested in this beta");
 assert.match(api, /code_challenge_method[\s\S]{0,80}S256/, "OAuth must use PKCE S256");
 assert.match(api, /oauth-state:/, "OAuth state must be stored server-side");
+assert.match(api, /sealAccount\(\{\s*verifier/, "Temporary OAuth PKCE verifier must be encrypted at rest");
 assert.match(api, /safeEqual\(state, savedState\)/, "OAuth callback must validate state cookie");
 assert.match(api, /oauth2\.googleapis\.com\/revoke/, "Disconnect must revoke Google authorization");
 assert.match(api, /AES-GCM/, "OAuth account records must be encrypted before storage");
