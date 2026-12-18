@@ -1,7 +1,7 @@
 (() => {
   "use strict";
   if (window.__streamWalletChatGPTLoaded) return;
-  window.__mymusicChatGPTLoaded = true;
+  window.__streamWalletChatGPTLoaded = true;
 
   const css = document.createElement("style");
   css.textContent = `
