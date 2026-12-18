@@ -41,7 +41,10 @@ jobs:
             'service-payment.html',
             'government-services.html',
             'national-services-travel.html',
-            'revenue-center.html'
+            'revenue-center.html',
+            'mymusic/index.html',
+            'mymusic/privacy.html',
+            'mymusic/terms.html'
           ];
           for (const file of pages) {
             if (!fs.existsSync(file)) {
@@ -86,7 +89,20 @@ jobs:
               }
             }
           }
-          console.log('All wallet, economy, and global-market pages plus embedded JavaScript syntax are valid.');
+          for (const file of ['functions/api/song-search.js', 'functions/api/song-recognize.js', 'functions/api/music-news.js', 'functions/api/mymusic-assistant.js', 'functions/api/mymusic-auth.js', 'mymusic/manifest.json', 'mymusic/sw.js', '_headers']) {
+            if (!fs.existsSync(file)) {
+              console.error('Missing MyMusic launch component: ' + file);
+              process.exit(1);
+            }
+          }
+          const mymusic = fs.readFileSync('mymusic/index.html', 'utf8');
+          for (const marker of ['/api/song-search', '/api/song-recognize', '/api/music-news', '/api/mymusic-assistant', '/api/mymusic-auth', 'privacy.html', 'terms.html']) {
+            if (!mymusic.includes(marker)) {
+              console.error('Missing MyMusic feature marker: ' + marker);
+              process.exit(1);
+            }
+          }
+          console.log('Wallet and MyMusic pages, navigation, and embedded JavaScript syntax are valid.');
           NODE
 
       - name: Run payment integration safety tests
