@@ -13,7 +13,9 @@ const privacy = read("mymusic/privacy.html");
 const terms = read("mymusic/terms.html");
 
 new vm.Script(api.replace("export async function onRequest", "async function onRequest"), { filename: "mymusic-youtube.js" });
-for (const [match, index] of [...musicLibrary.matchAll(/<script\\b[^>]*>([\\s\\S]*?)<\\/script>/gi)].entries()) {\n  new vm.Script(match[1], { filename: "music-library-inline-" + index + ".js" });\n}
+for (const [match, index] of [...musicLibrary.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)].entries()) {
+  new vm.Script(match[1], { filename: "music-library-inline-" + index + ".js" });
+}
 for (const [match, index] of [...page.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)].entries()) {
   new vm.Script(match[1], { filename: "youtube-studio-inline-" + index + ".js" });
 }
@@ -36,6 +38,12 @@ for (const id of ["connectBtn","disconnectBtn","ownedChannels","publicQuery","pu
   assert.ok(page.includes('id="' + id + '"'), "Missing YouTube studio control: " + id);
 }
 assert.match(home, /youtube-studio\.html/, "MyMusic home must link to YouTube Studio");
+assert.match(home, /music-library\.html/, "MyMusic home must link to the MP3 and lyrics workshop");
+assert.match(musicLibrary, /audio\/mpeg/, "MP3 workshop must accept MP3 audio");
+assert.match(musicLibrary, /translate-captions/, "Synced lyric translation must use the translation endpoint");
+assert.match(musicLibrary, /requestFullscreen/, "Lyrics must support full-screen display");
+assert.match(musicLibrary, /downloadPoster/, "Social designs must be exportable");
+assert.match(sw, /music-library\.html/, "PWA shell must include the MP3 workshop");
 assert.match(creator, /youtube-studio\.html/, "Creator Studio must link to YouTube Studio");
 assert.match(sw, /youtube-studio\.html/, "PWA shell must include YouTube Studio");
 assert.match(privacy, /موافقة Google الرسمية/, "Privacy page must disclose the official Google consent flow");
