@@ -25,11 +25,11 @@ def main() -> int:
 
     model = os.environ.get("GEMINI_MODEL", "gemini-3.8-flash")
     try:
-        with genai.Client(api_key=api_key) as client:
-            response = client.models.generate_content(
-                model=model,
-                contents="اكتب: نجح اتصال Gemini مع Stream Wallet. ثم اشرح ذلك في جملة عربية قصيرة.",
-            )
+        client = genai.Client(api_key=api_key)
+        response = client.models.generate_content(
+            model=model,
+            contents="اكتب: نجح اتصال Gemini مع Stream Wallet. ثم اشرح ذلك في جملة عربية قصيرة.",
+        )
         answer = (response.text or "").strip()
         if not answer:
             print("ERROR: Gemini returned no text. Check model access and API response.")
