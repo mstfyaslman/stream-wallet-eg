@@ -2,10 +2,22 @@ const headers = { "Content-Type": "application/json; charset=utf-8", "Cache-Cont
 const json = (data, status = 200) => new Response(JSON.stringify(data), { status, headers });
 const MAX_BYTES = 18 * 1024 * 1024;
 const AUDIO_TYPES = /^audio\/(mpeg|mp3|wav|x-wav|ogg|webm|mp4|aac|flac|3gpp|x-m4a)$/i;
+async function rateLimit(env, request) {
+  if (!env.SOCIAL_KV) return { ok: false, status: 503, message: "يلزم ربط مخزن حدود الاستخدام SOCIAL_KV في Cloudflare قبل تشغيل التعرف الصوتي بأمان." };
+  const ip = request.headers.get("CF-Connecting-IP") || "unknown";
+  const digest = new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(ip)));
+  const key = "mymusic:audd:" + [...digest].map(b => b.toString(16).padStart(2, "0")).join("");
+  const count = Number(await env.SOCIAL_KV.get(key) || 0);
+  if (count >= 6) return { ok: false, status: 429, message: "وصلت إلى حد محاولات التعرف المؤقت. انتظر خمس دقائق ثم حاول مرة أخرى." };
+  await env.SOCIAL_KV.put(key, String(count + 1), { expirationTtl: 300 });
+  return { ok: true };
+}
 export async function onRequest({ request, env }) {
   if (request.method !== "POST") return json({ error: "Method not allowed" }, 405);
   const token = env.AUDD_API_TOKEN;
-  if (!token) return json({ error: "التعرّف الصوتي يحتاج تفعيل مزود التعرف وإضافة AUDD_API_TOKEN في Cloudflare Pages → Settings → Variables and Secrets. البحث النصي والمعاينات ما زالا متاحين." }, 503);
+  if (!token) return json({ error: "التعرّف الصوتي يحتاج إضافة AUDD_API_TOKEN كسر في Cloudflare Pages. البحث النصي والمعاينات ما زالا متاحين." }, 503);
+  const limit = await rateLimit(env, request);
+  if (!limit.ok) return json({ error: limit.message }, limit.status);
   let form;
   try { form = await request.formData(); } catch { return json({ error: "تعذر قراءة الملف الصوتي." }, 400); }
   const file = form.get("audio");
