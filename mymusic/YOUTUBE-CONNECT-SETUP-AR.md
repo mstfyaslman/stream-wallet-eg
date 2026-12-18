@@ -16,7 +16,7 @@
 - `YOUTUBE_CLIENT_ID`: OAuth Client ID من Google Cloud.
 - `YOUTUBE_CLIENT_SECRET`: OAuth Client Secret؛ Secret وليس متغيرًا عامًا.
 - `YOUTUBE_API_KEY`: مفتاح YouTube Data API للبحث العام فقط.
-- `AUTH_SESSION_SECRET`: سر عشوائي طويل مستخدم لتوقيع جلسة MyMusic. إذا كان موجودًا بالفعل فلا تستبدله عشوائيًا حتى لا تُبطل الجلسات الحالية.
+- `AUTH_SESSION_SECRET`: سر عشوائي قوي بطول 32 حرفًا على الأقل، يستخدم لتوقيع جلسة MyMusic واشتقاق مفتاح تشفير رموز OAuth. إذا كان موجودًا بالفعل فلا تستبدله عشوائيًا حتى لا تُبطل الجلسات الحالية أو يتعذر فك تشفير رموز الربط.
 
 ## 3) ربط KV
 تتطلب الوظيفة Binding باسم `SOCIAL_KV` على Cloudflare Pages Functions. هذا الربط موجود في وظائف MyMusic الحالية بحسب الكود، لكن يجب التأكد من ربطه في إعدادات المشروع نفسه وفي بيئتي Production/Preview.
