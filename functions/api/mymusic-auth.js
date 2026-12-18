@@ -1,5 +1,5 @@
 const COOKIE="mm_music_session",STATE="mm_music_state",RETURN="mm_music_return",MAX_AGE=604800;
-const CANONICAL="stream-wallet-eg.pages.dev";
+const CANONICAL="mymusic-egypt.pages.dev";
 const json=(data,status=200,extra={})=>new Response(JSON.stringify(data),{status,headers:{"Content-Type":"application/json; charset=utf-8","Cache-Control":"no-store","X-Content-Type-Options":"nosniff",...extra}});
 function b64(bytes){let s="";for(const b of bytes)s+=String.fromCharCode(b);return btoa(s).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/g,"");}
 function unb64(s){s=s.replace(/-/g,"+").replace(/_/g,"/");while(s.length%4)s+="=";return Uint8Array.from(atob(s),c=>c.charCodeAt(0));}
