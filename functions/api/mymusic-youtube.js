@@ -10,8 +10,14 @@ const JSON_HEADERS = {
   "Referrer-Policy": "no-referrer"
 };
 
-const json = (data, status = 200) =>
-  new Response(JSON.stringify(data), { status, headers: JSON_HEADERS });
+const json = (data, status = 200, extraHeaders = {}) => {
+  const headers = new Headers(JSON_HEADERS);
+  for (const [name, value] of Object.entries(extraHeaders || {})) {
+    if (Array.isArray(value)) value.forEach(item => headers.append(name, item));
+    else if (value !== undefined && value !== null) headers.set(name, String(value));
+  }
+  return new Response(JSON.stringify(data), { status, headers });
+};
 
 function b64url(bytes) {
   let raw = "";
@@ -381,7 +387,7 @@ export async function onRequest({ request, env }) {
       } catch {}
       await env.SOCIAL_KV.delete(key);
     }
-    return json({ success: true }, 200, { "Set-Cookie": clearSession });
+    return json({ success: true }, 200, { "Set-Cookie": [clearSession, clearState] });
   }
 
   const session = await readSession(request, env.AUTH_SESSION_SECRET || "");
