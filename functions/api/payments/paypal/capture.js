@@ -97,6 +97,7 @@ function money(minor) {
  */
 export async function onRequest({ request, env }) {
   if (request.method !== "POST") return json({ status: "method_not_allowed" }, 405);
+  if (request.headers.get("Origin") !== new URL(request.url).origin) return json({ status: "origin_not_allowed" }, 403);
   if (env.PAYPAL_CHECKOUT_ENABLED !== "true" || env.PAYPAL_ENVIRONMENT !== "sandbox") {
     return json({ enabled: false, status: "checkout_disabled", environment: "sandbox" }, 503);
   }
