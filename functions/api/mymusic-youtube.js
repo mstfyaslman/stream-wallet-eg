@@ -45,7 +45,8 @@ async function safeEqual(a, b) {
 function cookieValue(request, name) {
   const prefix = name + "=";
   const item = (request.headers.get("Cookie") || "").split(";").map(x => x.trim()).find(x => x.startsWith(prefix));
-  return item ? decodeURIComponent(item.slice(prefix.length)) : "";
+  if (!item) return "";
+  try { return decodeURIComponent(item.slice(prefix.length)); } catch { return ""; }
 }
 function cookie(name, value, maxAge) {
   return name + "=" + encodeURIComponent(value) +
