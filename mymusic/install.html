@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#151a35"><meta name="description" content="ثبّت MyMusic كتطبيق على هاتفك أو الكمبيوتر.">
+<link rel="manifest" href="/mymusic/manifest.json"><link rel="icon" href="/mymusic/icon.svg" type="image/svg+xml">
+<title>تثبيت MyMusic AI</title>
+<style>
+:root{--paper:#f5f0e8;--white:#fffdf9;--navy:#151a35;--coral:#e75c50;--muted:#69708a;--line:#e5dfd5}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--navy);font-family:Arial,sans-serif;line-height:1.8}.wrap{width:min(850px,92%);margin:auto}header{background:var(--navy);color:#fff;padding:18px 0}a{color:inherit}.brand{font-weight:900;text-decoration:none;font-size:21px}.hero{padding:35px 0 20px}.hero h1{font-size:clamp(28px,5vw,44px);line-height:1.2;margin:0}.muted{color:var(--muted);font-size:13px}.card{background:var(--white);border:1px solid var(--line);border-radius:18px;padding:20px;margin:14px 0}.steps{display:grid;grid-template-columns:1fr 1fr;gap:12px}.step{border:1px solid var(--line);border-radius:14px;padding:15px}.step b{display:block;margin-bottom:5px}.num{display:inline-grid;place-items:center;background:var(--coral);color:white;border-radius:50%;width:28px;height:28px;margin-left:8px;font-weight:900}button,.btn{border:0;border-radius:11px;background:var(--coral);color:white;padding:12px 18px;font-weight:900;text-decoration:none;display:inline-block;cursor:pointer;font-size:14px}.btn.dark{background:var(--navy)}#installBtn[hidden]{display:none}.notice{background:#f0edf7;border:1px solid #ded8ed;border-radius:12px;padding:12px;font-size:12px}footer{background:var(--navy);color:#fff;padding:18px 0;margin-top:28px;font-size:12px}@media(max-width:650px){.steps{grid-template-columns:1fr}}
+</style></head>
+<body>
+<header><div class="wrap"><a class="brand" href="/mymusic/">MyMusic AI</a></div></header>
+<main class="wrap">
+<section class="hero"><h1>MyMusic معك… على كل أجهزتك.</h1><p class="muted">ثبّت الموقع كتطبيق ويب تقدمي (PWA) للوصول السريع من الشاشة الرئيسية أو سطح المكتب، دون الحاجة إلى متجر تطبيقات.</p><button id="installBtn" hidden>تثبيت MyMusic الآن</button><p id="status" class="muted" aria-live="polite">جارٍ التحقق من خيارات التثبيت لهذا الجهاز…</p></section>
+<section class="card"><h2>طريقة التثبيت حسب جهازك</h2><div class="steps">
+<div class="step"><b><span class="num">1</span> Android</b>افتح MyMusic باستخدام Chrome أو متصفح يدعم تثبيت تطبيقات الويب. اضغط «تثبيت التطبيق» إن ظهر، أو افتح قائمة المتصفح واختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».</div>
+<div class="step"><b><span class="num">2</span> iPhone وiPad</b>افتح الموقع في Safari، اضغط زر المشاركة، ثم اختر «إضافة إلى الشاشة الرئيسية» واتبع التعليمات. قد لا يظهر زر تثبيت تلقائي في iOS.</div>
+<div class="step"><b><span class="num">3</span> Windows وmacOS وLinux</b>افتح الموقع في Chrome أو Edge أو متصفح متوافق، ثم اختر رمز التثبيت بجوار شريط العنوان أو «Install app» من قائمة المتصفح.</div>
+<div class="step"><b><span class="num">4</span> أجهزة أخرى</b>استخدم أحدث إصدار من متصفح يدعم تطبيقات الويب التقدمية. إن لم يظهر خيار التثبيت، أضف الصفحة إلى المفضلة أو الشاشة الرئيسية إن كان جهازك يدعم ذلك.</div>
+</div></section>
+<section class="card"><h2>الخصوصية والأمان</h2><p class="muted">التثبيت لا يمنح MyMusic صلاحية الوصول التلقائي إلى ملفاتك أو الميكروفون أو حساباتك الاجتماعية. كل إذن يُطلب عند استخدام الميزة المرتبطة به. لا تشارك كلمات مرور منصات التواصل داخل MyMusic.</p><div class="notice">هذا تطبيق ويب قابل للتثبيت، وليس إصدارًا منشورًا على Google Play أو Apple App Store. بعض الميزات تحتاج اتصالاً بالإنترنت، وقد تختلف خيارات التثبيت حسب المتصفح والجهاز.</div></section>
+<div style="display:flex;gap:10px;flex-wrap:wrap;margin:20px 0"><a class="btn dark" href="/mymusic/">العودة إلى MyMusic</a><a class="btn" href="https://form.jotform.com/263516330619052" target="_blank" rel="noopener">الدعم والمساعدة</a></div>
+</main><footer><div class="wrap">MyMusic AI · تجربة واحدة عبر الهاتف والكمبيوتر.</div></footer>
+<script>
+let deferredPrompt=null;const btn=document.getElementById("installBtn"),status=document.getElementById("status");
+const ua=navigator.userAgent||"",isIOS=/iphone|ipad|ipod/i.test(ua),isStandalone=window.matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
+if(isStandalone){status.textContent="MyMusic يعمل بالفعل كتطبيق مثبت على هذا الجهاز.";}
+else if(isIOS){status.textContent="لتثبيت MyMusic على iPhone أو iPad: افتح Safari ثم المشاركة ← إضافة إلى الشاشة الرئيسية.";}
+else{status.textContent="إذا كان متصفحك يدعم التثبيت فسيظهر زر التثبيت هنا، أو استخدم قائمة المتصفح.";}
+window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferredPrompt=e;btn.hidden=false;status.textContent="جهازك يدعم التثبيت المباشر. اضغط الزر لإضافة MyMusic إلى جهازك.";});
+btn.addEventListener("click",async()=>{if(!deferredPrompt){status.textContent="افتح قائمة المتصفح وابحث عن «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».";return;}deferredPrompt.prompt();const choice=await deferredPrompt.userChoice;status.textContent=choice.outcome==="accepted"?"تم قبول طلب التثبيت. اتبع رسالة المتصفح لإكماله.":"لم يتم التثبيت. يمكنك المحاولة لاحقًا من قائمة المتصفح.";deferredPrompt=null;btn.hidden=true;});
+window.addEventListener("appinstalled",()=>{status.textContent="تم تثبيت MyMusic بنجاح على هذا الجهاز.";btn.hidden=true;});
+if("serviceWorker" in navigator)navigator.serviceWorker.register("/mymusic/sw.js").catch(()=>{});
+</script></body></html>
