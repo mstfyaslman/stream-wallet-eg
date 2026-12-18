@@ -1,0 +1,30 @@
+name: MyMusic YouTube checks
+
+on:
+  push:
+    branches:
+      - feature/mymusic-youtube-channel-connect
+  pull_request:
+    branches:
+      - feature/mymusic-ai-creator-studio-implementation
+    paths:
+      - "functions/api/mymusic-youtube.js"
+      - "mymusic/youtube-studio.html"
+      - "mymusic/index.html"
+      - "mymusic/creator-studio.html"
+      - "mymusic/sw.js"
+      - "mymusic/privacy.html"
+      - "mymusic/terms.html"
+      - "scripts/check-mymusic-youtube.mjs"
+      - ".github/workflows/mymusic-youtube-check.yml"
+
+jobs:
+  static-checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Validate MyMusic YouTube integration
+        run: node scripts/check-mymusic-youtube.mjs
