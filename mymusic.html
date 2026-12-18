@@ -114,7 +114,7 @@ function makeSearchLinks(term){
 $("globalSearchBtn").addEventListener("click",()=>makeSearchLinks($("globalSearch").value));
 $("globalSearch").addEventListener("keydown",e=>{if(e.key==="Enter")makeSearchLinks(e.currentTarget.value);});
 document.querySelectorAll(".media-card").forEach(card=>card.addEventListener("click",()=>{const term=card.dataset.term||card.querySelector("strong").textContent; $("globalSearch").value=term;makeSearchLinks(term);}));
-document.querySelectorAll("[data-category]").forEach(btn=>btn.addEventListener("click",()=>{document.querySelectorAll("[data-category]").forEach(x=>x.classList.toggle("active",x===btn));const cat=btn.dataset.category;document.querySelectorAll(".media-card").forEach(c=>c.classList.toggle("hide",cat!=="all"&&c.dataset.category!==cat));}));
+document.querySelectorAll(".filter[data-category]").forEach(btn=>btn.addEventListener("click",()=>{document.querySelectorAll(".filter[data-category]").forEach(x=>x.classList.toggle("active",x===btn));const cat=btn.dataset.category;document.querySelectorAll(".media-card").forEach(c=>c.classList.toggle("hide",cat!=="all"&&c.dataset.category!==cat));}));
 function renderLibrary(mode){
  const root=$("libraryList");root.replaceChildren();const list=mode==="favorites"?favorites:recent;
  if(!list.length){const d=document.createElement("div");d.className="empty";d.textContent=mode==="favorites"?"لم تضف عناصر للمفضلة بعد.":"لا توجد عمليات بحث حديثة.";root.append(d);return;}
