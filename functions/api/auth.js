@@ -1,7 +1,12 @@
 const COOKIE = "mm_auth";
 const STATE_MAX_AGE = 600;
 const SESSION_MAX_AGE = 60 * 60 * 24 * 7;
-const ALLOWED_HOSTS = new Set(["mymusic-3k6.pages.dev", "mymusic-egypt.pages.dev"]);
+const ALLOWED_HOSTS = new Set([
+  "mymusic-3k6.pages.dev",
+  "mymusic-egypt.pages.dev",
+  "streamwallet-eg.com",
+  "www.streamwallet-eg.com"
+]);
 
 function json(data, status = 200, headers = {}) {
   return new Response(JSON.stringify(data), { status, headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store", ...headers } });
