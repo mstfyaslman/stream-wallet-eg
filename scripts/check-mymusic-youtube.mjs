@@ -33,7 +33,7 @@ for (const id of ["connectBtn","disconnectBtn","ownedChannels","publicQuery","pu
 assert.match(home, /youtube-studio\.html/, "MyMusic home must link to YouTube Studio");
 assert.match(creator, /youtube-studio\.html/, "Creator Studio must link to YouTube Studio");
 assert.match(sw, /youtube-studio\.html/, "PWA shell must include YouTube Studio");
-assert.match(privacy, /Google OAuth/, "Privacy page must disclose Google OAuth");
+assert.match(privacy, /موافقة Google الرسمية/, "Privacy page must disclose the official Google consent flow");
 assert.match(terms, /مشغل YouTube الرسمي/, "Terms must disclose official YouTube player requirements");
 
 console.log("MyMusic YouTube static checks passed.");
