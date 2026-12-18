@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#071329"><title>PayPal التجريبي | Stream Wallet</title>
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box}body{margin:0;padding:20px;background:#050a14;color:#e8eefc;font-family:Arial,sans-serif;line-height:1.8}.panel{max-width:620px;margin:28px auto;padding:22px;background:#0f1a33;border:1px solid #24365f;border-radius:16px}h1{font-size:23px}.muted{color:#9fb0d0;font-size:13px}.notice{padding:12px;background:#211923;border:1px solid #743348;border-radius:10px;font-size:13px}.field{width:100%;padding:13px;margin:7px 0 14px;background:#071329;color:white;border:1px solid #30466e;border-radius:10px}.btn{width:100%;padding:13px;border:0;border-radius:10px;background:#174f91;color:#fff;font-weight:bold;font-size:14px}.btn:disabled{opacity:.55}.status{padding:12px;border:1px solid #24365f;border-radius:10px;margin-top:14px;white-space:pre-wrap}.links a{color:#b9d4ff;margin-inline-end:14px}
+</style>
+</head>
+<body><main class="panel">
+<h1>الدفع عبر PayPal – بيئة الاختبار</h1>
+<p class="muted">هذه صفحة اختبار Sandbox فقط. الأسعار تُقرأ من كتالوج الخادم ولا يمكن تعديلها من المتصفح. يلزم تسجيل الدخول ووجود خدمة مفعّلة ومسعّرة في قاعدة D1.</p>
+<div class="notice"><b>تنبيه:</b> لا تستخدم أموالًا حقيقية هنا. نجاح الاختبار لا يشحن رصيد المحفظة ولا يفعّل خدمة.</div>
+<label for="serviceRef">رمز الخدمة المعتمد في كتالوج الخادم</label>
+<input class="field" id="serviceRef" maxlength="80" autocomplete="off" placeholder="مثال: stream_sales_monthly">
+<button class="btn" id="start" type="button">المتابعة إلى PayPal Sandbox</button>
+<div class="status" id="status" role="status" aria-live="polite">جاهز للاختبار بعد إعداد الخادم.</div>
+<p class="links"><a href="/wallet.html">العودة للمحفظة</a><a href="/payment-center.html">مركز الدفع</a></p>
+</main>
+<script>
+(()=>{"use strict";
+const status=document.getElementById("status"),button=document.getElementById("start"),input=document.getElementById("serviceRef");
+const say=value=>{status.textContent=value;};
+async function captureReturnedOrder(){
+ const params=new URLSearchParams(location.search),orderId=params.get("token");
+ if(params.get("paypal")==="return"&&orderId){
+  button.disabled=true;say("تم الرجوع من PayPal. جارٍ التحقق من حالة الطلب وتسجيل نتيجة الاختبار...");
+  try{
+   const response=await fetch("/api/payments/paypal/capture",{method:"POST",credentials:"same-origin",headers:{"content-type":"application/json"},body:JSON.stringify({orderId})});
+   const data=await response.json();
+   say(response.ok?"نتيجة الاختبار: "+data.status+"\nرقم الطلب: "+(data.orderId||orderId)+"\nرقم التحصيل: "+(data.captureId||"غير متاح")+"\nالمبلغ: "+(data.amount||"—")+" "+(data.currency||"")+"\n"+(data.message||"لم يتم شحن رصيد أو تفعيل خدمة."):"تعذر تأكيد الاختبار: "+(data.status||"capture_failed"));
+  }catch(e){say("تعذر الاتصال بالخادم. لا تفترض نجاح الدفع؛ ارجع إلى سجل PayPal Sandbox وتحقق من حالة الطلب.");}
+  finally{button.disabled=false;history.replaceState(null,"",location.pathname);}
+ }else if(params.get("paypal")==="cancel"){say("تم إلغاء عملية الاختبار من PayPal. لم يتم شحن رصيد أو تفعيل خدمة.");history.replaceState(null,"",location.pathname);}
+}
+button.addEventListener("click",async()=>{
+ const serviceRef=input.value.trim();
+ if(!/^[a-zA-Z0-9_-]{3,80}$/.test(serviceRef)){say("أدخل رمز خدمة صحيحًا من كتالوج الخادم.");return;}
+ button.disabled=true;say("جارٍ إنشاء طلب اختبار من الخادم...");
+ try{
+  const key=crypto.randomUUID().replace(/-/g,"");
+  const response=await fetch("/api/payments/paypal/orders",{method:"POST",credentials:"same-origin",headers:{"content-type":"application/json","Idempotency-Key":key},body:JSON.stringify({serviceRef})});
+  const data=await response.json();
+  if(!response.ok){say("لم يتم إنشاء الطلب: "+(data.status||"order_creation_failed")+"\nتحقق من تسجيل الدخول وإعداد Sandbox ووجود خدمة مفعّلة في كتالوج D1.");return;}
+  if(!data.approvalUrl){say("أنشأ الخادم الطلب لكن رابط موافقة PayPal غير متاح. لا تكرر الدفع قبل مراجعة سجل الطلب.");return;}
+  say("تم إنشاء طلب Sandbox. سيتم فتح صفحة PayPal للموافقة.");
+  location.assign(data.approvalUrl);
+ }catch(e){say("تعذر الاتصال بالخادم. لم يتم تأكيد إنشاء الطلب.");}
+ finally{button.disabled=false;}
+});
+captureReturnedOrder();
+})();
+</script></body></html>
