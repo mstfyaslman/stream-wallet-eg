@@ -353,7 +353,22 @@ export async function onRequest({ request, env }) {
   if (action === "logout") {
     if (request.method !== "POST") return json({ error: "Method not allowed." }, 405);
     const session = await readSession(request, env.AUTH_SESSION_SECRET || "");
-    if (session && env.SOCIAL_KV) await env.SOCIAL_KV.delete("mymusic:youtube:account:" + session.sub);
+    if (session && env.SOCIAL_KV) {
+      const key = "mymusic:youtube:account:" + session.sub;
+      try {
+        const raw = await env.SOCIAL_KV.get(key);
+        const account = raw ? JSON.parse(raw) : null;
+        const token = account?.refresh_token || account?.access_token || "";
+        if (token) {
+          await fetch("https://oauth2.googleapis.com/revoke", {
+            method: "POST",
+            headers: { "Content-Type": "application/x-www-form-urlencoded" },
+            body: new URLSearchParams({ token })
+          });
+        }
+      } catch {}
+      await env.SOCIAL_KV.delete(key);
+    }
     return json({ success: true }, 200, { "Set-Cookie": clearSession });
   }
 
