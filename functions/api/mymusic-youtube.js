@@ -351,6 +351,7 @@ export async function onRequest({ request, env }) {
   if (action === "public-search") {
     const issue = env.YOUTUBE_API_KEY ? "" : "يلزم إعداد YOUTUBE_API_KEY للبحث عن القنوات العامة.";
     if (issue) return json({ error: issue }, 503);
+    if (!env.SOCIAL_KV) return json({ error: "يلزم ربط SOCIAL_KV لتفعيل حماية حصص البحث العام." }, 503);
     if (!(await publicRateLimit(request, env, 10))) return json({ error: "وصلت إلى حد البحث المؤقت. انتظر قليلًا ثم أعد المحاولة." }, 429);
     const q = (url.searchParams.get("q") || "").trim().slice(0, 160);
     if (!q) return json({ error: "اكتب اسم القناة أو رابطها." }, 400);
@@ -381,6 +382,7 @@ export async function onRequest({ request, env }) {
   if (action === "public-channel") {
     const issue = env.YOUTUBE_API_KEY ? "" : "يلزم إعداد YOUTUBE_API_KEY للبحث عن القنوات العامة.";
     if (issue) return json({ error: issue }, 503);
+    if (!env.SOCIAL_KV) return json({ error: "يلزم ربط SOCIAL_KV لتفعيل حماية حصص البحث العام." }, 503);
     if (!(await publicRateLimit(request, env, 30))) return json({ error: "وصلت إلى حد استعراض القنوات المؤقت. انتظر قليلًا ثم أعد المحاولة." }, 429);
     const channelId = url.searchParams.get("channelId") || "";
     if (!/^UC[\w-]{15,}$/.test(channelId)) return json({ error: "معرّف القناة غير صحيح." }, 400);
@@ -391,6 +393,7 @@ export async function onRequest({ request, env }) {
   if (action === "public-playlist") {
     const issue = env.YOUTUBE_API_KEY ? "" : "يلزم إعداد YOUTUBE_API_KEY للبحث عن القنوات العامة.";
     if (issue) return json({ error: issue }, 503);
+    if (!env.SOCIAL_KV) return json({ error: "يلزم ربط SOCIAL_KV لتفعيل حماية حصص البحث العام." }, 503);
     if (!(await publicRateLimit(request, env, 30))) return json({ error: "وصلت إلى حد استعراض القوائم المؤقت. انتظر قليلًا ثم أعد المحاولة." }, 429);
     const playlistId = url.searchParams.get("playlistId") || "";
     if (!/^[\w-]{8,}$/.test(playlistId)) return json({ error: "معرّف قائمة التشغيل غير صحيح." }, 400);
