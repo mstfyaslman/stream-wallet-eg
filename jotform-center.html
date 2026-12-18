@@ -1,0 +1,52 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#080b12"><title>مركز Jotform | Stream Wallet وSTREAM SALES</title><style>:root{color-scheme:dark;--bg:#070a11;--panel:#101725;--line:#29374a;--txt:#f3f5f8;--muted:#a8b3c2;--red:#9b2947}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font:15px/1.8 system-ui,'Cairo',sans-serif}a{color:#f2b6c4}.wrap{max-width:1080px;margin:auto;padding:18px}.head,.row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.head{border-bottom:1px solid var(--line);padding:10px 0 18px}.brand{font-weight:900;font-size:21px}.brand span{color:#e06a85}.muted{color:var(--muted);font-size:13px}.hero,.panel,.tile{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;margin:14px 0}.hero{background:linear-gradient(125deg,#101a2b,#211321);border-color:#713149}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}.tile{margin:0;background:#0b111c}.btn{display:inline-block;border:1px solid #733047;background:var(--red);color:white;padding:9px 14px;border-radius:10px;text-decoration:none;font-size:13px;margin:4px 3px}.secondary{background:#172235;border-color:var(--line)}.status{display:inline-block;padding:3px 9px;border:1px solid #80513a;border-radius:20px;color:#ffd6a8;font-size:11px}.list{padding-right:20px}.list li{margin:6px 0}.note{background:#1a1720;border-right:4px solid #b66b43;padding:12px;border-radius:9px;color:#ead4c8;font-size:13px}.good{background:#10251f;border-right:4px solid #2e9d72;padding:12px;border-radius:9px;color:#c8f0dc;font-size:13px}code{direction:ltr;unicode-bidi:embed;background:#080d17;padding:2px 5px;border-radius:5px}footer{text-align:center;color:var(--muted);font-size:12px;padding:25px}@media(max-width:600px){.wrap{padding:12px}}</style></head><body><main class="wrap">
+<header class="head"><div><div class="brand">STREAM <span>INTEGRATIONS</span></div><div class="muted">مركز النماذج والطلبات · Jotform API</div></div><div><a class="btn secondary" href="/">محفظة ستريم</a><a class="btn secondary" href="/stream-sales.html">STREAM SALES</a></div></header>
+<section class="hero"><span class="status">اختبار اتصال API من الخادم</span><h1>حوّل النماذج إلى طلبات قابلة للمتابعة</h1><p>استخدام Jotform لجمع بيانات النماذج والطلبات والموافقات، وربط مراجعها بسير عمل STREAM SALES وخدمات Stream Wallet. المفتاح محفوظ في Cloudflare Secret ويُستخدم من الخادم فقط؛ لا يتم إرساله إلى المتصفح.</p><a class="btn" href="https://www.jotform.com/myforms/" target="_blank" rel="noopener noreferrer">فتح نماذجي في Jotform</a><a class="btn secondary" href="https://api.jotform.com/" target="_blank" rel="noopener noreferrer">توثيق Jotform API</a></section>
+<section class="panel" id="jotform-connection-test">
+<h2>اختبار اتصال Jotform</h2>
+<p class="muted">يفحص هذا الزر اتصال الخادم بـ Jotform باستخدام السر JOTFORM_API_KEY دون كشف المفتاح أو جلب بيانات العملاء.</p>
+<button class="btn" id="jotform-test" type="button">اختبار الاتصال الآن</button>
+<p id="jotform-test-result" class="note" role="status" aria-live="polite">لم يتم إجراء الاختبار بعد.</p>
+</section>
+<section class="panel"><h2>المزايا التي سنستخدمها</h2><div class="grid">
+<article class="tile"><h3>📝 النماذج</h3><p class="muted">طلبات العملاء والتجار والخدمات والتعاون والاشتراكات، مع الحقول الإلزامية والتحقق من المدخلات.</p></article>
+<article class="tile"><h3>📥 الإرسالات</h3><p class="muted">قراءة إرسالات النماذج عبر API وربط كل إرسال بمعرّف طلب في Stream.</p></article>
+<article class="tile"><h3>🔔 Webhooks</h3><p class="muted">استقبال إشعار فوري عند إرسال نموذج، ثم التحقق من الإرسال من Jotform API قبل اعتماده.</p></article>
+<article class="tile"><h3>📊 التقارير</h3><p class="muted">قوائم الإرسالات والتقارير وتصدير CSV، ومتابعة استهلاك حدود API.</p></article>
+<article class="tile"><h3>🏷️ Labels</h3><p class="muted">تنظيم النماذج والموارد باستخدام Labels؛ نقاط نهاية Folders القديمة مهجورة في توثيق Jotform.</p></article>
+<article class="tile"><h3>🧾 سجل الطلب والإيصال</h3><p class="muted">ربط مرجع النموذج برقم الطلب والإيصال، مع الفصل بين إرسال النموذج ونجاح الدفع.</p></article></div></section>
+<section class="panel"><h2>تدفق العمل بين المنصتين</h2><ol class="list"><li>العميل يرسل نموذج الطلب في Jotform.</li><li>Jotform يرسل Webhook إلى نقطة استقبال HTTPS على خادم Stream.</li><li>الخادم يتحقق من الإرسال عبر Jotform API بمفتاح محفوظ في Secret، ويمنع تكرار المعالجة باستخدام Submission ID.</li><li>بعد نجاح التحقق، ينشأ الطلب أو يتحدث في STREAM SALES للمراجعة.</li><li>إذا احتاج الطلب إلى دفع، ينشئ خادم Stream جلسة دفع لدى مزود مفعل رسميًا.</li><li>لا تُسجل حالة الدفع «ناجح» إلا بعد تحقق خادمي من تأكيد مزود الدفع، ثم يُنشأ الإيصال وتسجل رسوم الخدمة المتفق عليها.</li></ol><div class="note">Jotform API ليس بوابة دفع Stream Wallet ولا يمنح المحفظة ترخيصًا للتحصيل. لا نعرض Stream Wallet كخيار دفع داخل نموذج Jotform إلا إذا كان ذلك مدعومًا ومسموحًا من Jotform ومزود الدفع. المسار البديل: إرسال الطلب أولًا ثم فتح صفحة دفع Stream مستقلة بعد تفعيل المزود.</div></section>
+<section class="panel"><h2>نقاط API المفيدة</h2><div class="grid">
+<article class="tile"><h3><code>GET /user</code></h3><p class="muted">حالة الحساب والخطة والمنطقة.</p></article><article class="tile"><h3><code>GET /user/usage</code></h3><p class="muted">الاستهلاك وحدود API.</p></article><article class="tile"><h3><code>GET /user/forms</code></h3><p class="muted">قائمة النماذج ومعرّفاتها.</p></article><article class="tile"><h3><code>GET /form/{id}/submissions</code></h3><p class="muted">إرسالات نموذج محدد.</p></article><article class="tile"><h3><code>POST /form/{id}/webhooks</code></h3><p class="muted">تسجيل عنوان استقبال الإشعارات.</p></article><article class="tile"><h3><code>GET /form/{id}/reports</code></h3><p class="muted">تقارير النموذج.</p></article></div><p class="muted">بيانات الحساب التي شاركتها أظهرت خطة FREE؛ راجع حد API الحالي داخل Jotform قبل تشغيل المزامنة الدورية.</p></section>
+<section class="panel"><h2>إعداد الاتصال الآمن</h2><ol class="list"><li>ألغِ مفتاح API الذي ظهر في المحادثة وأنشئ مفتاحًا جديدًا من My Account ثم API.</li><li>أضف في Cloudflare Secret باسم <code>JOTFORM_API_KEY</code>، ولا تضع قيمته في HTML أو JavaScript أو GitHub.</li><li>اجعل اتصالات Jotform تتم من الخادم فقط، وليس من المتصفح.</li><li>أنشئ Webhook عبر HTTPS، واجعل معالجه يتحقق من الإرسال من Jotform API ويطبق منع التكرار والتحقق من المدخلات.</li><li>اختبر بنموذج تجريبي وبيانات غير حقيقية، وراقب الأخطاء وحدود API قبل الإنتاج.</li></ol><div class="good">لا نطلب كلمة مرور Jotform من العملاء، ولا نخزن بيانات البطاقات أو كلمات مرور المتاجر، ولا نعرض بيانات النماذج الحساسة في صفحات عامة.</div></section>
+<section class="panel"><h2>حالة المزايا</h2><div class="grid"><article class="tile"><h3>واجهة مركز التكامل</h3><span class="status">مضافة في هذا التحديث</span></article><article class="tile"><h3>ربط API بالخادم</h3><span class="status">بانتظار Secret واختبار</span></article><article class="tile"><h3>Webhook الإنتاجي</h3><span class="status">بانتظار إعداد واختبار</span></article><article class="tile"><h3>دفع Stream داخل الطلبات</h3><span class="status">غير مفعّل لحين اعتماد المزود</span></article></div></section>
+<footer>Stream Wallet · STREAM SALES · تكامل Jotform تقني مستقل؛ استخدام API لا يعني وجود شراكة معلنة.</footer></main>
+<script>
+(function(){
+  const button=document.getElementById("jotform-test");
+  const result=document.getElementById("jotform-test-result");
+  if(!button||!result)return;
+  button.addEventListener("click",async function(){
+    button.disabled=true;
+    button.textContent="جارٍ فحص الاتصال…";
+    result.textContent="جارٍ الاتصال بخادم Stream ثم Jotform.";
+    result.className="note";
+    try{
+      const response=await fetch("/api/jotform/health",{method:"GET",headers:{"Accept":"application/json"},cache:"no-store",credentials:"same-origin"});
+      const data=await response.json();
+      if(response.ok&&data.ok){
+        result.textContent="نجح الاتصال بـ Jotform API. وقت الفحص: "+new Date(data.checkedAt).toLocaleString("ar-EG")+".";
+        result.className="good";
+      }else{
+        result.textContent=data.message||"تعذر التحقق من الاتصال. راجع إعدادات Cloudflare.";
+        result.className="note";
+      }
+    }catch(e){
+      result.textContent="تعذر الوصول إلى نقطة فحص Stream. تأكد من نشر وظائف Pages ثم أعد المحاولة.";
+      result.className="note";
+    }finally{
+      button.disabled=false;
+      button.textContent="إعادة اختبار الاتصال";
+    }
+  });
+})();
+</script></body></html>
