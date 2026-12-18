@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#151a35">
+<meta name="description" content="اربط قناة YouTube بـ MyMusic AI واستعرض قوائم الفيديو وشغّلها داخل مشغل YouTube الرسمي.">
+<title>MyMusic AI — قنوات YouTube</title>
+<style>
+:root{--navy:#151a35;--paper:#f5f0e8;--white:#fffdf9;--coral:#e75c50;--lilac:#aaa1d2;--muted:#68708a;--line:#e5dfd5}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--navy);font-family:Arial,sans-serif;line-height:1.65}
+.wrap{width:min(1120px,92%);margin:auto}header{background:var(--navy);color:white;padding:15px 0}.head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.brand{font-size:20px;font-weight:900}.brand b{color:var(--coral)}a{color:inherit}.head a{color:white;text-decoration:none;font-size:13px}
+main{padding:24px 0 48px}.hero{padding:12px 0 18px}.tag{display:inline-block;background:#f4dcd8;color:#a33d37;border-radius:30px;padding:4px 12px;font-size:12px;font-weight:bold}.hero h1{font-size:clamp(28px,4vw,42px);line-height:1.2;margin:12px 0 8px}.hero p{color:var(--muted);max-width:820px;margin:0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.card{background:var(--white);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 8px 25px #151a3508}.wide{grid-column:1/-1}h2{font-size:19px;margin:0 0 6px}.muted{font-size:12px;color:var(--muted)}.row{display:flex;gap:9px;flex-wrap:wrap;align-items:center}
+button,.btn{border:0;border-radius:10px;background:var(--coral);color:white;padding:10px 14px;font-weight:bold;cursor:pointer;text-decoration:none;font-size:13px}button.secondary,.btn.secondary{background:var(--navy)}button.light{background:#eee9f5;color:var(--navy)}button:disabled{opacity:.5;cursor:not-allowed}
+input,select,textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:11px;background:white;color:var(--navy);font:inherit;margin:6px 0 10px}
+.status{font-size:12px;min-height:22px;color:#87534d}.status.ok{color:#24734b}.status.error{color:#b33d38}
+.channel-grid,.video-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:12px;margin-top:14px}
+.channel,.video{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:white}.channel{display:flex;gap:10px;align-items:center;padding:11px}.channel img{width:58px;height:58px;object-fit:cover;border-radius:50%;background:#eee}.channel .details{min-width:0;flex:1}.channel strong,.video strong{display:block;font-size:13px;overflow-wrap:anywhere}.channel small,.video small{display:block;color:var(--muted);font-size:11px}.channel button{margin-top:5px;padding:7px 10px;font-size:11px}
+.video img{width:100%;aspect-ratio:16/9;object-fit:cover;background:#e9e5df;display:block}.video-body{padding:11px}.video .actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px}.video .actions button,.video .actions a{font-size:10px;padding:7px 9px}.video .actions a{background:#eee9f5;border-radius:8px;text-decoration:none;font-weight:bold}
+.player{background:#0b1025;border-radius:16px;padding:12px;color:white}.player iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:10px;background:#050812}.player p{font-size:12px;color:#c7cadd;margin:6px 0 0}
+.notice{background:#f0edf7;border:1px solid #ded8ed;padding:12px;border-radius:12px;font-size:12px;color:#48445f;margin-top:12px}
+#libraryTitle{margin-top:18px}.hidden{display:none!important}.split{display:grid;grid-template-columns:1fr 1fr;gap:12px}.empty{padding:22px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:12px;margin-top:12px}
+@media(max-width:760px){.grid,.split{grid-template-columns:1fr}.wide{grid-column:auto}.head{align-items:flex-start}.channel-grid,.video-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:430px){.channel-grid,.video-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="wrap head"><div class="brand">MyMusic <b>AI</b> · YouTube Connect</div><nav class="row"><a href="/mymusic/">الرئيسية</a><a href="/mymusic/creator-studio.html">استوديو المبدعين</a></nav></div></header>
+<main class="wrap">
+<section class="hero"><span class="tag">ربط اختياري وآمن</span><h1>قناتك ومكتبتك داخل MyMusic</h1><p>اربط حساب Google الذي يدير قناتك، اختر القناة التي تريد دمجها، ثم تُحمّل بيانات قوائمها تلقائيًا أثناء استخدام الموقع. ويمكنك البحث عن قنوات عامة أخرى واستعراض أعمالها.</p></section>
+<section class="grid">
+<div class="card">
+<h2>① اربط قناتك</h2>
+<p class="muted">تسجيل الدخول يتم عبر Google OAuth الرسمي. لن نطلب كلمة مرور Google أو YouTube داخل MyMusic.</p>
+<div class="row"><button id="connectBtn">تسجيل الدخول واختيار قناتي على YouTube</button><button id="disconnectBtn" class="secondary hidden">فصل القناة</button></div>
+<p id="accountStatus" class="status">لم يتم ربط قناة بعد.</p>
+<div id="ownedChannels" class="channel-grid"></div>
+</div>
+<div class="card">
+<h2>② اكتشف قناة عامة</h2>
+<p class="muted">ابحث باسم القناة أو رابطها أو معرّفها العام. لا يلزم تسجيل الدخول لاستعراض البيانات العامة.</p>
+<input id="publicQuery" type="search" placeholder="مثال: @YouTube أو رابط قناة عامة">
+<button id="publicSearchBtn">ابحث عن القناة</button>
+<p id="publicStatus" class="status"></p>
+<div id="publicChannels" class="channel-grid"></div>
+</div>
+<div class="card wide">
+<div class="split">
+<div><h2 id="libraryTitle">③ مكتبة القناة</h2><p id="libraryInfo" class="muted">اختر قناتك أو قناة عامة لعرض قوائم الفيديوهات.</p></div>
+<div><label for="playlistSelect" class="muted">قوائم التشغيل العامة للقناة</label><select id="playlistSelect" disabled><option value="">لا توجد قائمة محددة</option></select></div>
+</div>
+<div id="videos" class="video-grid"><div class="empty">ستظهر هنا أعمال القناة بعد اختيارها.</div></div>
+<div class="row" style="margin-top:12px"><button id="loadMoreBtn" class="light hidden">تحميل المزيد</button><span id="loadingStatus" class="muted" aria-live="polite"></span></div>
+</div>
+<div class="card wide">
+<h2>مشاهدة داخل MyMusic</h2>
+<p class="muted">يعمل الفيديو داخل مشغل YouTube الرسمي وبأدوات التحكم الأصلية. اختر فيديو من المكتبة لبدء المشاهدة.</p>
+<div class="player"><div id="playerPlaceholder" class="empty" style="background:#141b35;border-color:#3b4263;color:#d8d9e2">اختر فيديو لعرضه هنا.</div><iframe id="youtubePlayer" class="hidden" title="مشغل YouTube الرسمي داخل MyMusic" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><p id="nowPlaying">لم يتم اختيار فيديو.</p></div>
+<div class="notice">نستورد بيانات القناة والقوائم ومعرّفات الفيديو وروابطها فقط. لا ننزّل ملفات الفيديو أو الصوت ولا نفصل الصوت ولا نشغّل الفيديو في الخلفية؛ المشاهدة تتم عبر مشغل YouTube الرسمي احترامًا لحقوق أصحاب المحتوى وسياسات YouTube.</div>
+</div>
+<div class="card wide">
+<h2>✨ مساعد Gemini لتجهيز وصف أعمالك</h2>
+<p class="muted">اختر فيديو ثم أنشئ مسودة وصف أو منشور بالعربية والإنجليزية من بياناته العامة. المراجعة والنشر يظلان بيدك.</p>
+<textarea id="aiPrompt" rows="3" placeholder="ستظهر هنا معلومات الفيديو المختار، ويمكنك إضافة طلبك..."></textarea>
+<div class="row"><button id="aiDraftBtn">أنشئ مسودة بمساعدة Gemini</button><button id="copyDraftBtn" class="light">نسخ المسودة</button></div>
+<p id="aiStatus" class="status"></p><textarea id="aiAnswer" rows="4" placeholder="ستظهر المسودة هنا..." readonly></textarea>
+</div>
+</section>
+</main>
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const api = (action, params = {}) => {
+    const url = new URL("/api/mymusic-youtube", location.origin);
+    url.searchParams.set("action", action);
+    Object.entries(params).forEach(([key, value]) => { if (value !== undefined && value !== null && value !== "") url.searchParams.set(key, value); });
+    return fetch(url, { credentials: "same-origin", cache: "no-store", headers: { Accept: "application/json" } }).then(async response => {
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(data.error || "تعذر إكمال الطلب.");
+      return data;
+    });
+  };
+  let mode = "", selectedChannel = null, nextPageToken = "", selectedVideo = null, currentPublicPlaylist = "";
+  function setStatus(id, message, kind = "") { const el = $(id); el.textContent = message || ""; el.className = "status " + kind; }
+  function el(tag, cls, text) { const node = document.createElement(tag); if (cls) node.className = cls; if (text !== undefined) node.textContent = text; return node; }
+  function safeImage(src, alt) { const img = document.createElement("img"); img.loading = "lazy"; img.decoding = "async"; img.alt = alt || ""; if (src && /^https:\/\/(yt3\.ggpht\.com|i\.ytimg\.com)\//.test(src)) img.src = src; return img; }
+  function channelCard(channel, target, own = false) {
+    const card = el("article", "channel");
+    card.append(safeImage(channel.thumbnail, channel.title));
+    const info = el("div", "details"); info.append(el("strong", "", channel.title || "قناة YouTube"));
+    info.append(el("small", "", own ? "قناة مرتبطة بحسابك" : (channel.customUrl || "قناة عامة")));
+    const button = el("button", "", own ? "دمج هذه القناة" : "افتح القناة ومكتبتها");
+    button.addEventListener("click", () => target(channel)); info.append(button); card.append(info); return card;
+  }
+  function renderChannels(channels) {
+    const host = $("ownedChannels"); host.replaceChildren();
+    channels.forEach(channel => host.append(channelCard(channel, loadOwned, true)));
+    if (!channels.length) host.append(el("div", "empty", "لم يعثر YouTube على قناة متاحة لهذا الحساب. جرّب اختيار حساب Google آخر."));
+  }
+  function renderPublicChannels(channels) {
+    const host = $("publicChannels"); host.replaceChildren();
+    channels.forEach(channel => host.append(channelCard(channel, loadPublic, false)));
+    if (!channels.length) host.append(el("div", "empty", "لا توجد نتائج. جرّب اسم القناة أو رابطها الكامل."));
+  }
+  function renderVideos(items, append = false) {
+    const host = $("videos"); if (!append) host.replaceChildren();
+    if (!items.length && !append) host.append(el("div", "empty", "لا توجد فيديوهات عامة متاحة في هذه القائمة."));
+    items.forEach(video => {
+      const card = el("article", "video");
+      const img = safeImage(video.thumbnail, video.title); img.alt = video.title || "YouTube video";
+      const body = el("div", "video-body"); body.append(el("strong", "", video.title));
+      const date = video.publishedAt ? new Date(video.publishedAt).toLocaleDateString("ar-EG") : "";
+      body.append(el("small", "", date));
+      const actions = el("div", "actions");
+      const play = el("button", "", "شاهد داخل MyMusic"); play.addEventListener("click", () => playVideo(video)); actions.append(play);
+      const original = el("a", "", "افتح على YouTube"); original.href = video.videoUrl; original.target = "_blank"; original.rel = "noopener noreferrer"; actions.append(original);
+      const ai = el("button", "", "جهّز وصفًا بـ Gemini"); ai.className = "light"; ai.addEventListener("click", () => prepareAi(video)); actions.append(ai);
+      body.append(actions); card.append(img, body); host.append(card);
+    });
+  }
+  function playVideo(video) {
+    if (!/^[A-Za-z0-9_-]{11}$/.test(video.videoId || "")) return;
+    selectedVideo = video;
+    $("playerPlaceholder").classList.add("hidden");
+    const frame = $("youtubePlayer");
+    frame.src = "https://www.youtube.com/embed/" + encodeURIComponent(video.videoId) + "?playsinline=1&rel=0&origin=" + encodeURIComponent(location.origin);
+    frame.classList.remove("hidden");
+    $("nowPlaying").textContent = "يُعرض الآن: " + video.title;
+    prepareAi(video, false);
+  }
+  function prepareAi(video, focus = true) {
+    selectedVideo = video;
+    $("aiPrompt").value = "اكتب وصفًا جذابًا بالعربية والإنجليزية لهذا الفيديو، واقترح عنوانًا ووسومًا مناسبة دون اختلاق معلومات:\nالعنوان: " + (video.title || "") + "\nالوصف المتاح: " + (video.description || "").slice(0, 400) + "\nرابط الفيديو: " + (video.videoUrl || "");
+    setStatus("aiStatus", "تم تجهيز بيانات الفيديو. اضغط إنشاء مسودة لإرسال الطلب إلى Gemini.");
+    if (focus) $("aiPrompt").focus();
+  }
+  async function loadOwned(channel) {
+    selectedChannel = channel; mode = "owned"; currentPublicPlaylist = "";
+    $("libraryTitle").textContent = "مكتبة قناتك: " + channel.title;
+    $("libraryInfo").textContent = "يتم الآن تحميل قائمة الفيديوهات من YouTube في الخلفية أثناء بقاء الصفحة مفتوحة.";
+    $("videos").replaceChildren(el("div", "empty", "جارٍ تحميل قائمة القناة…"));
+    $("playlistSelect").disabled = true; $("playlistSelect").replaceChildren(new Option("قوائم التشغيل العامة للقناة", ""));
+    $("loadMoreBtn").classList.add("hidden"); setStatus("accountStatus", "القناة مرتبطة. يتم تحميل أعمالها الآن.", "ok");
+    try {
+      const data = await api("library", { channelId: channel.channelId });
+      renderVideos(data.library.items);
+      nextPageToken = data.library.nextPageToken || "";
+      $("libraryInfo").textContent = (data.library.totalResults ?? data.library.items.length) + " عنصرًا في قائمة فيديوهات القناة.";
+      $("loadMoreBtn").classList.toggle("hidden", !nextPageToken);
+      $("loadingStatus").textContent = "تم جلب بيانات القائمة بنجاح.";
+    } catch (error) { $("videos").replaceChildren(el("div", "empty", error.message)); $("libraryInfo").textContent = "تعذر تحميل المكتبة."; }
+  }
+  async function loadPublic(channel) {
+    mode = "public"; selectedChannel = channel; currentPublicPlaylist = "";
+    $("libraryTitle").textContent = "القناة العامة: " + channel.title;
+    $("libraryInfo").textContent = "يتم جلب بيانات القناة وقوائمها العامة.";
+    $("videos").replaceChildren(el("div", "empty", "جارٍ تحميل القناة…"));
+    $("loadMoreBtn").classList.add("hidden");
+    try {
+      const data = await api("public-channel", { channelId: channel.channelId });
+      selectedChannel = data.channel;
+      renderVideos(data.library.items);
+      nextPageToken = data.library.nextPageToken || "";
+      $("libraryInfo").textContent = (data.library.totalResults ?? data.library.items.length) + " فيديو في قائمة الرفع العامة.";
+      $("playlistSelect").replaceChildren(new Option("اختر قائمة تشغيل", ""));
+      data.playlists.forEach(p => $("playlistSelect").add(new Option(p.title + " (" + p.itemCount + ")", p.playlistId)));
+      $("playlistSelect").disabled = !data.playlists.length;
+      $("loadMoreBtn").classList.toggle("hidden", !nextPageToken);
+      $("loadingStatus").textContent = "تم تحميل القناة العامة.";
+    } catch (error) { $("videos").replaceChildren(el("div", "empty", error.message)); setStatus("publicStatus", error.message, "error"); }
+  }
+  async function loadMore() {
+    if (!nextPageToken) return;
+    $("loadMoreBtn").disabled = true; $("loadingStatus").textContent = "جارٍ تحميل المزيد…";
+    try {
+      const data = mode === "owned"
+        ? await api("library", { channelId: selectedChannel.channelId, pageToken: nextPageToken })
+        : currentPublicPlaylist
+          ? await api("public-playlist", { playlistId: currentPublicPlaylist, pageToken: nextPageToken })
+          : await api("public-channel", { channelId: selectedChannel.channelId });
+      const library = data.library || data;
+      renderVideos(library.items || [], true);
+      nextPageToken = library.nextPageToken || "";
+      $("loadMoreBtn").classList.toggle("hidden", !nextPageToken);
+      $("loadingStatus").textContent = "تم تحميل دفعة إضافية.";
+    } catch (error) { $("loadingStatus").textContent = error.message; }
+    finally { $("loadMoreBtn").disabled = false; }
+  }
+  async function checkAccount() {
+    try {
+      const data = await api("me");
+      if (!data.connected) {
+        setStatus("accountStatus", data.error || "لم يتم ربط قناة بعد.");
+        $("disconnectBtn").classList.add("hidden"); return;
+      }
+      $("disconnectBtn").classList.remove("hidden");
+      setStatus("accountStatus", "تم تسجيل الدخول: " + (data.user?.name || data.user?.email || "حساب Google") + " — اختر القناة التي تريد دمجها.", "ok");
+      renderChannels(data.channels || []);
+    } catch (error) { setStatus("accountStatus", error.message, "error"); }
+  }
+  $("connectBtn").addEventListener("click", () => { location.href = "/api/mymusic-youtube?action=start&next=" + encodeURIComponent("/mymusic/youtube-studio.html"); });
+  $("disconnectBtn").addEventListener("click", async () => {
+    if (!confirm("هل تريد فصل حساب YouTube وحذف رمز الربط المحفوظ لدى MyMusic؟")) return;
+    try { await fetch("/api/mymusic-youtube?action=logout", { method: "POST", credentials: "same-origin" }); location.reload(); }
+    catch (error) { setStatus("accountStatus", error.message, "error"); }
+  });
+  $("publicSearchBtn").addEventListener("click", async () => {
+    const q = $("publicQuery").value.trim(); if (!q) return setStatus("publicStatus", "اكتب اسم القناة أو رابطها.", "error");
+    setStatus("publicStatus", "جارٍ البحث عن القنوات العامة…");
+    try { const data = await api("public-search", { q }); renderPublicChannels(data.items || []); setStatus("publicStatus", "اكتمل البحث.", "ok"); }
+    catch (error) { setStatus("publicStatus", error.message, "error"); }
+  });
+  $("publicQuery").addEventListener("keydown", e => { if (e.key === "Enter") $("publicSearchBtn").click(); });
+  $("playlistSelect").addEventListener("change", async () => {
+    const playlistId = $("playlistSelect").value; if (!playlistId) return;
+    currentPublicPlaylist = playlistId; nextPageToken = ""; $("videos").replaceChildren(el("div", "empty", "جارٍ تحميل قائمة التشغيل…"));
+    try {
+      const data = await api("public-playlist", { playlistId });
+      renderVideos(data.items || []); nextPageToken = data.nextPageToken || "";
+      $("loadMoreBtn").classList.toggle("hidden", !nextPageToken);
+      $("libraryInfo").textContent = (data.totalResults ?? data.items.length) + " فيديو في قائمة التشغيل المحددة.";
+    } catch (error) { $("videos").replaceChildren(el("div", "empty", error.message)); }
+  });
+  $("loadMoreBtn").addEventListener("click", loadMore);
+  $("aiDraftBtn").addEventListener("click", async () => {
+    const prompt = $("aiPrompt").value.trim(); if (!prompt) return setStatus("aiStatus", "اختر فيديو أو اكتب طلبك أولًا.", "error");
+    $("aiDraftBtn").disabled = true; setStatus("aiStatus", "Gemini يجهّز المسودة…");
+    try {
+      const response = await fetch("/api/mymusic-assistant", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ prompt }) });
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok || !data.answer) throw new Error(data.error || "مساعد Gemini غير متاح الآن.");
+      $("aiAnswer").value = data.answer; setStatus("aiStatus", "اكتملت المسودة. راجعها وعدّلها قبل استخدامها.", "ok");
+    } catch (error) { setStatus("aiStatus", error.message, "error"); }
+    finally { $("aiDraftBtn").disabled = false; }
+  });
+  $("copyDraftBtn").addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText($("aiAnswer").value); setStatus("aiStatus", "تم نسخ المسودة."); }
+    catch { setStatus("aiStatus", "تعذر النسخ تلقائيًا؛ حدد النص وانسخه يدويًا."); }
+  });
+  const params = new URLSearchParams(location.search);
+  if (params.get("youtube_error")) setStatus("accountStatus", "لم يكتمل ربط YouTube. تحقق من إعدادات Google OAuth ثم أعد المحاولة.", "error");
+  else if (params.get("youtube") === "connected") setStatus("accountStatus", "تم الربط. جارٍ تحميل قنواتك…", "ok");
+  checkAccount();
+})();
+</script>
+</body>
+</html>
