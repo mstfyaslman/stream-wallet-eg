@@ -114,7 +114,7 @@ jobs:
             }
           }
           const comments = fs.readFileSync('functions/api/song-comments.js', 'utf8');
-          for (const marker of ['export async function onRequest', 'request.method===\"POST\"', 'AUTH_SESSION_SECRET', 'SOCIAL_KV']) {
+          for (const marker of ['export async function onRequest', 'request.method!==', 'AUTH_SESSION_SECRET', 'SOCIAL_KV']) {
             if (!comments.includes(marker)) {
               console.error('Missing comments safety marker: ' + marker);
               process.exit(1);
