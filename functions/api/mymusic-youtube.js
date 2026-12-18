@@ -36,6 +36,30 @@ async function hmac(value, secret) {
   );
   return b64url(new Uint8Array(await crypto.subtle.sign("HMAC", key, new TextEncoder().encode(value))));
 }
+async function tokenStorageKey(secret) {
+  const material = await crypto.subtle.importKey("raw", new TextEncoder().encode(secret), "HKDF", false, ["deriveKey"]);
+  return crypto.subtle.deriveKey({
+    name: "HKDF", hash: "SHA-256",
+    salt: new TextEncoder().encode("mymusic-youtube-token-storage-v1"),
+    info: new TextEncoder().encode("oauth-account-record")
+  }, material, { name: "AES-GCM", length: 256 }, false, ["encrypt", "decrypt"]);
+}
+async function sealAccount(account, secret) {
+  const iv = crypto.getRandomValues(new Uint8Array(12));
+  const key = await tokenStorageKey(secret);
+  const plaintext = new TextEncoder().encode(JSON.stringify(account));
+  const encrypted = await crypto.subtle.encrypt({ name: "AES-GCM", iv }, key, plaintext);
+  return JSON.stringify({ version: 1, iv: b64url(iv), ciphertext: b64url(new Uint8Array(encrypted)) });
+}
+async function openAccount(raw, secret) {
+  const record = JSON.parse(raw);
+  if (record?.version !== 1 || !record.iv || !record.ciphertext) return record;
+  const key = await tokenStorageKey(secret);
+  const plaintext = await crypto.subtle.decrypt(
+    { name: "AES-GCM", iv: decodeB64url(record.iv) }, key, decodeB64url(record.ciphertext)
+  );
+  return JSON.parse(new TextDecoder().decode(plaintext));
+}
 async function safeEqual(a, b) {
   if (typeof a !== "string" || typeof b !== "string" || a.length !== b.length) return false;
   let diff = 0;
@@ -68,6 +92,7 @@ function ready(env, includeApiKey = false) {
   if (!env.SOCIAL_KV || !env.AUTH_SESSION_SECRET || !env.YOUTUBE_CLIENT_ID || !env.YOUTUBE_CLIENT_SECRET) {
     return "يلزم إعداد SOCIAL_KV وAUTH_SESSION_SECRET وYOUTUBE_CLIENT_ID وYOUTUBE_CLIENT_SECRET في Cloudflare.";
   }
+  if (String(env.AUTH_SESSION_SECRET).length < 32) return "يجب أن يكون AUTH_SESSION_SECRET بطول 32 حرفًا على الأقل.";
   if (includeApiKey && !env.YOUTUBE_API_KEY) return "يلزم إعداد YOUTUBE_API_KEY للبحث عن القنوات العامة.";
   return "";
 }
@@ -133,7 +158,7 @@ async function accessFor(sub, env) {
   const key = "mymusic:youtube:account:" + sub;
   const raw = await env.SOCIAL_KV.get(key);
   if (!raw) throw new Error("حساب YouTube غير مربوط. أعد تسجيل الدخول واختر القناة.");
-  const account = JSON.parse(raw);
+  const account = await openAccount(raw, env.AUTH_SESSION_SECRET);
   if (account.expires_at > Date.now() + 90000 && account.access_token) return { account, accessToken: account.access_token };
   if (!account.refresh_token) throw new Error("انتهت جلسة Google. أعد ربط قناة YouTube.");
   const refreshed = await googleToken({
@@ -144,7 +169,7 @@ async function accessFor(sub, env) {
   });
   account.access_token = refreshed.access_token;
   account.expires_at = Date.now() + Math.max(60, Number(refreshed.expires_in || 3600) - 60) * 1000;
-  await env.SOCIAL_KV.put(key, JSON.stringify(account));
+  await env.SOCIAL_KV.put(key, await sealAccount(account, env.AUTH_SESSION_SECRET));
   return { account, accessToken: account.access_token };
 }
 function channelShape(item) {
@@ -301,7 +326,7 @@ export async function onRequest({ request, env }) {
       const user = await googleUser(tokens.access_token);
       const key = "mymusic:youtube:account:" + user.sub;
       const previous = await env.SOCIAL_KV.get(key);
-      const old = previous ? JSON.parse(previous) : {};
+      const old = previous ? await openAccount(previous, env.AUTH_SESSION_SECRET) : {};
       const account = {
         user,
         access_token: tokens.access_token,
@@ -310,7 +335,7 @@ export async function onRequest({ request, env }) {
         connected_at: old.connected_at || new Date().toISOString(),
         updated_at: new Date().toISOString()
       };
-      await env.SOCIAL_KV.put(key, JSON.stringify(account));
+      await env.SOCIAL_KV.put(key, await sealAccount(account, env.AUTH_SESSION_SECRET));
       const session = await createSession(user.sub, env.AUTH_SESSION_SECRET);
       return redirect(ORIGIN + safeNext(pending.next) + "?youtube=connected", [
         cookie(SESSION_COOKIE, session, SESSION_SECONDS), ...clear
@@ -378,7 +403,7 @@ export async function onRequest({ request, env }) {
       const key = "mymusic:youtube:account:" + session.sub;
       try {
         const raw = await env.SOCIAL_KV.get(key);
-        const account = raw ? JSON.parse(raw) : null;
+        const account = raw ? await openAccount(raw, env.AUTH_SESSION_SECRET || "") : null;
         const token = account?.refresh_token || account?.access_token || "";
         if (token) {
           await fetch("https://oauth2.googleapis.com/revoke", {
