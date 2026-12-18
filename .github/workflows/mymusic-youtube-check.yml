@@ -9,6 +9,9 @@ on:
       - feature/mymusic-ai-creator-studio-implementation
     paths:
       - "functions/api/mymusic-youtube.js"
+      - "functions/api/translate-captions.js"
+      - "mymusic/music-library.html"
+      - "scripts/check-mymusic-music-library.mjs"
       - "mymusic/youtube-studio.html"
       - "mymusic/index.html"
       - "mymusic/creator-studio.html"
@@ -28,3 +31,5 @@ jobs:
           node-version: 22
       - name: Validate MyMusic YouTube integration
         run: node scripts/check-mymusic-youtube.mjs
+      - name: Validate MyMusic music library and creative studio
+        run: node scripts/check-mymusic-music-library.mjs
