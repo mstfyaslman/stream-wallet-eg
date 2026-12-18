@@ -22,6 +22,8 @@ assert.match(api, /code_challenge_method[\s\S]{0,80}S256/, "OAuth must use PKCE 
 assert.match(api, /oauth-state:/, "OAuth state must be stored server-side");
 assert.match(api, /safeEqual\(state, savedState\)/, "OAuth callback must validate state cookie");
 assert.match(api, /oauth2\.googleapis\.com\/revoke/, "Disconnect must revoke Google authorization");
+assert.match(api, /AES-GCM/, "OAuth account records must be encrypted before storage");
+assert.match(api, /sealAccount\(account, env\.AUTH_SESSION_SECRET\)/, "OAuth tokens must be stored encrypted");
 assert.match(api, /Set-Cookie[\s\S]{0,100}clearSession/, "Logout must clear the session cookie");
 assert.match(api, /publicRateLimit\(request, env/, "Public YouTube API calls must be rate limited");
 assert.match(api, /owned-playlist/, "Owned playlists must have a dedicated route");
