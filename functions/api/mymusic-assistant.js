@@ -1,8 +1,19 @@
 const headers = { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff" };
 const json = (data, status = 200) => new Response(JSON.stringify(data), { status, headers });
+async function rateLimit(env, request) {
+  if (!env.SOCIAL_KV) return false;
+  const ip = request.headers.get("CF-Connecting-IP") || "unknown";
+  const digest = new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(ip)));
+  const key = "mymusic:ai:" + [...digest].map(b => b.toString(16).padStart(2, "0")).join("");
+  const count = Number(await env.SOCIAL_KV.get(key) || 0);
+  if (count >= 12) return false;
+  await env.SOCIAL_KV.put(key, String(count + 1), { expirationTtl: 300 });
+  return true;
+}
 export async function onRequest({ request, env }) {
   if (request.method !== "POST") return json({ error: "Method not allowed" }, 405);
   if (!env.GEMINI_API_KEY) return json({ error: "مساعد الذكاء الاصطناعي غير متاح حتى إعداد مفتاح Gemini على الخادم." }, 503);
+  if (!(await rateLimit(env, request))) return json({ error: "مساعد الذكاء الاصطناعي غير متاح مؤقتًا أو بلغ حد الاستخدام. تحقق من إعدادات الحماية ثم أعد المحاولة." }, 429);
   let body; try { body = await request.json(); } catch { return json({ error: "صيغة الطلب غير صحيحة." }, 400); }
   const prompt = typeof body?.prompt === "string" ? body.prompt.trim().slice(0, 1800) : "";
   if (!prompt) return json({ error: "اكتب سؤالك أولًا." }, 400);
