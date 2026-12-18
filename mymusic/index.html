@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#151a35"><meta name="description" content="MyMusic — اكتشف الأغاني من الصوت، وابحث باسم الفنان أو الأغنية أو مقطع كلمات، واستمع إلى معاينات وروابط رسمية.">
+<meta name="robots" content="index,follow"><link rel="canonical" href="https://mymusic-egypt.pages.dev/mymusic/">
+<meta property="og:title" content="MyMusic — اكتشف الأغنية اللي بتدور عليها"><meta property="og:description" content="Song Finder، بحث موسيقي، معاينات رسمية وأخبار الموسيقى."><meta property="og:type" content="website">
+<link rel="manifest" href="/mymusic/manifest.json"><link rel="icon" href="/mymusic/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<title>MyMusic | اكتشف الموسيقى</title>
+<style>
+:root{--paper:#f5f0e8;--white:#fffdf9;--ink:#151a35;--muted:#69708a;--line:#e5dfd5;--coral:#e75c50;--coral2:#c74640;--lilac:#aaa1d2;--navy:#151a35;--shadow:0 16px 42px rgba(21,26,53,.09)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:Cairo,Arial,sans-serif;line-height:1.7}a{color:inherit}button,input{font:inherit}button{cursor:pointer}.wrap{width:min(1160px,92%);margin:auto}
+header{position:sticky;top:0;z-index:50;background:rgba(245,240,232,.94);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+.head{min-height:74px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:900;font-size:22px;letter-spacing:-.7px}.disc{width:38px;height:38px;border-radius:50%;background:radial-gradient(circle at center,var(--ink) 0 9%,var(--coral) 10% 28%,var(--ink) 29% 43%,#eee7dc 44% 58%,var(--ink) 59%);box-shadow:0 5px 14px #151a3522}
+nav{display:flex;align-items:center;gap:18px}nav a{text-decoration:none;color:#596079;font-size:13px;font-weight:700}nav a:hover{color:var(--coral2)}
+.actions{display:flex;align-items:center;gap:8px}.pill{border:1px solid var(--line);background:var(--white);border-radius:999px;padding:8px 14px;color:var(--ink);font-weight:800;font-size:12px;text-decoration:none}.pill.primary{background:var(--coral);border-color:var(--coral);color:white}.pill.dark{background:var(--ink);border-color:var(--ink);color:white}
+.hero{padding:64px 0 50px;background:radial-gradient(ellipse at 15% 5%,#e9dff4 0,transparent 34%),linear-gradient(120deg,#f7f2e9,#eee8df)}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:36px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;color:var(--coral2);font-size:12px;font-weight:900;letter-spacing:.5px}.eyebrow:before{content:"";width:24px;height:2px;background:var(--coral)}
+h1{font-size:clamp(36px,5.4vw,66px);line-height:1.16;letter-spacing:-2px;margin:12px 0 16px;font-weight:900}h1 em{font-style:normal;color:var(--coral)}
+.lead{max-width:600px;color:#5d637b;font-size:16px;margin:0 0 25px}.hero-cta{display:flex;gap:10px;flex-wrap:wrap}
+.visual{position:relative;min-height:330px;display:grid;place-items:center}.vinyl{width:min(310px,70vw);aspect-ratio:1;border-radius:50%;background:repeating-radial-gradient(circle,#222641 0 2px,#1b203a 3px 5px);box-shadow:0 28px 65px #151a3533;display:grid;place-items:center;transform:rotate(-12deg)}.vinyl:after{content:"";width:35%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#151a35 0 8%,#e75c50 9% 70%,#f2b3a8 71%);border:7px solid #f5f0e8}
+.float-card{position:absolute;background:#fffdf9;border:1px solid #fff;border-radius:18px;padding:13px 17px;box-shadow:var(--shadow);font-size:12px;font-weight:800}.float-card small{display:block;color:var(--muted);font-weight:500}.fc1{top:25px;right:0}.fc2{bottom:18px;left:0}.fc3{bottom:110px;right:-5px;background:var(--ink);color:white}.fc3 small{color:#c7c9d7}
+.section{padding:48px 0}.section-head{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:20px}.section-head h2{font-size:clamp(24px,3vw,34px);margin:0;letter-spacing:-.8px}.section-head p{color:var(--muted);margin:5px 0 0;font-size:13px}.kicker{font-size:11px;color:var(--coral2);font-weight:900}
+.finder{background:var(--navy);color:white;border-radius:26px;padding:30px;box-shadow:var(--shadow)}.finder h2{margin:0;font-size:28px}.finder>p{color:#c4c7d4;font-size:13px;margin:6px 0 20px}
+.searchbar{display:flex;gap:8px;background:#fff;border-radius:15px;padding:7px}.searchbar input{min-width:0;flex:1;border:0;outline:0;padding:9px 12px;color:var(--ink);background:transparent;font-size:14px}.searchbar button,.btn{border:0;background:var(--coral);color:white;padding:10px 18px;border-radius:11px;font-size:13px;font-weight:900}
+.finder-tools{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}.tool{border:1px solid #ffffff2b;border-radius:16px;padding:16px;background:#ffffff0a}.tool strong{display:block;font-size:14px}.tool p{font-size:11px;color:#c4c7d4;margin:3px 0 10px}.tool button,.tool label{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid #ffffff45;background:#fff;color:var(--ink);border-radius:10px;padding:8px 12px;font-size:12px;font-weight:900;cursor:pointer}.tool input[type=file]{display:none}.tool .subnote{font-size:10px;color:#aeb3c6;margin-top:9px}
+#status{font-size:12px;color:#f4c4be;margin-top:12px;min-height:20px}#status.ok{color:#a9dfc1}
+.results{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;margin-top:18px}.track{background:var(--white);border:1px solid var(--line);border-radius:17px;overflow:hidden;box-shadow:0 8px 22px #151a3508}.track img{display:block;width:100%;aspect-ratio:1;object-fit:cover;background:#e4dfd7}.track-body{padding:13px}.track h3{font-size:14px;margin:0 0 2px}.track p{font-size:11px;color:var(--muted);margin:0 0 10px}.track-actions{display:flex;gap:7px;flex-wrap:wrap}.track-actions button,.track-actions a{border:1px solid var(--line);border-radius:9px;padding:6px 9px;background:white;color:var(--ink);font-size:10px;font-weight:800;text-decoration:none}.track-actions button.play{background:var(--coral);border-color:var(--coral);color:white}
+.player{position:sticky;bottom:0;z-index:40;background:rgba(21,26,53,.97);color:white;padding:10px 0;border-top:1px solid #ffffff1a}.player-inner{display:flex;align-items:center;gap:14px}.player-title{min-width:130px;font-size:12px;font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.player audio{width:100%;height:36px}
+.news-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.news{background:var(--white);border:1px solid var(--line);border-radius:15px;padding:15px;text-decoration:none;display:block;min-height:140px}.news strong{font-size:13px;line-height:1.5;display:block}.news small{color:var(--muted);font-size:10px;display:block;margin-top:10px}
+.ai-box{display:grid;grid-template-columns:1fr 1fr;gap:20px;background:#eee8f5;border:1px solid #e0d8ed;border-radius:22px;padding:24px}.ai-box h2{margin:0;font-size:24px}.ai-box p{font-size:12px;color:#5e5b75}.ai-form textarea{width:100%;min-height:92px;resize:vertical;border:1px solid #d6cfe3;border-radius:12px;padding:12px;background:white;color:var(--ink);font:inherit;font-size:13px}.ai-form button{margin-top:8px}.ai-answer{font-size:12px;white-space:pre-wrap;color:var(--ink);margin-top:10px}
+.watch-box{background:var(--white);border:1px solid var(--line);border-radius:22px;padding:18px;box-shadow:var(--shadow)}.watch-controls{display:grid;grid-template-columns:1.5fr auto 1fr 1fr;gap:10px;align-items:end}.watch-controls label{font-size:11px;font-weight:800;color:var(--muted);display:grid;gap:5px}.watch-controls input,.watch-actions select{min-width:0;width:100%;border:1px solid var(--line);border-radius:10px;padding:9px;background:#fff;color:var(--ink);font:inherit;font-size:12px}.watch-actions{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap}.watch-box #captionStatus{font-size:11px;color:var(--muted);margin:8px 0}.video-stage{position:relative;width:100%;aspect-ratio:16/9;background:#080b18;border-radius:16px;overflow:hidden;display:grid;place-items:center;color:white}.video-stage video,.video-stage iframe{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:contain}.video-stage iframe{z-index:1}.video-stage video{z-index:1}.caption-overlay{position:absolute;z-index:5;left:4%;right:4%;bottom:9%;min-height:1.4em;text-align:center;pointer-events:none;color:white;font-size:clamp(17px,2.5vw,30px);font-weight:900;line-height:1.35;text-shadow:0 2px 3px #000,0 3px 8px #000,2px 0 #000,-2px 0 #000;background:#080b18a6;border-radius:8px;padding:5px 12px;white-space:pre-wrap}.video-empty{z-index:0;text-align:center;padding:20px;color:#c7c9d7;font-size:13px}.watch-share{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:12px}.watch-share span{font-size:10px;color:var(--muted)}@media(max-width:700px){.watch-controls{grid-template-columns:1fr 1fr}.watch-controls>label:first-child{grid-column:1/-1}.watch-actions{grid-column:1/-1}.watch-box{padding:12px}.video-stage{border-radius:12px}}footer{background:#151a35;color:white;padding:34px 0 24px;margin-top:40px}.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}.foot p,.foot a{font-size:11px;color:#c6c9d6}.foot a{margin-left:12px}
+.modal{position:fixed;inset:0;background:#0e1228b8;z-index:100;display:none;place-items:center;padding:18px}.modal.open{display:grid}.modal-card{width:min(420px,100%);background:var(--white);border-radius:20px;padding:24px;box-shadow:var(--shadow)}.modal-card h2{margin:0 0 8px}.modal-card p{font-size:12px;color:var(--muted)}.modal-card .login-actions{display:grid;gap:9px;margin-top:18px}.login-actions a{display:block;text-align:center;text-decoration:none;border-radius:11px;padding:11px;background:var(--ink);color:white;font-size:13px;font-weight:900}.login-actions a:last-child{background:#fff;border:1px solid var(--line);color:var(--ink)}.close{float:left;border:0;background:transparent;font-size:22px;color:var(--muted)}
+@media(max-width:850px){nav{display:none}.hero-grid{grid-template-columns:1fr}.visual{min-height:240px}.vinyl{width:220px}.fc1{right:8%}.fc2{left:8%}.news-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.head{min-height:62px}.brand{font-size:19px}.actions .pill{padding:7px 10px;font-size:10px}.hero{padding:38px 0 30px}.lead{font-size:14px}.finder{padding:19px;border-radius:20px}.finder h2{font-size:23px}.finder-tools{grid-template-columns:1fr}.searchbar{flex-wrap:wrap}.searchbar input{flex-basis:100%}.searchbar button{flex:1}.ai-box{grid-template-columns:1fr;padding:18px}.news-grid{gap:8px}.news{padding:11px;min-height:130px}.section{padding:34px 0}.player-inner{gap:8px}.player-title{min-width:82px;font-size:10px}}
+</style>
+</head>
+<body>
+<header><div class="wrap head">
+<a class="brand" href="/mymusic/" aria-label="MyMusic"><span class="disc"></span> MyMusic</a>
+<nav><a href="#finder" data-ar="Song Finder" data-en="Song Finder">Song Finder</a><a href="#discover" data-ar="اكتشف" data-en="Discover">اكتشف</a><a href="#news" data-ar="أخبار الموسيقى" data-en="Music News">أخبار الموسيقى</a><a href="#ai" data-ar="مساعد ذكي" data-en="AI Assistant">مساعد ذكي</a></nav>
+<div class="actions"><button class="pill" id="langBtn" type="button">EN</button><button class="pill primary" id="loginBtn" type="button" data-ar="تسجيل الدخول" data-en="Sign in">تسجيل الدخول</button></div>
+</div></header>
+<main>
+<section class="hero"><div class="wrap hero-grid">
+<div><span class="eyebrow" data-ar="اكتشف الصوت وراء كل لحظة" data-en="Find the sound behind every moment">اكتشف الصوت وراء كل لحظة</span>
+<h1 data-ar="الأغنية اللي بتدور عليها… <em>هتلاقيها.</em>" data-en="The song you're looking for… <em>starts here.</em>">الأغنية اللي بتدور عليها… <em>هتلاقيها.</em></h1>
+<p class="lead" data-ar="ابحث باسم الأغنية أو الفنان أو جزء من الكلمات، أو جرّب Song Finder للتعرّف على مقطع صوتي تختاره." data-en="Search by song, artist or a lyric fragment, or try Song Finder to identify an audio clip you choose.">ابحث باسم الأغنية أو الفنان أو جزء من الكلمات، أو جرّب Song Finder للتعرّف على مقطع صوتي تختاره.</p>
+<div class="hero-cta"><a class="pill primary" href="#finder" data-ar="ابدأ Song Finder" data-en="Start Song Finder">ابدأ Song Finder</a><a class="pill dark" href="#discover" data-ar="اكتشف الموسيقى" data-en="Explore music">اكتشف الموسيقى</a></div></div>
+<div class="visual" aria-hidden="true"><div class="vinyl"></div><div class="float-card fc1">SONG FINDER<small>تعرف على الصوت</small></div><div class="float-card fc2">♪ 30s PREVIEW<small>معاينة رسمية قصيرة</small></div><div class="float-card fc3">MY MUSIC<small>اكتشف. استمع. كرر.</small></div></div>
+</div></section>
+<section class="section wrap" id="finder"><div class="finder">
+<h2 data-ar="ما اسم الأغنية؟" data-en="What's that song?">ما اسم الأغنية؟</h2><p data-ar="اكتب اسمًا أو فنانًا أو مقطع كلمات قصيرًا للبحث في فهرس الموسيقى." data-en="Search the music index by title, artist or a short lyric fragment.">اكتب اسمًا أو فنانًا أو مقطع كلمات قصيرًا للبحث في فهرس الموسيقى.</p>
+<form class="searchbar" id="searchForm"><input id="query" type="search" minlength="2" maxlength="120" autocomplete="off" placeholder="اسم الأغنية أو الفنان أو مقطع من الكلمات" data-ar-placeholder="اسم الأغنية أو الفنان أو مقطع من الكلمات" data-en-placeholder="Song, artist or lyric fragment" required><button type="submit" data-ar="ابحث الآن" data-en="Search now">ابحث الآن</button></form>
+<a id="lyricsSearch" href="#" target="_blank" rel="noopener noreferrer" style="display:inline-block;color:#f5c2bb;font-size:11px;margin-top:8px;text-decoration:underline" data-ar="ابحث عن مقطع الكلمات على الويب ↗" data-en="Search lyric fragments on the web ↗">ابحث عن مقطع الكلمات على الويب ↗</a>
+<div class="finder-tools">
+<div class="tool"><strong data-ar="🎙️ اسمع الأغنية حولك" data-en="🎙️ Listen around you">🎙️ اسمع الأغنية حولك</strong><p data-ar="اسمح للميكروفون بعد الضغط، وسجّل مقطعًا قصيرًا للتعرّف عليه." data-en="Allow microphone access after tapping and record a short sample.">اسمح للميكروفون بعد الضغط، وسجّل مقطعًا قصيرًا للتعرّف عليه.</p><button id="micBtn" type="button" data-ar="ابدأ الاستماع" data-en="Start listening">ابدأ الاستماع</button><div class="subnote" data-ar="التسجيل اختياري ويتوقف تلقائيًا بعد 10 ثوانٍ." data-en="Optional recording stops automatically after 10 seconds.">التسجيل اختياري ويتوقف تلقائيًا بعد 10 ثوانٍ.</div></div>
+<div class="tool"><strong data-ar="🎵 تعرّف على ملف من هاتفك" data-en="🎵 Identify an audio file">🎵 تعرّف على ملف من هاتفك</strong><p data-ar="اختر ملفًا صوتيًا يدويًا من جهازك. لا نفحص ملفات الهاتف تلقائيًا." data-en="Choose an audio file manually. Your device is never scanned automatically.">اختر ملفًا صوتيًا يدويًا من جهازك. لا نفحص ملفات الهاتف تلقائيًا.</p><label for="audioFile" data-ar="اختر ملفًا صوتيًا" data-en="Choose audio file">اختر ملفًا صوتيًا</label><input id="audioFile" type="file" accept="audio/*"><div class="subnote" data-ar="يتم إرسال الملف للتعرّف فقط بعد اختيارك." data-en="The file is sent for recognition only after your choice.">يتم إرسال الملف للتعرّف فقط بعد اختيارك.</div></div>
+</div><div id="status" role="status" aria-live="polite"></div>
+</div></section>
+<section class="section wrap" id="discover"><div class="section-head"><div><span class="kicker">DISCOVER</span><h2 data-ar="اكتشف موسيقى جديدة" data-en="Discover something new">اكتشف موسيقى جديدة</h2><p data-ar="نتائج بحث موسيقي وروابط المصدر الرسمي ومعاينات عند توفرها." data-en="Music search results, official source links and previews when available.">نتائج بحث موسيقي وروابط المصدر الرسمي ومعاينات عند توفرها.</p></div></div>
+<div id="results" class="results"><div class="track"><div style="aspect-ratio:1;background:linear-gradient(135deg,#e8d9d0,#aaa1d2);display:grid;place-items:center;font-size:60px">♫</div><div class="track-body"><h3 data-ar="ابدأ بالبحث عن أغنيتك" data-en="Search for your song">ابدأ بالبحث عن أغنيتك</h3><p data-ar="ستظهر هنا بيانات الأغنية والفنان والألبوم." data-en="Song, artist and album details will appear here.">ستظهر هنا بيانات الأغنية والفنان والألبوم.</p></div></div></div></section>
+<section class="section wrap" id="news"><div class="section-head"><div><span class="kicker">LATEST STORIES</span><h2 data-ar="من عالم الموسيقى" data-en="Music, culture & stories">من عالم الموسيقى</h2><p data-ar="أخبار موسيقية وروابط إلى المصادر الصحفية الأصلية." data-en="Music headlines linking to their original publishers.">أخبار موسيقية وروابط إلى المصادر الصحفية الأصلية.</p></div><button class="pill" id="newsRefresh" type="button" data-ar="تحديث الأخبار" data-en="Refresh news">تحديث الأخبار</button></div><div class="news-grid" id="newsGrid"><div class="news">جارٍ تحميل الأخبار…</div></div></section>
+<section class="section wrap" id="watch"><div class="section-head"><div><span class="kicker">CINEMA MODE</span><h2 data-ar="شاهد وترجم داخل الصورة" data-en="Watch with subtitles on screen">شاهد وترجم داخل الصورة</h2><p data-ar="الترجمة تظهر فوق الفيديو نفسه، مثل ترجمة التلفزيون، وتتزامن مع توقيت الكلام." data-en="Subtitles appear over the video itself, like TV captions, synchronized to playback.">الترجمة تظهر فوق الفيديو نفسه، مثل ترجمة التلفزيون، وتتزامن مع توقيت الكلام.</p></div></div>
+<div class="watch-box">
+<div class="watch-controls">
+<label data-ar="رابط فيديو YouTube" data-en="YouTube video URL"><input id="ytUrl" type="url" placeholder="https://www.youtube.com/watch?v=..." aria-label="YouTube video URL"></label>
+<button class="btn" id="loadYt" type="button" data-ar="فتح الفيديو" data-en="Load video">فتح الفيديو</button>
+<label data-ar="أو اختر فيديو من جهازك" data-en="Or choose a video from your device"><input id="localVideo" type="file" accept="video/*"></label>
+<label data-ar="ملف الترجمة SRT أو VTT" data-en="Subtitle file SRT or VTT"><input id="captionFile" type="file" accept=".srt,.vtt,text/vtt,application/x-subrip"></label>
+<div class="watch-actions"><select id="captionTarget" aria-label="Translation language"><option value="ar">ترجمة إلى العربية</option><option value="en">Translate to English</option></select><button class="btn" id="translateCaptions" type="button" data-ar="ترجم الترجمة" data-en="Translate subtitles">ترجم الترجمة</button><button class="pill" id="downloadVtt" type="button" disabled data-ar="تحميل الترجمة VTT" data-en="Download VTT">تحميل الترجمة VTT</button></div>
+<p id="captionStatus" role="status" aria-live="polite" data-ar="ارفع ملف ترجمة متزامنًا مع الفيديو أولًا. لا نستخرج كلام الأفلام تلقائيًا من الصوت." data-en="Upload a timed subtitle file first. Speech is not automatically transcribed from movie audio.">ارفع ملف ترجمة متزامنًا مع الفيديو أولًا. لا نستخرج كلام الأفلام تلقائيًا من الصوت.</p>
+</div>
+<div class="video-stage" id="videoStage"><video id="localPlayer" controls playsinline preload="metadata" hidden></video><div id="youtubePlayer"></div><div class="caption-overlay" id="captionOverlay" aria-live="polite"></div><div class="video-empty" id="videoEmpty" data-ar="اختر فيديو أو ضع رابط YouTube لبدء المشاهدة" data-en="Choose a video or paste a YouTube link to start watching">اختر فيديو أو ضع رابط YouTube لبدء المشاهدة</div></div>
+<div class="watch-share"><button class="pill primary" id="shareWatch" type="button" data-ar="مشاركة المشاهدة والترجمة" data-en="Share video and subtitles">مشاركة المشاهدة والترجمة</button><span data-ar="تعمل الترجمة داخل إطار المشاهدة في MyMusic. توفر ملف الترجمة وتوقيته مسؤولية المستخدم." data-en="Subtitles render inside MyMusic's video frame. You provide the subtitle file and timing.">تعمل الترجمة داخل إطار المشاهدة في MyMusic. توفر ملف الترجمة وتوقيته مسؤولية المستخدم.</span></div>
+</div></section>
+<section class="section wrap" id="ai"><div class="ai-box"><div><span class="kicker">MYMUSIC AI</span><h2 data-ar="اكتشف أكثر مع مساعد الموسيقى" data-en="Explore more with your music assistant">اكتشف أكثر مع مساعد الموسيقى</h2><p data-ar="اسأل عن الفنانين والأنواع الموسيقية، أو اطلب ترجمة وصف قصير أو اقتراحات للبحث. تعتمد الإجابات على تفعيل خدمة الذكاء الاصطناعي." data-en="Ask about artists and genres, translate a short description, or get search ideas. AI answers depend on service availability.">اسأل عن الفنانين والأنواع الموسيقية، أو اطلب ترجمة وصف قصير أو اقتراحات للبحث. تعتمد الإجابات على تفعيل خدمة الذكاء الاصطناعي.</p></div><div class="ai-form"><textarea id="aiPrompt" maxlength="1800" placeholder="مثال: اقترح لي موسيقى هادئة شبيهة بالجاز..." data-ar-placeholder="مثال: اقترح لي موسيقى هادئة شبيهة بالجاز..." data-en-placeholder="Example: suggest calm jazz-inspired music..."></textarea><button class="btn" id="aiAsk" type="button" data-ar="اسأل المساعد" data-en="Ask assistant">اسأل المساعد</button><div class="ai-answer" id="aiAnswer" aria-live="polite"></div></div></div></section>
+</main>
+<div class="player"><div class="wrap player-inner"><div class="player-title" id="playerTitle" data-ar="مشغل المعاينة" data-en="Preview player">مشغل المعاينة</div><audio id="audioPlayer" controls preload="none"></audio></div></div>
+<footer><div class="wrap foot"><div><a class="brand" href="/mymusic/" style="color:white"><span class="disc"></span> MyMusic</a><p data-ar="اكتشف الموسيقى من مصدرها الرسمي." data-en="Discover music from its official source.">اكتشف الموسيقى من مصدرها الرسمي.</p></div><div><a href="/mymusic/privacy.html" data-ar="الخصوصية" data-en="Privacy">الخصوصية</a><a href="/mymusic/terms.html" data-ar="الشروط وحقوق الموسيقى" data-en="Terms & music rights">الشروط وحقوق الموسيقى</a><a href="https://form.jotform.com/263515575431054" target="_blank" rel="noopener" data-ar="شاركنا رأيك" data-en="Send feedback">شاركنا رأيك</a><a href="https://form.jotform.com/263516330619052" target="_blank" rel="noopener noreferrer" data-ar="تواصل مع فريق MyMusic" data-en="Contact MyMusic team">تواصل مع فريق MyMusic</a><a href="https://stream-wallet-eg.pages.dev/" target="_blank" rel="noopener" data-ar="Stream Wallet" data-en="Stream Wallet">Stream Wallet</a></div></div></footer>
+<div class="modal" id="loginModal" role="dialog" aria-modal="true" aria-labelledby="loginTitle"><div class="modal-card"><button class="close" id="closeLogin" aria-label="Close" type="button">×</button><h2 id="loginTitle" data-ar="حسابك في MyMusic" data-en="Your MyMusic account">حسابك في MyMusic</h2><p id="loginMessage" data-ar="تسجيل الدخول اختياري لتجربة البحث. يمكن تصفح الموقع والاستماع للمعاينات دون حساب." data-en="Sign-in is optional for discovery. Browse and listen to previews without an account.">تسجيل الدخول اختياري لتجربة البحث. يمكن تصفح الموقع والاستماع للمعاينات دون حساب.</p><div class="login-actions"><a href="/api/mymusic-auth?provider=github&action=start&return_to=%2Fmymusic%2F">المتابعة باستخدام GitHub</a><a href="/api/mymusic-auth?provider=gitlab&action=start&return_to=%2Fmymusic%2F">المتابعة باستخدام GitLab</a></div></div></div>
+<script>
+(function(){
+"use strict";
+const $=id=>document.getElementById(id);
+let language="ar",recorder=null,stream=null,recordTimer=null;
+function status(message,ok=false){$("status").textContent=message;$("status").classList.toggle("ok",ok);}
+function applyLanguage(){
+ document.documentElement.lang=language;document.documentElement.dir=language==="ar"?"rtl":"ltr";
+ document.querySelectorAll("[data-ar][data-en]").forEach(el=>{const key=language==="ar"?"data-ar":"data-en";el.innerHTML=el.getAttribute(key);});
+ document.querySelectorAll("[data-ar-placeholder][data-en-placeholder]").forEach(el=>el.placeholder=el.getAttribute(language==="ar"?"data-ar-placeholder":"data-en-placeholder"));
+ $("langBtn").textContent=language==="ar"?"EN":"عربي";
+}
+$("langBtn").addEventListener("click",()=>{language=language==="ar"?"en":"ar";applyLanguage();loadNews();});
+function safeLink(value){try{const u=new URL(value);return u.protocol==="https:"?u.href:"";}catch{return "";}}
+function renderTracks(items){
+ const root=$("results");root.replaceChildren();
+ if(!items.length){const p=document.createElement("p");p.textContent=language==="ar"?"لم نعثر على نتائج مطابقة. جرّب كتابة الاسم بطريقة أخرى.":"No matching tracks found. Try another search.";root.append(p);return;}
+ items.forEach(t=>{
+  const card=document.createElement("article");card.className="track";
+  const img=document.createElement("img");img.loading="lazy";img.alt=t.title||"Album cover";img.src=safeLink(t.cover)||"/mymusic/icon.svg";
+  const body=document.createElement("div");body.className="track-body";
+  const h=document.createElement("h3");h.textContent=t.title||"Unknown track";
+  const p=document.createElement("p");p.textContent=[t.artist,t.album].filter(Boolean).join(" · ");
+  const actions=document.createElement("div");actions.className="track-actions";
+  if(safeLink(t.preview)){const play=document.createElement("button");play.className="play";play.type="button";play.textContent=language==="ar"?"▶ تشغيل المعاينة":"▶ Play preview";play.addEventListener("click",()=>{const a=$("audioPlayer");a.src=t.preview;a.play().catch(()=>status(language==="ar"?"اضغط تشغيل في المشغل للسماح بالصوت.":"Tap play in the player to start audio."));$("playerTitle").textContent=t.title+" — "+t.artist;});actions.append(play);}
+  if(safeLink(t.officialUrl)){const link=document.createElement("a");link.href=t.officialUrl;link.target="_blank";link.rel="noopener noreferrer";link.textContent=language==="ar"?"المصدر الرسمي ↗":"Official source ↗";actions.append(link);}
+  const video=document.createElement("a");video.href="https://www.youtube.com/results?search_query="+encodeURIComponent((t.title||"")+" "+(t.artist||"")+" official music video");video.target="_blank";video.rel="noopener noreferrer";video.textContent=language==="ar"?"ابحث عن الفيديو ↗":"Find video ↗";actions.append(video);
+  body.append(h,p,actions);card.append(img,body);root.append(card);
+ });
+}
+async function searchSongs(q){
+ const lyricLink=$("lyricsSearch");if(lyricLink)lyricLink.href="https://www.google.com/search?q="+encodeURIComponent(q+" lyrics");
+ status(language==="ar"?"جارٍ البحث في فهرس الموسيقى…":"Searching the music index…");
+ try{const r=await fetch("/api/song-search?q="+encodeURIComponent(q),{cache:"no-store"}),d=await r.json();if(!r.ok)throw new Error(d.error||"Search unavailable");renderTracks(d.items||[]);status((d.count||0)+(language==="ar"?" نتيجة من فهرس الموسيقى.":" results from the music index."),true);}
+ catch(e){status(e.message||"Search unavailable");}
+}
+$("searchForm").addEventListener("submit",e=>{e.preventDefault();const q=$("query").value.trim();if(q.length>=2)searchSongs(q);});
+async function recognize(blob,name){
+ status(language==="ar"?"جارٍ تحليل المقطع الصوتي…":"Analyzing audio sample…");
+ const f=new FormData();f.append("audio",blob,name||"song-sample.webm");
+ try{const r=await fetch("/api/song-recognize",{method:"POST",body:f}),d=await r.json();if(!r.ok)throw new Error(d.error||"Recognition unavailable");
+  if(!d.matched){status(d.message||"لم نعثر على تطابق.");return;}
+  const s=d.song||{};renderTracks([{title:s.title,artist:s.artist,album:s.album,officialUrl:s.officialUrl,cover:"/mymusic/icon.svg"}]);
+  status((language==="ar"?"تم التعرف على: ":"Recognized: ")+[s.title,s.artist].filter(Boolean).join(" — "),true);
+ }catch(e){status(e.message||"Recognition unavailable");}
+}
+$("audioFile").addEventListener("change",e=>{const file=e.target.files&&e.target.files[0];if(file)recognize(file,file.name);});
+$("micBtn").addEventListener("click",async()=>{
+ if(recorder&&recorder.state==="recording"){recorder.stop();return;}
+ if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia||!window.MediaRecorder){status(language==="ar"?"المتصفح لا يدعم التسجيل الصوتي. استخدم اختيار ملف صوتي.":"This browser does not support recording. Choose an audio file instead.");return;}
+ try{
+  status(language==="ar"?"اطلب إذن الميكروفون من المتصفح…":"Allow microphone access in your browser…");
+  stream=await navigator.mediaDevices.getUserMedia({audio:true});
+  const chunks=[];recorder=new MediaRecorder(stream);recorder.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data);};
+  recorder.onstop=()=>{clearTimeout(recordTimer);stream.getTracks().forEach(t=>t.stop());stream=null;const blob=new Blob(chunks,{type:recorder.mimeType||"audio/webm"});$("micBtn").textContent=language==="ar"?"ابدأ الاستماع":"Start listening";if(blob.size)recognize(blob,"mymusic-mic.webm");};
+  recorder.start();$("micBtn").textContent=language==="ar"?"إيقاف التسجيل":"Stop recording";status(language==="ar"?"يتم التسجيل الآن لمدة تصل إلى 10 ثوانٍ…":"Recording for up to 10 seconds…");
+  recordTimer=setTimeout(()=>{if(recorder&&recorder.state==="recording")recorder.stop();},10000);
+ }catch(e){status(language==="ar"?"لم يتم منح إذن الميكروفون. يمكنك اختيار ملف صوتي بدلًا من ذلك.":"Microphone permission was not granted. You can choose an audio file instead.");}
+});
+let subtitleCues=[],translatedCues=[],youtubeApiReady=false,youtubePlayer=null,youtubeTimer=null,activeVideoUrl="",lastSubtitleFile="";
+function parseCaptions(text){const s=text.replace(/^\uFEFF/,"").replace(/\r/g,"").trim();if(!s)return[];const blocks=s.replace(/^WEBVTT[^\n]*\n/i,"").split(/\n\s*\n/);const out=[];for(const block of blocks){const lines=block.split("\n").filter(Boolean);const ti=lines.findIndex(x=>x.includes("-->"));if(ti<0)continue;const m=lines[ti].match(/(\d{1,2}):(\d{2}):(\d{2})[,.](\d{1,3})\s*-->\s*(\d{1,2}):(\d{2}):(\d{2})[,.](\d{1,3})/);const short=lines[ti].match(/(\d{2}):(\d{2})[,.](\d{1,3})\s*-->\s*(\d{2}):(\d{2})[,.](\d{1,3})/);let start,end;if(m){start=+m[1]*3600+ +m[2]*60+ +m[3]+ +(m[4].padEnd(3,"0"))/1000;end=+m[5]*3600+ +m[6]*60+ +m[7]+ +(m[8].padEnd(3,"0"))/1000;}else if(short){start=+short[1]*60+ +short[2]+ +(short[3].padEnd(3,"0"))/1000;end=+short[4]*60+ +short[5]+ +(short[6].padEnd(3,"0"))/1000;}else continue;const cueText=lines.slice(ti+1).join(" ").replace(/<[^>]*>/g,"").trim();if(cueText&&end>start)out.push({start,end,text:cueText});}return out.slice(0,100);}
+function setCaptionStatus(s){$("captionStatus").textContent=s;}
+function currentCues(){return translatedCues.length?translatedCues:subtitleCues;}
+function updateCaption(t){const cue=currentCues().find(x=>t>=x.start&&t<=x.end);$("captionOverlay").textContent=cue?cue.text:"";}
+$("captionFile").addEventListener("change",async e=>{const f=e.target.files?.[0];if(!f)return;if(f.size>1024*1024){setCaptionStatus("ملف الترجمة أكبر من 1 ميجابايت.");return;}lastSubtitleFile=f.name;subtitleCues=parseCaptions(await f.text());translatedCues=[];$("downloadVtt").disabled=true;setCaptionStatus(subtitleCues.length?"تم تحميل "+subtitleCues.length+" سطر ترجمة. اضغط تشغيل الفيديو لمزامنتها.":"تعذر قراءة الملف. تأكد أنه SRT أو VTT بتوقيت صحيح.");});
+$("translateCaptions").addEventListener("click",async()=>{if(!subtitleCues.length){setCaptionStatus("حمّل ملف SRT أو VTT أولًا.");return;}setCaptionStatus("جارٍ ترجمة سطور الترجمة…");try{const r=await fetch("/api/translate-captions",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({cues:subtitleCues,target:$("captionTarget").value})});const d=await r.json();if(!r.ok)throw new Error(d.error||"تعذرت الترجمة");translatedCues=subtitleCues.map((x,i)=>({...x,text:d.translations[i]}));$("downloadVtt").disabled=false;setCaptionStatus("اكتملت ترجمة "+translatedCues.length+" سطرًا. ستظهر داخل الفيديو متزامنة مع التوقيت.");}catch(e){setCaptionStatus(e.message);}});
+function fmtVtt(t){const ms=Math.round((t%1)*1000),whole=Math.floor(t),h=Math.floor(whole/3600),m=Math.floor(whole%3600/60),s=whole%60;return String(h).padStart(2,"0")+":"+String(m).padStart(2,"0")+":"+String(s).padStart(2,"0")+"."+String(ms).padStart(3,"0");}
+$("downloadVtt").addEventListener("click",()=>{const cues=currentCues();if(!cues.length)return;const body="WEBVTT\n\n"+cues.map((x,i)=>(i+1)+"\n"+fmtVtt(x.start)+" --> "+fmtVtt(x.end)+"\n"+x.text).join("\n\n");const url=URL.createObjectURL(new Blob([body],{type:"text/vtt"}));const a=document.createElement("a");a.href=url;a.download="mymusic-subtitles.vtt";a.click();URL.revokeObjectURL(url);});
+$("localVideo").addEventListener("change",e=>{const f=e.target.files?.[0];if(!f)return;if(activeVideoUrl)URL.revokeObjectURL(activeVideoUrl);activeVideoUrl=URL.createObjectURL(f);const v=$("localPlayer");v.src=activeVideoUrl;v.hidden=false;$("youtubePlayer").replaceChildren();$("videoEmpty").hidden=true;if(youtubeTimer)clearInterval(youtubeTimer);v.ontimeupdate=()=>updateCaption(v.currentTime);setCaptionStatus("الفيديو جاهز. شغّله وستظهر الترجمة في أسفل الصورة.");});
+function youtubeId(url){try{const u=new URL(url);if(u.hostname==="youtu.be")return u.pathname.slice(1).split("/")[0];if(u.hostname.endsWith("youtube.com"))return u.searchParams.get("v")||u.pathname.split("/").filter(Boolean).pop();}catch{}return"";}
+function startYoutube(){if(youtubeApiReady){createYoutube();return;}if(!document.getElementById("yt-api")){const s=document.createElement("script");s.id="yt-api";s.src="https://www.youtube.com/iframe_api";document.head.append(s);}window.onYouTubeIframeAPIReady=()=>{youtubeApiReady=true;createYoutube();};}
+function createYoutube(){const id=youtubeId($("ytUrl").value.trim());if(!/^[A-Za-z0-9_-]{11}$/.test(id)){setCaptionStatus("رابط YouTube غير صحيح.");return;}$("localPlayer").pause();$("localPlayer").hidden=true;$("videoEmpty").hidden=true;if(youtubePlayer&&youtubePlayer.destroy)youtubePlayer.destroy();youtubePlayer=new YT.Player("youtubePlayer",{videoId:id,width:"100%",height:"100%",playerVars:{playsinline:1,rel:0,origin:location.origin},events:{onReady:()=>{if(youtubeTimer)clearInterval(youtubeTimer);youtubeTimer=setInterval(()=>{try{if(youtubePlayer&&youtubePlayer.getCurrentTime)updateCaption(youtubePlayer.getCurrentTime());}catch{}},180);setCaptionStatus("تم تحميل الفيديو. الترجمة ستظهر فوق الصورة حسب التوقيت.");}}});}
+$("loadYt").addEventListener("click",()=>{if(!youtubeId($("ytUrl").value.trim())){setCaptionStatus("ضع رابط فيديو YouTube صحيحًا.");return;}startYoutube();});
+$("shareWatch").addEventListener("click",async()=>{const url=location.href.split("#")[0];const text="شاهد وترجم مع MyMusic";try{if(navigator.share)await navigator.share({title:"MyMusic — مشاهدة وترجمة",text,url});else if(navigator.clipboard){await navigator.clipboard.writeText(url);setCaptionStatus("تم نسخ رابط MyMusic للمشاركة.");}else setCaptionStatus("انسخ رابط الصفحة للمشاركة.");}catch{}});
+const videoParam=new URLSearchParams(location.search).get("video");if(videoParam&&/^[A-Za-z0-9_-]{11}$/.test(videoParam)){$("ytUrl").value="https://www.youtube.com/watch?v="+videoParam;startYoutube();}
+async function loadNews(){
+ const root=$("newsGrid");root.innerHTML="<div class='news'>"+(language==="ar"?"جارٍ تحميل الأخبار…":"Loading headlines…")+"</div>";
+ try{const r=await fetch("/api/music-news?lang="+language,{cache:"no-store"}),d=await r.json();root.replaceChildren();
+  (d.items||[]).forEach(item=>{const a=document.createElement("a");a.className="news";a.href=safeLink(item.link)||"#";a.target="_blank";a.rel="noopener noreferrer";const b=document.createElement("strong");b.textContent=item.title;const s=document.createElement("small");s.textContent=[item.source,item.date].filter(Boolean).join(" · ");a.append(b,s);root.append(a);});
+  if(!root.children.length){const p=document.createElement("div");p.className="news";p.textContent=language==="ar"?"الأخبار غير متاحة مؤقتًا.":"News are temporarily unavailable.";root.append(p);}
+ }catch{root.textContent=language==="ar"?"تعذر تحميل الأخبار الآن.":"Unable to load news right now.";}
+}
+$("newsRefresh").addEventListener("click",loadNews);
+$("aiAsk").addEventListener("click",async()=>{
+ const prompt=$("aiPrompt").value.trim();if(!prompt)return;
+ $("aiAnswer").textContent=language==="ar"?"جارٍ التفكير…":"Thinking…";
+ try{const r=await fetch("/api/mymusic-assistant",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({prompt})}),d=await r.json();if(!r.ok)throw new Error(d.error||"Assistant unavailable");$("aiAnswer").textContent=d.answer||"";}
+ catch(e){$("aiAnswer").textContent=e.message;}
+});
+$("loginBtn").addEventListener("click",()=>{$("loginModal").classList.add("open");});
+$("closeLogin").addEventListener("click",()=>{$("loginModal").classList.remove("open");});
+$("loginModal").addEventListener("click",e=>{if(e.target===$("loginModal"))$("loginModal").classList.remove("open");});
+async function loadSession(){
+ try{const r=await fetch("/api/mymusic-auth?action=me",{cache:"no-store",credentials:"same-origin"}),d=await r.json();if(d.authenticated&&d.user){$("loginBtn").textContent=(language==="ar"?"مرحبًا، ":"Hi, ")+(d.user.name||d.user.username);$("loginBtn").onclick=async()=>{if(confirm(language==="ar"?"هل تريد تسجيل الخروج؟":"Sign out?")){await fetch("/api/mymusic-auth?action=logout",{method:"POST",credentials:"same-origin"});location.reload();}};}}
+ catch{}
+ const params=new URLSearchParams(location.search);
+ if(params.get("login")==="success")status(language==="ar"?"تم تسجيل الدخول بنجاح.":"Signed in successfully.",true);
+ if(params.has("login_error"))status(language==="ar"?"تعذر تسجيل الدخول. تحقق من إعدادات حساب الدخول في الخادم.":"Sign-in failed. Check the server sign-in configuration.");
+ if(params.has("login")||params.has("login_error")){params.delete("login");params.delete("login_error");history.replaceState({}, "", location.pathname+(params.toString()?"?"+params:""));}
+}
+loadNews();loadSession();
+if("serviceWorker" in navigator)navigator.serviceWorker.register("/mymusic/sw.js").catch(()=>{});
+})();
+</script>
+</body></html>
