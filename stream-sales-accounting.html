@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080b12"><title>الحسابات والمؤشرات | STREAM SALES</title>
+<style>
+:root{color-scheme:dark;--bg:#07090f;--panel:#111827;--line:#343044;--text:#f4edf1;--muted:#b7aab2;--red:#8f2945;--ok:#76c7a1;--warn:#f0c27b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.75 Tahoma,Arial,sans-serif}header,main{width:min(1180px,95%);margin:auto}header{padding:16px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}a{color:#f1b7c6}.panel{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:16px;margin:14px 0}.muted{color:var(--muted);font-size:13px}.warn{padding:11px;border-radius:10px;background:#2b2115;color:var(--warn)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}.metric{border:1px solid var(--line);background:#171b29;border-radius:12px;padding:13px}.metric small{display:block;color:var(--muted)}.metric strong{font-size:22px;display:block;margin-top:5px}.field label{display:block;font-size:13px;color:#d8cbd1;margin:5px 0}.field input,.field select{width:100%;padding:10px;border:1px solid #51404b;border-radius:9px;background:#0b101b;color:var(--text);font:inherit}.btn{border:1px solid #a34a65;background:var(--red);color:white;padding:9px 14px;border-radius:9px;cursor:pointer;font:inherit}.btn.secondary{background:#222635;border-color:#454153}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.result{font-size:24px;font-weight:700;color:var(--ok);margin:8px 0}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:550px}th,td{padding:9px;border-bottom:1px solid var(--line);text-align:right}th{color:#f1bdca}.hidden{display:none!important}
+</style></head>
+<body>
+<header><div><strong>STREAM SALES · الحسابات والمؤشرات</strong><div class="muted">آلة حاسبة مالية وقراءة مؤشرات العمليات</div></div><nav><a href="/stream-sales-pos.html">الفواتير ونقطة البيع</a> · <a href="/">الرئيسية</a></nav></header>
+<main>
+<section class="panel"><h1>لوحة الحسابات</h1><p class="muted">المؤشرات أدناه تُقرأ من فواتير STREAM SALES المحفوظة محليًا في هذا المتصفح فقط. لا تمثل دفترًا محاسبيًا رسميًا ولا بيانات متزامنة بين الأجهزة.</p><div class="warn">تنبيه محاسبي: فرق المبيعات والمشتريات ليس صافي ربح. حساب الربح يتطلب تكلفة البضاعة المباعة والمصروفات والمخزون والمرتجعات والضرائب المؤكدة.</div></section>
+<section class="panel"><div class="grid"><div class="field"><label for="period">الفترة</label><select id="period"><option value="all">كل السجل المحلي</option><option value="today">اليوم</option><option value="month">هذا الشهر</option><option value="year">هذه السنة</option></select></div><div class="field"><label for="search">بحث باسم العميل أو رقم المستند</label><input id="search" placeholder="بحث"></div></div><div class="grid" style="margin-top:14px">
+<div class="metric"><small>إجمالي مستندات البيع المحفوظة</small><strong id="sales">—</strong></div>
+<div class="metric"><small>إجمالي مستندات الشراء المحفوظة</small><strong id="purchases">—</strong></div>
+<div class="metric"><small>عدد المستندات</small><strong id="count">—</strong></div>
+<div class="metric"><small>متوسط قيمة مستند البيع</small><strong id="average">—</strong></div>
+<div class="metric"><small>فرق البيع والشراء (ليس صافي ربح)</small><strong id="difference">—</strong></div>
+<div class="metric"><small>أحدث عملية محفوظة</small><strong id="latest" style="font-size:14px">—</strong></div>
+</div><div class="actions"><button class="btn secondary" id="refresh" type="button">تحديث المؤشرات</button><button class="btn secondary" id="export" type="button">تصدير CSV</button></div><p id="status" class="muted" role="status"></p></section>
+<section class="panel"><h2>تفاصيل العمليات المحفوظة</h2><div class="tablewrap"><table><thead><tr><th>التاريخ</th><th>رقم المستند</th><th>النوع</th><th>العميل / المورد</th><th>الإجمالي</th><th>الحالة</th></tr></thead><tbody id="rows"></tbody></table></div></section>
+<section class="panel"><h2>الآلة الحاسبة المالية الفورية</h2><p class="muted">تُحدّث النتيجة تلقائيًا بمجرد تغيير أي رقم أو اختيار العملية، دون الحاجة إلى الضغط على زر احسب.</p><div class="grid">
+<div class="field"><label for="a">الرقم الأول</label><input id="a" type="number" step="0.01" inputmode="decimal" value="0"></div>
+<div class="field"><label for="op">العملية</label><select id="op"><option value="add">جمع (+)</option><option value="sub">طرح (−)</option><option value="mul">ضرب (×)</option><option value="div">قسمة (÷)</option></select></div>
+<div class="field"><label for="b">الرقم الثاني</label><input id="b" type="number" step="0.01" inputmode="decimal" value="0"></div>
+</div><div class="result" id="calc-result" aria-live="polite">0.00 ج.م</div><div class="actions"><button class="btn" id="calculate" type="button">احسب</button><button class="btn secondary" id="clear" type="button">مسح</button></div></section>
+<section class="panel"><h2>حساب الخصم والضريبة والتقسيط والهامش</h2><div class="grid">
+<div class="field"><label for="base">السعر قبل التعديلات (ج.م)</label><input id="base" type="number" min="0" step=".01" value="1000"></div>
+<div class="field"><label for="discount">الخصم (%)</label><input id="discount" type="number" min="0" max="100" step=".01" value="0"></div>
+<div class="field"><label for="tax">الضريبة (%) — أدخل النسبة الصحيحة لحالتك</label><input id="tax" type="number" min="0" max="100" step=".01" value="0"></div>
+<div class="field"><label for="installments">عدد الأقساط</label><input id="installments" type="number" min="1" max="120" step="1" value="1"></div>
+<div class="field"><label for="cost">تكلفة الوحدة (ج.م) لحساب الهامش التقديري</label><input id="cost" type="number" min="0" step=".01" value="0"></div>
+</div><div class="grid" style="margin-top:12px">
+<div class="metric"><small>قيمة الخصم</small><strong id="discount-value">0.00</strong></div>
+<div class="metric"><small>بعد الخصم</small><strong id="after-discount">0.00</strong></div>
+<div class="metric"><small>قيمة الضريبة</small><strong id="tax-value">0.00</strong></div>
+<div class="metric"><small>الإجمالي</small><strong id="grand-total">0.00</strong></div>
+<div class="metric"><small>القسط الواحد (دون فوائد أو رسوم)</small><strong id="installment-value">0.00</strong></div>
+<div class="metric"><small>هامش الربح النظري</small><strong id="margin-value">غير متاح</strong></div>
+</div><p class="muted">الهامش النظري يستخدم تكلفة الوحدة التي أدخلتها يدويًا، ولا يمثل ربحًا محققًا. لا يحسب فوائد أو رسوم تمويل أو التزامات ضريبية.</p><div class="actions"><button class="btn" id="recalc" type="button">تحديث الحساب</button></div></section>
+</main>
+<script>
+(function(){
+'use strict';
+const DB='streamSalesPosLocalV1', STORE='invoices', $=id=>document.getElementById(id);
+let current=[];
+const money=n=>(Number(n)||0).toLocaleString('ar-EG',{minimumFractionDigits:2,maximumFractionDigits:2})+' ج.م';
+function readAll(){return new Promise((resolve,reject)=>{if(!('indexedDB' in window)){reject(new Error('المتصفح لا يدعم التخزين المحلي'));return;}const req=indexedDB.open(DB,2);req.onsuccess=()=>{const db=req.result;if(!db.objectStoreNames.contains(STORE)){resolve([]);db.close();return;}const r=db.transaction(STORE,'readonly').objectStore(STORE).getAll();r.onsuccess=()=>{resolve(r.result||[]);db.close();};r.onerror=()=>{reject(r.error);db.close();};};req.onerror=()=>reject(req.error);});}
+function inPeriod(date,period){const d=new Date(date),n=new Date();if(!Number.isFinite(d.getTime()))return false;if(period==='today')return d.toDateString()===n.toDateString();if(period==='month')return d.getFullYear()===n.getFullYear()&&d.getMonth()===n.getMonth();if(period==='year')return d.getFullYear()===n.getFullYear();return true;}
+function render(){const period=$('period').value,q=$('search').value.trim().toLowerCase();const docs=current.filter(d=>inPeriod(d.createdAt,period)&&(!q||String(d.id+' '+(d.party||'')).toLowerCase().includes(q)));const sales=docs.filter(d=>d.kind==='sale'),purchases=docs.filter(d=>d.kind==='purchase');const sum=xs=>xs.reduce((n,d)=>n+(Number(d.total)||0),0);const sv=sum(sales),pv=sum(purchases);$('sales').textContent=money(sv);$('purchases').textContent=money(pv);$('count').textContent=String(docs.length);$('average').textContent=money(sales.length?sv/sales.length:0);$('difference').textContent=money(sv-pv);const latest=docs.slice().sort((a,b)=>new Date(b.createdAt)-new Date(a.createdAt))[0];$('latest').textContent=latest?new Date(latest.createdAt).toLocaleString('ar-EG'):'لا توجد';const body=$('rows');body.replaceChildren();docs.sort((a,b)=>new Date(b.createdAt)-new Date(a.createdAt)).forEach(d=>{const tr=document.createElement('tr');[new Date(d.createdAt).toLocaleString('ar-EG'),d.id,d.kind==='sale'?'بيع':'شراء',d.party||'—',money(d.total),d.status==='draft'?'مسودة محلية':'غير محدد'].forEach(v=>{const td=document.createElement('td');td.textContent=v;tr.append(td);});body.append(tr);});$('status').textContent='تمت قراءة '+docs.length+' مستند محلي. لا توجد مزامنة سحابية في هذه النسخة.';return docs;}
+function calcBasic(){const av=$('a').value.trim(),bv=$('b').value.trim(),op=$('op').value;if(av===''||bv===''){$('calc-result').textContent='أدخل الرقمين لعرض النتيجة تلقائيًا';return;}const a=Number(av),b=Number(bv);if(!Number.isFinite(a)||!Number.isFinite(b)){$('calc-result').textContent='أدخل أرقامًا صحيحة';return;}if(op==='div'&&b===0){$('calc-result').textContent='لا يمكن القسمة على صفر';return;}const v=op==='add'?a+b:op==='sub'?a-b:op==='mul'?a*b:a/b;$('calc-result').textContent=Number.isFinite(v)?money(v):'النتيجة خارج النطاق الحسابي';}
+function calcAdvanced(){const base=Math.max(0,Number($('base').value)||0),dp=Math.min(100,Math.max(0,Number($('discount').value)||0)),tp=Math.min(100,Math.max(0,Number($('tax').value)||0)),n=Math.max(1,Math.min(120,Math.floor(Number($('installments').value)||1))),cost=Math.max(0,Number($('cost').value)||0);const discount=base*dp/100,net=base-discount,tax=net*tp/100,total=net+tax,margin=net>0?((net-cost)/net)*100:null;$('discount-value').textContent=money(discount);$('after-discount').textContent=money(net);$('tax-value').textContent=money(tax);$('grand-total').textContent=money(total);$('installment-value').textContent=money(total/n);$('margin-value').textContent=margin===null?'غير متاح':margin.toFixed(2)+'%';}
+function exportCsv(){const docs=render();const rows=[['date','document_id','type','party','total_EGP','status'],...docs.map(d=>[d.createdAt,d.id,d.kind,d.party||'',Number(d.total)||0,d.status||'draft'])];const csv='\uFEFF'+rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\r\n');const blob=new Blob([csv],{type:'text/csv;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='stream-sales-local-report.csv';a.click();URL.revokeObjectURL(url);}
+async function refresh(){try{current=await readAll();render();}catch(e){$('status').textContent='تعذر قراءة السجل المحلي: '+e.message;}}
+$('period').onchange=render;$('search').oninput=render;$('refresh').onclick=refresh;$('export').onclick=exportCsv;$('calculate').onclick=calcBasic;['a','b'].forEach(id=>$(id).addEventListener('input',calcBasic));$('op').addEventListener('change',calcBasic);['a','b'].forEach(id=>$(id).addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();calcBasic();}}));$('clear').onclick=()=>{$('a').value='';$('b').value='';$('op').value='add';$('calc-result').textContent='أدخل الرقمين لعرض النتيجة تلقائيًا';$('a').focus();};$('recalc').onclick=calcAdvanced;['base','discount','tax','installments','cost'].forEach(id=>$(id).addEventListener('input',calcAdvanced));refresh();calcAdvanced();
+})();
+</script>
+</body></html>
