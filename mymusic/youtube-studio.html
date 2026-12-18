@@ -83,7 +83,7 @@ input,select,textarea{width:100%;border:1px solid var(--line);border-radius:10px
   let mode = "", selectedChannel = null, nextPageToken = "", selectedVideo = null, currentPublicPlaylist = "";
   function setStatus(id, message, kind = "") { const el = $(id); el.textContent = message || ""; el.className = "status " + kind; }
   function el(tag, cls, text) { const node = document.createElement(tag); if (cls) node.className = cls; if (text !== undefined) node.textContent = text; return node; }
-  function safeImage(src, alt) { const img = document.createElement("img"); img.loading = "lazy"; img.decoding = "async"; img.alt = alt || ""; if (src && /^https:\/\/(yt3\.ggpht\.com|i\.ytimg\.com)\//.test(src)) img.src = src; return img; }
+  function safeImage(src, alt) { const img = document.createElement("img"); img.loading = "lazy"; img.decoding = "async"; img.alt = alt || ""; if (src && /^https:\/\/(yt3\.ggpht\.com|yt3\.googleusercontent\.com|i\.ytimg\.com)\//.test(src)) img.src = src; return img; }
   function channelCard(channel, target, own = false) {
     const card = el("article", "channel");
     card.append(safeImage(channel.thumbnail, channel.title));
@@ -177,7 +177,7 @@ input,select,textarea{width:100%;border:1px solid var(--line);border-radius:10px
         ? await api("library", { channelId: selectedChannel.channelId, pageToken: nextPageToken })
         : currentPublicPlaylist
           ? await api("public-playlist", { playlistId: currentPublicPlaylist, pageToken: nextPageToken })
-          : await api("public-channel", { channelId: selectedChannel.channelId });
+          : await api("public-channel", { channelId: selectedChannel.channelId, pageToken: nextPageToken });
       const library = data.library || data;
       renderVideos(library.items || [], true);
       nextPageToken = library.nextPageToken || "";
