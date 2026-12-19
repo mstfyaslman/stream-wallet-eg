@@ -1,13 +1,21 @@
 {
-  "name": "MyMusic — اكتشف الموسيقى",
-  "short_name": "MyMusic",
-  "description": "اكتشف الأغاني وابحث عنها واستمع إلى معاينات رسمية.",
-  "start_url": "/mymusic/",
-  "scope": "/mymusic/",
+  "name": "MyMusic AI — استمع واكتشف وشاهد",
+  "short_name": "MyMusic AI",
+  "description": "MyMusic AI: اكتشاف الموسيقى والفنانين، استماع المعاينات الرسمية، مشاهدة الفيديوهات والترجمة وأدوات المبدعين.",
+  "start_url": "https://streamwallet-eg.com/mymusic/",
+  "scope": "https://streamwallet-eg.com/mymusic/",
   "display": "standalone",
   "background_color": "#f5f0e8",
   "theme_color": "#151a35",
   "lang": "ar",
   "dir": "rtl",
-  "icons": [{"src": "/mymusic/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable"}]
+  "icons": [
+    {
+      "src": "/mymusic/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "id": "https://streamwallet-eg.com/mymusic/"
 }
