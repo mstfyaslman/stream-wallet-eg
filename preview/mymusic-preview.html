@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080a10">
+<title>MyMusic AI — Global Music Magazine</title>
+<style>
+:root{--bg:#080a10;--panel:#111723;--panel2:#171f2d;--line:#293447;--red:#d43b55;--red2:#8f2338;--ink:#f5f6fa;--muted:#a9b2c2;--soft:#d8deea}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% -10%,#30101d 0,transparent 36%),var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif}button,input,select{font:inherit}button{cursor:pointer}.shell{max-width:1180px;margin:auto;padding:0 18px 55px}.top{position:sticky;top:0;z-index:5;background:#090b12ed;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}.topin{max-width:1180px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:13px 18px}.logo{font-weight:950;font-size:26px;letter-spacing:-1px}.logo span{color:var(--red)}.top-actions{display:flex;gap:8px;align-items:center}.btn{border:1px solid var(--line);background:var(--panel2);color:var(--ink);border-radius:12px;padding:10px 14px;font-weight:750}.btn.hot{background:linear-gradient(135deg,var(--red),var(--red2));border-color:transparent}.btn.ghost{background:transparent}.hero{padding:34px 0 20px;display:grid;grid-template-columns:1.1fr .9fr;gap:20px;align-items:center}.eyebrow{color:#ff9aac;font-size:12px;font-weight:800;letter-spacing:1px}.hero h1{font-size:clamp(34px,6vw,66px);line-height:1.12;margin:12px 0}.hero h1 em{font-style:normal;color:#f06a80}.hero p{color:var(--muted);line-height:2;max-width:620px}.hero-art{min-height:260px;border:1px solid #583044;border-radius:25px;padding:18px;display:flex;align-items:end;overflow:hidden;background:linear-gradient(145deg,#32101f,#151b2b 58%,#090c13);position:relative}.hero-art:before{content:"♫";position:absolute;font-size:240px;line-height:1;color:#d94b6722;top:-22px;left:25px;transform:rotate(-12deg)}.hero-art div{position:relative}.hero-art strong{font-size:28px;display:block}.hero-art small{color:#c6aeb9}.quick{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 20px}.pill{border:1px solid var(--line);border-radius:999px;padding:8px 13px;color:var(--soft);background:#111723}.pill.active{background:#3a1725;border-color:#9e3049;color:white}.section{margin:25px 0}.section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin-bottom:13px}.section h2{font-size:23px;margin:0}.section-head p{margin:4px 0 0;color:var(--muted);font-size:13px}.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}.card{background:linear-gradient(160deg,#151d2a,#0d121b);border:1px solid var(--line);border-radius:17px;padding:12px;min-width:0}.cover{aspect-ratio:1.2;border-radius:12px;display:grid;place-items:center;font-size:48px;background:linear-gradient(135deg,#4b1b32,#17243a);margin-bottom:11px;position:relative;overflow:hidden}.cover:after{content:"";position:absolute;width:130px;height:130px;border:1px solid #ffffff20;border-radius:50%;right:-25px;top:-25px;box-shadow:0 0 0 18px #ffffff08,0 0 0 36px #ffffff05}.card h3{font-size:15px;margin:0 0 4px}.card p{color:var(--muted);font-size:12px;line-height:1.7;margin:0}.card .btn{margin-top:10px;width:100%;padding:8px}.wide{display:grid;grid-template-columns:1.2fr .8fr;gap:14px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:17px}.list{display:grid;gap:9px}.listitem{display:flex;align-items:center;gap:11px;padding:9px;background:#0c121c;border:1px solid #202b3a;border-radius:12px}.thumb{width:48px;height:48px;flex:none;border-radius:10px;display:grid;place-items:center;background:linear-gradient(135deg,#69233b,#1b2a42);font-size:21px}.listitem div:nth-child(2){flex:1;min-width:0}.listitem strong{font-size:13px;display:block}.listitem small{color:var(--muted)}.tag{font-size:10px;border:1px solid #704052;border-radius:20px;padding:3px 7px;color:#ffc0cc}.playerbar{position:sticky;bottom:10px;z-index:4;margin:22px 0 0;background:#151b27f2;border:1px solid #624050;box-shadow:0 12px 40px #0009;border-radius:17px;padding:12px;display:flex;align-items:center;gap:12px}.playerbar .thumb{width:44px;height:44px}.playerbar .meta{flex:1;min-width:0}.playerbar strong{display:block;font-size:13px}.playerbar small{color:var(--muted)}.play{border:0;background:var(--red);color:white;width:42px;height:42px;border-radius:50%;font-size:18px}.newsgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.news{padding:15px;border-radius:15px;background:linear-gradient(135deg,#171d2b,#10141e);border:1px solid var(--line)}.news small{color:#f18a9c}.news h3{margin:7px 0;font-size:16px}.news p{color:var(--muted);font-size:13px;line-height:1.8;margin:0}.studio{display:grid;grid-template-columns:1fr 1fr;gap:12px}.drop{border:1px dashed #875064;background:#170f19;border-radius:15px;padding:18px;text-align:center}.drop input{max-width:100%;margin-top:12px}.notice{font-size:12px;color:var(--muted);line-height:1.8;margin-top:12px}.subtitle{margin-top:12px;padding:14px 12px;border:1px solid #293447;border-radius:14px;background:linear-gradient(180deg,#0c121c,#090e16);text-align:center;min-height:54px}.subtitle-pair{display:grid;gap:4px;padding:9px 4px;border-bottom:1px solid #ffffff12}.subtitle-pair:last-child{border-bottom:0}.subtitle-original{font-size:clamp(14px,2.3vw,17px);font-weight:500;line-height:1.65;color:#f4f5f8;direction:auto;unicode-bidi:plaintext}.subtitle-translation{font-size:clamp(13px,2.1vw,15px);font-weight:300;line-height:1.8;color:#d8deea;direction:rtl;unicode-bidi:plaintext}.subtitle-empty{font-size:13px;font-weight:300;line-height:1.8;color:#a9b2c2}.track-credits{margin-top:12px;padding:12px 14px;border:1px solid #293447;border-radius:13px;background:#0b111a;color:#c7cfdb;font-size:11px;line-height:1.9}.track-credits h4{margin:0 0 7px;color:#f2a0af;font-size:12px}.track-credits .credit-row{display:flex;gap:7px;flex-wrap:wrap;border-bottom:1px solid #202a38;padding:3px 0}.track-credits .credit-row:last-child{border:0}.track-credits b{color:#e8ebf1;font-weight:650}.track-credits a{color:#f08da0;text-decoration:underline}.field{width:100%;background:#090e17;border:1px solid #344155;color:white;border-radius:11px;padding:12px;margin:6px 0}.modal{position:fixed;inset:0;background:#000b;z-index:10;display:none;place-items:center;padding:18px}.modal.open{display:grid}.modalbox{max-width:440px;width:100%;background:#121925;border:1px solid #63384a;border-radius:20px;padding:22px}.modalbox h2{margin:0 0 7px}.modalbox p{color:var(--muted);font-size:13px;line-height:1.8}.social{display:grid;grid-template-columns:1fr 1fr;gap:8px}.social button{padding:11px}.footer{border-top:1px solid var(--line);padding-top:20px;color:#8490a2;text-align:center;font-size:12px;line-height:2}.hidden{display:none!important}.arabic{color:#ffb3c0}.wave-share{display:flex;align-items:center;justify-content:center;gap:5px;height:92px;border-radius:14px;background:linear-gradient(120deg,#21101c,#111c2d);border:1px solid #573044;overflow:hidden}.wave-share i{display:block;width:5px;height:18px;border-radius:8px;background:#f16b84;animation:mywave 850ms ease-in-out infinite alternate}.wave-share i:nth-child(3n){animation-delay:-.35s}.wave-share i:nth-child(2n){animation-delay:-.6s}.wave-share i:nth-child(4n){height:42px}@keyframes mywave{to{height:68px;opacity:.55;transform:scaleY(.65)}}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.field{width:100%;background:#090e17;border:1px solid #344155;color:white;border-radius:11px;padding:12px;margin:6px 0}
+@media(max-width:780px){.hero{grid-template-columns:1fr}.hero-art{min-height:180px}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.wide,.studio{grid-template-columns:1fr}.topin{padding:11px 14px}.logo{font-size:23px}.top-actions .ghost{display:none}}
+@media(max-width:390px){.cards{gap:8px}.card{padding:9px}.hero h1{font-size:34px}.btn{padding:9px 11px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="topin"><div class="logo">My<span>Music</span> ♫</div><div class="top-actions"><button class="btn ghost" onclick="document.getElementById('studio').scrollIntoView({behavior:'smooth'})">استوديو MyMusic</button><button class="btn hot" onclick="openLogin()">دخول / إنشاء حساب</button></div></div></header>
+<main class="shell">
+<section class="hero"><div><div class="eyebrow">مجلة الموسيقى العالمية · MYMUSIC AI</div><h1>العالم له <em>إيقاع.</em><br>اكتشفه بطريقتك.</h1><p>مجلة عالمية للموسيقى الدولية، حكايات الفنانين، الإصدارات الجديدة، الفيديو والترجمة، ومكتبتك الموسيقية الخاصة. لا يتضمن هذا الإصدار قسم الأغاني العربية.</p><div class="quick"><button class="pill active" onclick="filterRegion('all',this)">العالم كله</button><button class="pill" onclick="filterRegion('global',this)">عالمي</button><button class="pill" onclick="filterRegion('india',this)">هندي</button><button class="pill" onclick="filterRegion('kpop',this)">كوري</button></div><button class="btn hot" onclick="document.getElementById('discover').scrollIntoView({behavior:'smooth'})">ابدأ الاكتشاف ←</button></div><div class="hero-art"><div><strong>صوتك. عالمك. MyMusic.</strong><small>اكتشف • استمع • ترجم • شارك</small></div></div></section>
+<section class="section" id="discover"><div class="section-head"><div><h2>اختيارات MyMusic</h2><p>مساحات موسيقية متنوعة — نموذج بصري قابل للتجربة</p></div><span class="tag">اكتشاف</span></div><div class="cards" id="musicCards">
+
+<article class="card" data-region="global"><div class="cover">🌍</div><h3>Global Hits</h3><p>بوب وروك وإندي من مشاهد موسيقية عالمية.</p><button class="btn" onclick="demoPlay('Global Hits','مختارات عالمية')">استكشف المجموعة</button></article>
+<article class="card" data-region="india"><div class="cover">🎬</div><h3>سينما الهند</h3><p>موسيقى وأصوات من مدارس هندية متعددة.</p><button class="btn" onclick="demoPlay('سينما الهند','مختارات هندية')">استكشف المجموعة</button></article>
+<article class="card" data-region="kpop"><div class="cover">✨</div><h3>K‑Music</h3><p>الكورية والكيبوب وموجات آسيا الحديثة.</p><button class="btn" onclick="demoPlay('K‑Music','مختارات كورية')">استكشف المجموعة</button></article>
+</div></section>
+<section class="section"><div class="section-head"><div><h2>الفنان والفنانة</h2><p>ملفات تعريف، مسيرة فنية، ألبومات وأخبار بمصادرها.</p></div><span class="tag">دليل عالمي</span></div><div class="cards">
+
+<article class="card"><div class="cover">🎧</div><h3>الفنانين العالميين</h3><p>دليل حسب الحروف والدول والأنواع الموسيقية.</p><button class="btn" onclick="demoPlay('دليل الفنانين العالمي','قسم الفنانين')">فتح الدليل</button></article>
+<article class="card"><div class="cover">💿</div><h3>ألبومات وقوائم</h3><p>أغلفة جذابة وقوائم تحفظها في مكتبتك.</p><button class="btn" onclick="demoPlay('ألبومات وقوائم','مكتبة الموسيقى')">عرض الألبومات</button></article>
+<article class="card"><div class="cover">🆕</div><h3>إصدارات جديدة</h3><p>متابعة الجديد مع تاريخ الإصدار ومصدر موثوق.</p><button class="btn" onclick="demoPlay('الإصدارات الجديدة','جديد الموسيقى')">اكتشف الجديد</button></article>
+</div></section>
+<section class="section" id="radio"><div class="section-head"><div><h2>MyMusic AI Radio</h2><p>راديو يعمل داخل الموقع دون تطبيق أو تسجيل دخول.</p></div><span class="tag">Radio</span></div><div class="panel"><div class="row"><div><strong id="radioNowTitle">MyMusic AI Radio</strong><p class="notice" id="radioNowMeta">الراديو يحتاج عنوان بث مرخصًا وإعداد بيانات الأغنية الحالية.</p></div><span class="tag" id="radioStatus">غير متصل</span></div><audio id="radioPlayer" controls preload="none" style="width:100%;margin-top:12px"></audio><div id="radioLyrics" class="subtitle">الكلمات والترجمة تظهر عند توافر مصدر مرخص لها.</div><div class="actions"><button class="btn hot" id="radioStart" onclick="startMyMusicRadio()">تشغيل الراديو</button><button class="btn" onclick="stopMyMusicRadio()">إيقاف</button></div><p class="notice">لن يبدأ بث عام قبل اعتماد مصدر موسيقي مرخص. اسم الأغنية والفنان والترجمة تظهر عند توفير موجز بيانات وحقوق كلمات/ترجمة؛ لا نخمنها من صوت البث.</p></div></section><section class="section wide"><div class="panel"><div class="section-head"><div><h2>من غرفة الأخبار</h2><p>أخبار موسيقية وروابط للمصادر — تُفعّل التحديثات الحية عند ربط مزود الأخبار.</p></div><span class="tag">أخبار</span></div><div class="newsgrid"><article class="news"><small>ثقافة موسيقية · فقرة تجريبية</small><h3>لماذا تعلق نغمة واحدة في أذهاننا؟</h3><p>فقرة خفيفة عن الذاكرة والإيقاع واللحن، وليست خبراً عاجلاً.</p></article><article class="news"><small>طرائف موسيقية · محتوى تجريبي</small><h3>هل للأغنية جواز سفر؟</h3><p>رحلة اللحن بين اللغات قد تمنحه حياة جديدة — زاوية مرحة داخل المجلة.</p></article></div><p class="notice">الأخبار الفعلية ستُعرض بتاريخ النشر واسم المصدر ورابطه. عند تفعيل مصدر الأخبار ستتحدث بطاقة الفنان المرتبط بالأغنية، ويستمر الصوت أثناء قراءة أخبار أخرى. هذه البطاقات الحالية تجريبية وليست أخبارًا حقيقية.</p>
+<div class="section" style="margin:14px 0 0;background:#0b111a">
+<h3 style="margin:0 0 8px">أخبار حقيقية مرتبطة بمكتبتك</h3>
+<p class="notice">اختر ملفات MP3 من هاتفك. نقرأ محليًا وسوم ID3 الخاصة بالفنان والأغنية والألبوم واسم الناشر إن وُجد. نرسل هذه الحقول النصية فقط للبحث؛ لا نرسل الملف أو اسمه الأصلي أو مساره أو بيانات جهازك.</p>
+<div id="libraryNewsItems" class="list"><div class="notice">اختر ملفات MP3 من قسم MyMusic Studio أولًا.</div></div>
+<div id="artistNewsResult" class="notice" aria-live="polite">اختر أغنية لعرض أحدث أخبار فنانها والعمل نفسه، مع المصادر والتواريخ.</div>
+<div id="trackCreditsPanel" class="track-credits" aria-live="polite">
+<h4>بيانات هذا التسجيل ومصادر الكلمات والترجمة · MyMusic AI</h4>
+<div class="credit-row"><b>مصدر الكلمات:</b><span>يظهر عند توفر بيانات ترخيص ومصدر موثق.</span></div>
+<div class="credit-row"><b>مصدر الترجمة:</b><span>يظهر عند توفر بيانات ترجمة موثقة.</span></div>
+<div class="credit-row"><b>كاتب الكلمات / الملحن / الموزع:</b><span>بانتظار مطابقة التسجيل بمصدر موثوق.</span></div>
+<div class="credit-row"><b>شركة الإنتاج / الناشر:</b><span>لا تعرض إلا إذا أكدها مصدر مستقل موثوق.</span></div>
+<div class="credit-row"><b>استوديو التسجيل / الماسترينغ وعنوانه:</b><span>لا يعرض العنوان إلا إذا كان منشورًا وموثقًا.</span></div>
+<div class="credit-row"><b>المراجع:</b><span>تظهر روابط التحقق لكل معلومة متاحة.</span></div>
+<div class="credit-row"><b>MyMusic AI:</b><span>بيانات تعريفية وتنظيمية للمجلة؛ لا تدّعي ملكية التسجيل أو الكلمات.</span></div>
+</div>
+<div class="actions" style="margin-top:10px"><button class="btn" onclick="saveCurrentMusicSearch()">حفظ بحث الأغنية لهذا لاحقًا</button><button class="btn" onclick="searchCurrentMusicAgain()">إعادة البحث في الأخبار</button></div>
+<div id="savedMusicSearches" class="list" style="margin-top:10px"><div class="notice">عمليات البحث المحفوظة تبقى على هذا المتصفح فقط.</div></div>
+<div id="googleSuggestions" class="notice" aria-live="polite"></div>
+<p class="notice">لن نبحث عن شركات إنتاج أخرى. إذا لم يوجد اسم شركة/ناشر في وسم TPUB داخل ملف MP3، فلن نعرض أخبار شركات إنتاج.</p>
+</div></div><div class="panel"><h2>مجلة لا تتوقف</h2><p class="notice">تصفح ملفات الفنانين، قصص الألبومات، حكايات صناعة الموسيقى، مقابلات وروابط رسمية. يمكن فتح الأخبار تلقائياً عند دخول المستمع بعد تفعيل خدمة الأخبار ومصادرها.</p><button class="btn hot" onclick="alert('هذه وظيفة تجريبية؛ التحديث التلقائي يحتاج ربط مصدر أخبار موثوق.')">تحديث المجلة</button></div></section>
+<section class="section" id="studio"><div class="section-head"><div><h2>MyMusic Studio</h2><p>ملفاتك، ألبوماتك، الترجمات ومشاركة أعمالك.</p></div><span class="tag">مساحة المستخدم</span></div><div class="studio"><div class="drop"><strong>أضف موسيقاك من جهازك</strong><p class="notice">اختر ملفات MP3. التشغيل وقراءة بيانات ID3 يتمان محليًا في المتصفح؛ لا يُرفع الملف إلى الخادم.</p><input id="localFiles" type="file" accept=".mp3,audio/mpeg" multiple onchange="previewFiles(this.files)"><div id="filePreview" class="notice">لم تختر ملفات بعد.</div></div><div class="panel"><strong>بيانات العمل قبل النشر</strong><input class="field" placeholder="اسم الفنان"><input class="field" placeholder="اسم الأغنية"><input class="field" placeholder="اسم الألبوم"><input class="field" id="displayAlias" placeholder="عنوان عرض اختياري داخل MyMusic فقط"><button class="btn" type="button" onclick="applyDisplayAlias()">تطبيق عنوان العرض</button><p class="notice">عنوان العرض لا يغيّر اسم الأغنية الأصلي أو بيانات الحقوق والترخيص المستخدمة في البحث.</p><select class="field"><option>لغة العمل</option><option>English</option><option>Hindi</option><option>Other</option></select><label class="notice"><input type="checkbox"> أؤكد امتلاكي الحقوق أو تصريحاً يتيح الرفع والنشر.</label><p class="notice">النشر العام والتنزيل والترجمة لا تتم إلا بعد مراجعة الحقوق والموافقة.</p><a class="btn hot" style="display:inline-block;text-decoration:none" href="https://form.jotform.com/263522144575053" target="_blank" rel="noopener noreferrer">تقديم عمل للمراجعة عبر Jotform</a></div></div>
+<div class="panel" style="margin-top:14px"><div class="section-head"><div><h3>مكتبة قوالب المجتمع</h3><p>الجمهور يرسل قوالب ومكوّنات جديدة؛ تُراجع الحقوق والجودة قبل ظهورها لأي مستخدم.</p></div><span class="tag">Community</span></div><a class="btn hot" style="display:inline-block;text-decoration:none" href="https://form.jotform.com/263522275392055" target="_blank" rel="noopener noreferrer">قدّم قالبًا أو مكوّنًا</a><p class="notice">المشاركة لا تعني النشر التلقائي. نعرض القالب بعد المراجعة والموافقة فقط، مع نسبه إلى صاحبه.</p></div><div class="panel" style="margin-top:14px"><div class="section-head"><div><h3>استوديو المنشورات الفريد</h3><p>أنشئ فيديو ترويجيًا متحركًا من بيانات الأغنية المختارة، ثم اختر وجهة المشاركة.</p></div><span class="tag">MyMusic Motion</span></div><div class="studio"><div><div class="wave-share" id="shareWave" aria-label="موجة صوتية متحركة"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><canvas id="shareCanvas" width="1080" height="1080" class="hidden"></canvas><p class="notice" id="shareTrackLabel">اختر ملف MP3 أولاً ليظهر اسم الفنان والأغنية من وسوم الملف.</p></div><div><label class="notice" for="socialPlatform">منصة المشاركة</label><select id="socialPlatform" class="field"><option value="facebook">Facebook</option><option value="youtube">YouTube</option><option value="instagram">Instagram</option><option value="tiktok">TikTok</option><option value="x">X</option></select><label class="notice" for="shareCaption">نص المنشور</label><textarea id="shareCaption" class="field" rows="3">اكتشفوا الموسيقى على MyMusic AI — استمعوا واقرؤوا أخبار الفنان.</textarea><div class="actions"><button class="btn hot" onclick="createMotionPost()">إنشاء فيديو متحرك</button><button class="btn" onclick="shareMotionPost()">مشاركة</button></div><div id="shareStatus" class="notice" aria-live="polite">الفيديو يُنشأ محليًا على جهازك. النشر المباشر وإحصاءات الجمهور يتطلبان ربط حساب المنصة وموافقتك.</div></div></div></div>
+<div class="panel" style="margin-top:14px"><div class="section-head"><div><h3>مساعد MyMusic AI</h3><p>مساعدة اختيارية داخل المجلة باستخدام ChatGPT أو Gemini.</p></div><span class="tag">AI Assistant</span></div><select id="assistantProvider" class="field"><option value="openai">ChatGPT</option><option value="gemini">Gemini</option></select><textarea id="assistantPrompt" class="field" rows="3" placeholder="اسأل عن استخدام المجلة أو تصميم منشور أو تنظيم مكتبتك…"></textarea><button class="btn hot" onclick="askMyMusicAssistant()">إرسال للمساعد</button><div id="assistantAnswer" class="notice" aria-live="polite">لن نرسل ملفاتك أو مفاتيحك الخاصة. يرسل السؤال النصي فقط إلى الخدمة التي تختارها.</div><p class="notice">يحتاج التفعيل إلى مفاتيح API محفوظة في أسرار الخادم وحماية معدل الطلبات. استخدام API قد يترتب عليه رسوم على مالك الخدمة؛ لا يُخصم من المستخدم دون توضيح وموافقة.</p></div>
+</div></section>
+<section class="section wide"><div class="panel"><h2>ترجمة داخل تجربة المشاهدة</h2><p class="notice">ترجمة متزامنة على الفيديو عند توافر ملف ترجمة بتوقيتات صحيحة، مع خيار تنزيل ملف ترجمة مستقل عندما تسمح الحقوق.</p><div class="list"><div class="listitem"><div class="thumb">CC</div><div><strong>ترجمة على الشاشة</strong><small>عربي · English · لغات متعددة</small></div></div><div class="listitem"><div class="thumb">⇩</div><div><strong>ملف ترجمة منفصل</strong><small>SRT / VTT / TXT حسب المادة المتاحة</small></div></div></div></div><div class="panel"><h2>مكتبتك الخاصة</h2><p class="notice">قوائمك المفضلة، ألبوماتك، سجل الاستماع والتنزيلات المسموح بها. لا تُكشف ملفاتك أو بيانات هاتفك أو مسارات التخزين للمستخدمين الآخرين.</p><button class="btn" onclick="openLogin()">الدخول إلى مكتبتي</button></div></section>
+<section class="section"><div class="section-head"><div><h2>المشاركة بطابع MyMusic</h2><p>بطاقات مشاركة أنيقة للأغاني والألبومات والقوائم، مع رابط يرجع إلى صفحة العمل في MyMusic.</p></div></div><div class="cards"><article class="card"><div class="cover">📲</div><h3>بطاقة أغنية</h3><p>غلاف واسم الفنان ورابط الاستماع.</p></article><article class="card"><div class="cover">🎨</div><h3>قالب ألبوم</h3><p>تصميم ترويجي مناسب للشبكات الاجتماعية.</p></article><article class="card"><div class="cover">📈</div><h3>لحظات وإحصائيات</h3><p>ملخصات مشاركة عندما تتوفر بيانات موثوقة.</p></article><article class="card"><div class="cover">🔗</div><h3>رابط MyMusic</h3><p>المشاركة تقود المستخدم إلى الاستماع داخل الموقع.</p></article></div></section>
+<div class="playerbar"><div class="thumb">♫</div><div class="meta"><strong id="playingTitle">اختر ملفًا صوتيًا من جهازك أو قائمة مرخصة</strong><small id="playingSub">المشغل التجريبي — الملفات المحلية لا تُرفع للخادم</small><audio id="audioPlayer" controls style="width:100%;max-width:330px;height:32px;display:block;margin-top:5px"></audio></div><button class="play" onclick="toggleDemo()" id="playBtn">▶</button></div>
+<footer class="footer">MyMusic — مجلة موسيقية عالمية مستقلة.<br>المحتوى الموسيقي الكامل والتنزيلات والترجمات تخضع للحقوق والتراخيص. هذه معاينة تصميم تفاعلية وليست إصداراً منشوراً أو خدمة حسابات/رفع مكتملة.</footer>
+</main>
+<div class="modal" id="loginModal" onclick="if(event.target===this)closeLogin()"><div class="modalbox"><h2>مرحباً بك في MyMusic</h2><p>واجهة توضيحية لطرق الدخول المقترحة. لن يتم تسجيل الدخول فعلياً قبل ربط مزودي الهوية وإعداد الحماية.</p><button class="btn hot" style="width:100%" onclick="demoLogin('البريد الإلكتروني')">المتابعة بالبريد الإلكتروني</button><div class="social"><button class="btn" onclick="demoLogin('Google')">Google</button><button class="btn" onclick="demoLogin('Facebook')">Facebook</button><button class="btn" onclick="demoLogin('رقم الهاتف')">رقم الهاتف OTP</button><button class="btn" onclick="demoLogin('ChatGPT')">ChatGPT · قريباً</button></div><p class="notice">ChatGPT وInstagram وخيارات أخرى لن تظهر كدخول فعّال إلا بعد توفر تكامل رسمي وموافقة المزود.</p><button class="btn ghost" onclick="closeLogin()">إغلاق</button></div></div>
+<script>
+let demoPaused=true;
+let myMusicSelectedTracks=[];
+
+
+function renderGoogleSearchSuggestions(markup){
+ const box=document.getElementById('googleSuggestions');if(!box)return;
+ box.replaceChildren();
+ if(!markup){box.textContent='لم يقدّم Google اقتراحات بحث إضافية لهذه النتيجة.';return;}
+ const frame=document.createElement('iframe');
+ frame.title='Google Search suggestions';
+ frame.setAttribute('sandbox','allow-scripts allow-forms');
+ frame.setAttribute('referrerpolicy','no-referrer');
+ frame.style.cssText='width:100%;min-height:110px;border:0;border-radius:8px;background:#fff;margin-top:8px';
+ frame.srcdoc=String(markup).slice(0,12000);
+ box.appendChild(frame);
+}
+let myMusicRadioMetaTimer=null;
+function renderBilingualSubtitles(container,originalText,arabicText){
+ if(!container)return;
+ const originals=String(originalText||'').split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
+ const arabic=String(arabicText||'').split(/\r?\n/).map(x=>x.trim());
+ container.replaceChildren();
+ if(!originals.length){const empty=document.createElement('div');empty.className='subtitle-empty';empty.textContent='تظهر الترجمة عندما تتوفر كلمات وترجمة مصرح بهما.';container.appendChild(empty);return;}
+ originals.forEach((line,index)=>{
+  const pair=document.createElement('div');pair.className='subtitle-pair';
+  const source=document.createElement('div');source.className='subtitle-original';source.lang='und';source.textContent=line;pair.appendChild(source);
+  const translated=(arabic[index]||'').trim();
+  if(translated){const target=document.createElement('div');target.className='subtitle-translation';target.lang='ar';target.textContent=translated;pair.appendChild(target);}
+  container.appendChild(pair);
+ });
+}
+
+async function refreshMyMusicRadioMetadata(){
+ try{
+  const r=await fetch('/api/mymusic/radio/status',{headers:{'Accept':'application/json'}});
+  const d=await r.json();
+  if(d.nowPlaying){
+   document.getElementById('radioNowTitle').textContent=d.nowPlaying.title||'MyMusic AI Radio';
+   document.getElementById('radioNowMeta').textContent=[d.nowPlaying.artist,d.nowPlaying.album].filter(Boolean).join(' — ');
+   const lyrics=document.getElementById('radioLyrics');
+   if(lyrics){
+    renderBilingualSubtitles(lyrics,d.nowPlaying.lyrics||'',d.nowPlaying.translation||'');
+    lyrics.textContent=parts.join('\\n\\n')||'الكلمات والترجمة تظهر عند توافر مصدر مرخص لها.';
+   }
+  }
+ }catch{}
+}
+
+function applyDisplayAlias(){
+ const t=myMusicSelectedTracks[0];const v=document.getElementById('displayAlias').value.trim();
+ if(!t){alert('اختر ملف MP3 أولاً.');return;}
+ t.displayTitle=v.slice(0,120);
+ updateShareTrackLabel();
+ document.getElementById('playingTitle').textContent=[t.artist,t.displayTitle||t.title].filter(Boolean).join(' — ')||'ملف موسيقي';
+ document.getElementById('playingSub').textContent='عنوان عرض محلي فقط؛ البحث والأخبار والحقوق تعتمد على العنوان الأصلي.';
+}
+function saveCurrentMusicSearch(){
+ const t=myMusicSelectedTracks[0];if(!t){alert('اختر ملف MP3 أولاً.');return;}
+ const item={artist:t.artist||'',title:t.title||'',album:t.album||'',publisher:t.publisher||'',savedAt:new Date().toISOString()};
+ try{const list=JSON.parse(localStorage.getItem('mymusic_saved_searches')||'[]');const exists=list.some(x=>x.artist===item.artist&&x.title===item.title);if(!exists)list.unshift(item);localStorage.setItem('mymusic_saved_searches',JSON.stringify(list.slice(0,50)));renderSavedMusicSearches();document.getElementById('artistNewsResult').textContent='حُفظ بحث هذه الأغنية على هذا المتصفح فقط. لم يتم حفظ ملف MP3.';}catch{document.getElementById('artistNewsResult').textContent='تعذر حفظ البحث محليًا في هذا المتصفح.';}
+}
+function renderSavedMusicSearches(){
+ const box=document.getElementById('savedMusicSearches');if(!box)return;
+ let list=[];try{list=JSON.parse(localStorage.getItem('mymusic_saved_searches')||'[]')}catch{}
+ if(!list.length){box.innerHTML='<div class="notice">لا توجد عمليات بحث محفوظة بعد.</div>';return;}
+ box.innerHTML=list.map((x,i)=>'<div class="listitem"><div class="thumb">⌕</div><div><strong>'+escapeHtml(x.title||'عنوان غير محدد')+'</strong><small>'+escapeHtml(x.artist||'فنان غير محدد')+'</small></div><button class="btn" onclick="runSavedMusicSearch('+i+')">بحث</button></div>').join('');
+}
+async function runSavedMusicSearch(i){
+ let list=[];try{list=JSON.parse(localStorage.getItem('mymusic_saved_searches')||'[]')}catch{}
+ const x=list[i];if(!x)return;
+ myMusicSelectedTracks=[{...x}];renderLibraryNews();await loadLibraryTrackNews(0);
+}
+function searchCurrentMusicAgain(){if(!myMusicSelectedTracks.length){alert('اختر ملف MP3 أو عملية بحث محفوظة.');return;}loadLibraryTrackNews(0);}
+async function startMyMusicRadio(){
+ const audio=document.getElementById('radioPlayer'),status=document.getElementById('radioStatus'),meta=document.getElementById('radioNowMeta');
+ status.textContent='جارٍ التحقق…';
+ try{const r=await fetch('/api/mymusic/radio/status',{headers:{'Accept':'application/json'}});const d=await r.json().catch(()=>({}));
+ if(!r.ok||!d.enabled){status.textContent='غير متصل';meta.textContent=d.message||'لم يتم إعداد مصدر بث مرخص حتى الآن.';return;}
+ audio.src='/api/mymusic/radio';await audio.play();status.textContent='على الهواء';meta.textContent=d.nowPlaying?([d.nowPlaying.artist,d.nowPlaying.title].filter(Boolean).join(' — ')||'بث مباشر'):'بث مباشر — بيانات الأغنية الحالية غير متاحة بعد';refreshMyMusicRadioMetadata();if(myMusicRadioMetaTimer)clearInterval(myMusicRadioMetaTimer);myMusicRadioMetaTimer=setInterval(refreshMyMusicRadioMetadata,20000);
+ }catch{status.textContent='تعذر الاتصال';meta.textContent='تعذر التحقق من بث الراديو الآن.';}
+}
+function stopMyMusicRadio(){const a=document.getElementById('radioPlayer');a.pause();a.removeAttribute('src');a.load();if(myMusicRadioMetaTimer)clearInterval(myMusicRadioMetaTimer);myMusicRadioMetaTimer=null;document.getElementById('radioStatus').textContent='متوقف';}
+async function showRadioNowPlaying(){
+ try{const r=await fetch('/api/mymusic/radio/status');const d=await r.json();if(d.nowPlaying){document.getElementById('radioNowTitle').textContent=d.nowPlaying.title||'MyMusic AI Radio';document.getElementById('radioNowMeta').textContent=[d.nowPlaying.artist,d.nowPlaying.album].filter(Boolean).join(' — ');}}
+ catch{}
+}
+
+renderSavedMusicSearches();
+showRadioNowPlaying();
+const myMusicAudio=document.getElementById('audioPlayer');
+if(myMusicAudio){myMusicAudio.addEventListener('play',()=>{document.getElementById('playBtn').textContent='Ⅱ';demoPaused=false;});myMusicAudio.addEventListener('pause',()=>{document.getElementById('playBtn').textContent='▶';demoPaused=true;});myMusicAudio.addEventListener('ended',()=>{document.getElementById('playBtn').textContent='▶';demoPaused=true;});}
+function openLogin(){document.getElementById('loginModal').classList.add('open')}
+function closeLogin(){document.getElementById('loginModal').classList.remove('open')}
+function demoLogin(v){alert('هذه معاينة فقط. تسجيل الدخول عبر '+v+' غير موصول بعد.');}
+function demoPlay(a,b){document.getElementById('playingTitle').textContent=a;document.getElementById('playingSub').textContent=b+' · اختر ملفًا محليًا للتشغيل أو انتقل لمصدر مرخّص';document.getElementById('playBtn').textContent='▶';}
+function toggleDemo(){const audio=document.getElementById('audioPlayer');if(!audio||!audio.src){const status=document.getElementById('shareStatus');if(status)status.textContent='اختر ملف MP3 أولاً لبدء الاستماع.';return;}if(audio.paused){audio.play().catch(()=>{document.getElementById('playingSub').textContent='اضغط تشغيل من مشغل الصوت للسماح بالاستماع.';});}else{audio.pause();}}
+function filterRegion(region,el){document.querySelectorAll('.quick .pill').forEach(x=>x.classList.remove('active'));el.classList.add('active');document.querySelectorAll('#musicCards .card').forEach(c=>c.classList.toggle('hidden',region!=='all'&&c.dataset.region!==region));}
+function decodeID3Text(bytes){
+ const enc=bytes[0]||0, data=bytes.slice(1);
+ try{
+  if(enc===1)return new TextDecoder('utf-16').decode(data).replace(/\u0000+$/g,'').trim();
+  if(enc===2)return new TextDecoder('utf-16be').decode(data).replace(/\u0000+$/g,'').trim();
+  if(enc===3)return new TextDecoder('utf-8').decode(data).replace(/\u0000+$/g,'').trim();
+  return new TextDecoder('iso-8859-1').decode(data).replace(/\u0000+$/g,'').trim();
+ }catch{return '';}
+}
+function cleanTrackTag(value){return String(value||'').replace(/[\\u0000-\\u001f\\u007f]/g,' ').replace(/\\s+/g,' ').trim().slice(0,180);}
+ async function readMp3Tags(file){
+ const buffer=await file.slice(0,256*1024).arrayBuffer();
+ const b=new Uint8Array(buffer); const tags={title:'',artist:'',album:'',publisher:''};
+ if(b.length>=10&&String.fromCharCode(...b.slice(0,3))==='ID3'){
+  const version=b[3]; const size=((b[6]&127)<<21)|((b[7]&127)<<14)|((b[8]&127)<<7)|(b[9]&127);
+  let p=10,limit=Math.min(b.length,10+size);
+  while(p+10<=limit){
+   const id=String.fromCharCode(...b.slice(p,p+4)); if(!id.trim()||id.charCodeAt(0)===0)break;
+   let n=version===4?((b[p+4]&127)<<21)|((b[p+5]&127)<<14)|((b[p+6]&127)<<7)|(b[p+7]&127):((b[p+4]<<24)|(b[p+5]<<16)|(b[p+6]<<8)|b[p+7]);
+   if(n<=0||p+10+n>limit)break;
+   const val=decodeID3Text(b.slice(p+10,p+10+n));
+   if(id==='TIT2')tags.title=val; if(id==='TPE1')tags.artist=val; if(id==='TALB')tags.album=val; if(id==='TPUB')tags.publisher=val;
+   p+=10+n;
+  }
+ }
+ if(!tags.title&&!tags.artist&&b.length>=128){
+  const v1=b.slice(-128);
+  if(String.fromCharCode(...v1.slice(0,3))==='TAG'){
+   const read=(a,z)=>new TextDecoder('iso-8859-1').decode(v1.slice(a,z)).replace(/\u0000/g,'').trim();
+   tags.title=read(3,33);tags.artist=read(33,63);tags.album=read(63,93);
+  }
+ }
+ return tags;
+}
+
+let motionVideoBlob=null;
+function updateShareTrackLabel(){
+ const t=myMusicSelectedTracks[0];if(!t)return;
+ const label=[t.artist,t.displayTitle||t.title].filter(Boolean).join(' — ');
+ document.getElementById('shareTrackLabel').textContent=label||'بيانات الفنان والأغنية غير مكتملة في ملف MP3.';
+ document.getElementById('shareCaption').value=(label?label+'\\n':'')+'استمعوا واقرؤوا أحدث أخبار الفنان على MyMusic AI.';
+}
+function drawMotionFrame(ctx,w,h,t,track){
+ const g=ctx.createLinearGradient(0,0,w,h);g.addColorStop(0,'#090b13');g.addColorStop(.55,'#24101c');g.addColorStop(1,'#101a2b');
+ ctx.fillStyle=g;ctx.fillRect(0,0,w,h);
+ ctx.fillStyle='rgba(220,55,83,.10)';ctx.beginPath();ctx.arc(w*.78,h*.24,180+Math.sin(t/250)*20,0,Math.PI*2);ctx.fill();
+ ctx.textAlign='center';ctx.fillStyle='#f7f7fb';ctx.font='900 66px system-ui';ctx.fillText('MyMusic AI',w/2,h*.19);
+ ctx.fillStyle='#f27a91';ctx.font='700 28px system-ui';ctx.fillText('GLOBAL MUSIC MAGAZINE',w/2,h*.25);
+ ctx.fillStyle='#fff';ctx.font='800 48px system-ui';ctx.fillText((track.title||'DISCOVER MUSIC').slice(0,32),w/2,h*.54);
+ ctx.fillStyle='#c6cbd5';ctx.font='600 34px system-ui';ctx.fillText((track.artist||'MyMusic AI').slice(0,40),w/2,h*.61);
+ const bars=72,base=h*.78;for(let i=0;i<bars;i++){const phase=(i/bars)*Math.PI*8+t/240;const amp=18+Math.abs(Math.sin(phase)*Math.cos(phase*.43))*75;ctx.fillStyle=i%3===0?'#f16a83':'#b42e4b';ctx.fillRect(w*.13+i*(w*.74/bars),base-amp,Math.max(4,w*.006),amp*2);}
+ ctx.fillStyle='#f1a2b0';ctx.font='600 24px system-ui';ctx.fillText('Listen • Read • Discover',w/2,h*.91);
+}
+async function createMotionPost(){
+ const status=document.getElementById('shareStatus');const track=myMusicSelectedTracks[0];
+ if(!track){status.textContent='اختر ملف MP3 أولاً حتى نصمم منشورًا يحمل بيانات الفنان والأغنية الصحيحة.';return;}
+ if(!window.MediaRecorder||!HTMLCanvasElement.prototype.captureStream){status.textContent='المتصفح الحالي لا يدعم تصدير فيديو WebM. يمكنك استخدام معاينة الموجة المتحركة ومشاركة رابط MyMusic.';return;}
+ const canvas=document.getElementById('shareCanvas'),ctx=canvas.getContext('2d');
+ const stream=canvas.captureStream(30);const audio=document.getElementById('audioPlayer');
+ let audioStream=null;try{if(audio.captureStream)audioStream=audio.captureStream();else if(audio.mozCaptureStream)audioStream=audio.mozCaptureStream();}catch{}
+ if(audioStream)audioStream.getAudioTracks().forEach(track=>stream.addTrack(track));
+ const mime=['video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm'].find(type=>MediaRecorder.isTypeSupported(type));
+ if(!mime){status.textContent='تنسيق الفيديو غير مدعوم في هذا المتصفح.';return;}
+ const chunks=[];let recorder;
+ try{recorder=new MediaRecorder(stream,{mimeType:mime});}catch{status.textContent='تعذر بدء تسجيل الفيديو في هذا المتصفح.';return;}
+ const started=performance.now();
+ const draw=now=>{drawMotionFrame(ctx,canvas.width,canvas.height,now-started,track);if(recorder.state==='recording')requestAnimationFrame(draw);};
+ recorder.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data);};
+ recorder.onstop=()=>{motionVideoBlob=new Blob(chunks,{type:mime});const url=URL.createObjectURL(motionVideoBlob);const a=document.createElement('a');a.href=url;a.download='mymusic-ai-motion.webm';a.click();setTimeout(()=>URL.revokeObjectURL(url),60000);status.textContent=audioStream&&audioStream.getAudioTracks().length?'تم إنشاء فيديو متحرك مع الصوت من الملف المحلي وتنزيله.':'تم إنشاء فيديو متحرك صامت؛ لم يتم التقاط صوت الملف من المتصفح. يمكنك إضافة الصوت في محرر الفيديو.';stream.getTracks().forEach(t=>t.stop());};
+ recorder.start();requestAnimationFrame(draw);
+ if(audio.paused){try{await audio.play();}catch{}}
+ status.textContent='جارٍ إنشاء فيديو متحرك مدته 8 ثوانٍ. لا تغلق الصفحة أثناء التصدير.';
+ setTimeout(()=>{if(recorder.state==='recording')recorder.stop();},8000);
+}
+async function shareMotionPost(){
+ const status=document.getElementById('shareStatus');const platform=document.getElementById('socialPlatform').value;
+ const labels={facebook:'Facebook',youtube:'YouTube',instagram:'Instagram',tiktok:'TikTok',x:'X'};
+ if(!motionVideoBlob){status.textContent='أنشئ الفيديو المتحرك أولاً ثم اضغط مشاركة.';return;}
+ const file=new File([motionVideoBlob],'mymusic-ai-motion.webm',{type:'video/webm'});
+ const text=document.getElementById('shareCaption').value+'\\n'+location.origin;
+ try{
+  if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:'MyMusic AI',text});status.textContent='تم فتح قائمة المشاركة على جهازك. اختر '+labels[platform]+' وأكمل النشر بنفسك.';}
+  else {const a=document.createElement('a');a.href=URL.createObjectURL(file);a.download='mymusic-ai-motion.webm';a.click();status.textContent='تم تنزيل الفيديو. افتح '+labels[platform]+' وارفعه يدويًا؛ النشر المباشر غير موصول.';}
+ }catch(error){status.textContent='لم تكتمل المشاركة. يمكنك استخدام ملف الفيديو الذي تم تنزيله ورفعه يدويًا إلى '+labels[platform]+'.';}
+}
+async function askMyMusicAssistant(){
+ const prompt=document.getElementById('assistantPrompt').value.trim();
+ const provider=document.getElementById('assistantProvider').value;
+ const target=document.getElementById('assistantAnswer');
+ if(!prompt){target.textContent='اكتب سؤالك أولاً.';return;}
+ target.textContent='جارٍ الاتصال بالمساعد…';
+ try{
+  const response=await fetch('/api/mymusic/assistant',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({provider,prompt})});
+  const data=await response.json().catch(()=>({}));
+  if(!response.ok)throw new Error(data.error||'تعذر الاتصال بالمساعد.');
+  target.textContent=data.answer||'لم تصل إجابة نصية.';
+ }catch(error){target.textContent=error.message||'تعذر الاتصال بالمساعد الآن.';}
+}
+function safeNewsUrl(value){try{const u=new URL(value);return (u.protocol==='https:'||u.protocol==='http:')?escapeHtml(u.href):'#';}catch{return '#';}}
+function escapeHtml(s){return String(s||'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));}
+function renderLibraryNews(){
+ const box=document.getElementById('libraryNewsItems');if(!box)return;
+ if(!myMusicSelectedTracks.length){box.innerHTML='<div class="notice">اختر ملفات MP3 من قسم MyMusic Studio أولًا.</div>';return;}
+ box.innerHTML=myMusicSelectedTracks.map((t,i)=>'<div class="listitem"><div class="thumb">♫</div><div><strong>'+escapeHtml(t.title||'عنوان غير موجود في الوسوم')+'</strong><small>'+escapeHtml(t.artist||'فنان غير محدد في الوسوم')+(t.album?' · '+escapeHtml(t.album):'')+'</small></div><button class="btn" onclick="loadLibraryTrackNews('+i+')">أخبار هذا العمل</button></div>').join('');
+}
+async function previewFiles(files){
+ const box=document.getElementById('filePreview');if(!files.length){box.textContent='لم تختر ملفات بعد.';return;}
+ const chosen=Array.from(files).filter(f=>(f.type==='audio/mpeg'||/\\.mp3$/i.test(f.name))&&f.size>0&&f.size<=100*1024*1024);
+ if(!chosen.length){box.textContent='اختر ملفات MP3 فقط لهذه المعاينة.';return;}
+ myMusicSelectedTracks=[];
+ const first=chosen[0];const a=document.getElementById('audioPlayer');
+ if(a.dataset.url)URL.revokeObjectURL(a.dataset.url);
+ const u=URL.createObjectURL(first);a.src=u;a.dataset.url=u;
+ document.getElementById('playingTitle').textContent='تشغيل ملف MP3 محلي — خاص بهذه الجلسة';
+ document.getElementById('playingSub').textContent='لا نرسل الملف أو اسم الملف أو مساره إلى خادم الأخبار';
+ a.play().catch(()=>{});
+ box.textContent='جارٍ قراءة بيانات الأغاني محليًا من '+chosen.length+' ملف/ملفات…';
+ for(const file of chosen.slice(0,30)){
+  try{const tags=await readMp3Tags(file);const safeTags={title:cleanTrackTag(tags.title),artist:cleanTrackTag(tags.artist),album:cleanTrackTag(tags.album),publisher:cleanTrackTag(tags.publisher)};if(safeTags.title||safeTags.artist){myMusicSelectedTracks.push(safeTags);}}
+  catch{}
+ }
+ box.textContent='تمت قراءة بيانات ID3 محليًا. لم يتم رفع الملفات ولا نعرض أسماء الملفات أو مساراتها أو معلومات الجهاز.';
+ renderLibraryNews();
+ if(!myMusicSelectedTracks.length){
+  document.getElementById('artistNewsResult').textContent='لم نعثر على اسم فنان أو عنوان في وسوم ID3. أضف بيانات الفنان والأغنية إلى ملف MP3 ثم أعد اختياره؛ لن نستخدم اسم الملف كبديل.';
+ } else {
+  updateShareTrackLabel();
+  loadLibraryTrackNews(0);
+ }
+}
+
+function renderTrackCredits(details,lyricsAttribution,translationAttribution,sources){
+ const box=document.getElementById('trackCreditsPanel');if(!box)return;
+ const safeLink=(x)=>x&&x.url&&/^https?:\/\//i.test(x.url)?'<a href="'+safeNewsUrl(x.url)+'" target="_blank" rel="noopener noreferrer">'+escapeHtml(x.name||x.provider||'فتح المصدر')+'</a>':'غير متاح من مصدر موثوق';
+ const val=(x)=>x&&String(x).trim()?escapeHtml(String(x)):'لم يرد في مصدر موثوق';
+ const row=(label,value)=>'<div class="credit-row"><b>'+label+':</b><span>'+value+'</span></div>';
+ const credits=Array.isArray(details.credits)?details.credits:[];
+ const creditText=credits.length?credits.map(c=>escapeHtml([c.role,c.name].filter(Boolean).join(' — '))).join('؛ '):'لم ترد أسماء موثقة لهذا التسجيل.';
+ const studio=details.studio||{};
+ const refs=(sources||[]).filter(x=>x&&x.url).map(x=>'<a href="'+safeNewsUrl(x.url)+'" target="_blank" rel="noopener noreferrer">'+escapeHtml(x.title||x.name||'المصدر')+'</a>').join(' · ')||'لا توجد مراجع مستقلة مؤكدة بعد.';
+ box.innerHTML='<h4>بيانات هذا التسجيل ومصادر الكلمات والترجمة · MyMusic AI</h4>'+
+ row('مصدر الكلمات',lyricsAttribution?safeLink(lyricsAttribution):'غير متاح أو لم تثبت صلاحية العرض')+
+ row('مصدر الترجمة',translationAttribution?safeLink(translationAttribution):'غير متاح أو لم تثبت صلاحية العرض')+
+ row('كاتب الكلمات / الملحن / الموزع',creditText)+
+ row('شركة الإنتاج / الناشر',val(details.label||details.publisher))+
+ row('استوديو التسجيل',val(studio.name))+
+ row('عنوان الاستوديو',val(studio.address))+
+ row('الماسترينغ',val(details.masteringStudio))+
+ row('مصادر التحقق',refs)+
+ row('MyMusic AI','فهرسة وعرض معلومات موثقة مع نسب الحقوق لأصحابها؛ لا تدّعي ملكية الأغنية أو كلماتها.')+
+ '<div class="credit-row"><b>آخر تحقق:</b><span>'+val(details.verifiedAt)+'</span></div>';
+}
+
+async function loadLibraryTrackNews(index){
+ const t=myMusicSelectedTracks[index];const target=document.getElementById('artistNewsResult');if(!t||!target)return;
+ target.textContent='جارٍ البحث عن أحدث الأخبار الموثوقة لهذا الفنان والأغنية…';
+ try{
+  const response=await fetch('/api/mymusic/news',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({sourceType:'selected-mp3-id3',artist:t.artist,title:t.title,album:t.album,publisher:t.publisher})});
+  const data=await response.json().catch(()=>({}));
+  if(!response.ok)throw new Error(data.error||'تعذر البحث عن الأخبار.');
+  const sources=(data.sources||[]).map(s=>'<li><a href="'+safeNewsUrl(s.url)+'" target="_blank" rel="noopener noreferrer">'+escapeHtml(s.title)+'</a></li>').join('');
+  const labelNote=t.publisher?'<p><small>اسم الناشر كما ورد في وسم الملف فقط (غير مؤكد استقلاليًا): '+escapeHtml(t.publisher)+'</small></p>':'';
+  renderGoogleSearchSuggestions(data.searchSuggestions);
+  target.innerHTML='<strong>أخبار '+escapeHtml(t.artist||'الفنان')+' — '+escapeHtml(t.displayTitle||t.title||'العمل')+'</strong>'+labelNote+'<p style="white-space:pre-wrap;line-height:1.9">'+escapeHtml(data.summary)+'</p><strong>المصادر والتقارير</strong><ul>'+sources+'</ul>'+'<small>نتائج بحث لهذا الطلب فقط؛ لم يتم حفظ بيانات ملفك أو تخزين نتائج البحث في مكتبة عامة.</small>';
+  renderTrackCredits(data.trackDetails||{},data.lyricsAttribution||null,data.translationAttribution||null,data.metadataSources||[]);
+ }catch(error){target.textContent='لم نتمكن من جلب الأخبار الآن: '+(error.message||'خطأ اتصال')+'. قد تكون خدمة البحث غير مفعّلة على الخادم بعد. مشغل الصوت مستمر.';}
+}
+</script>
+</body></html>
