@@ -30,11 +30,24 @@ export async function onRequest({ request, env }) {
     return json({ error: "خدمة أخبار MyMusic غير مهيأة بعد." }, 503);
   }
 
-  const length = Number(request.headers.get("Content-Length") || 0);
-  if (length > 8000) return json({ error: "الطلب أكبر من الحد المسموح." }, 413);
+  if (!env.MYMUSIC_NEWS_RATE_LIMITER || typeof env.MYMUSIC_NEWS_RATE_LIMITER.limit !== "function") {
+    return json({ error: "حماية معدل الطلبات غير مهيأة؛ تم إيقاف البحث لحماية الخدمة." }, 503);
+  }
+  const clientIp = request.headers.get("CF-Connecting-IP") || "unknown";
+  const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(clientIp));
+  const rateKey = Array.from(new Uint8Array(digest), byte => byte.toString(16).padStart(2, "0")).join("");
+  try {
+    const limit = await env.MYMUSIC_NEWS_RATE_LIMITER.limit({ key: rateKey });
+    if (!limit.success) return json({ error: "طلبات البحث كثيرة من هذا الاتصال. انتظر قليلًا ثم حاول." }, 429);
+  } catch {
+    return json({ error: "تعذر التحقق من حد الطلبات؛ تم إيقاف البحث مؤقتًا." }, 503);
+  }
 
+  let rawBody;
+  try { rawBody = await request.text(); } catch { return json({ error: "تعذر قراءة الطلب." }, 400); }
+  if (rawBody.length > 8000) return json({ error: "الطلب أكبر من الحد المسموح." }, 413);
   let body;
-  try { body = await request.json(); } catch { return json({ error: "صيغة الطلب غير صحيحة." }, 400); }
+  try { body = JSON.parse(rawBody); } catch { return json({ error: "صيغة الطلب غير صحيحة." }, 400); }
 
   const artist = clean(body.artist, 120);
   const title = clean(body.title, 160);
