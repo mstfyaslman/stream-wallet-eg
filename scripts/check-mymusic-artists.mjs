@@ -1,0 +1,27 @@
+import assert from "node:assert/strict";
+import fs from "node:fs";
+const html=fs.readFileSync("mymusic/artists.html","utf8");
+const api=fs.readFileSync("functions/api/mymusic/catalog.js","utf8");
+const sw=fs.readFileSync("mymusic/sw.js","utf8");
+assert.match(html,/id="searchForm"/);
+assert.match(html,/id="artistNews"/);
+assert.match(html,/id="favoriteArtists"/);
+assert.match(html,/id="createPlaylist"/);
+assert.match(html,/Provided courtesy of iTunes/);
+assert.match(html,/استمع كاملًا من المتجر/);
+assert.match(api,/type==="artists"/);
+assert.match(api,/type==="albums"/);
+assert.match(api,/type==="tracks"/);
+assert.match(api,/Unsupported store region/);
+assert.match(sw,/artists\.html/);
+assert.match(html,/id="artistAudio"/);
+assert.match(html,/class="player-dock"/);
+assert.match(html,/data-play-preview/);
+console.log("MyMusic global artist library checks passed.");
+
+assert.match(html,/استمع مجانًا من مصادر قانونية/);
+assert.match(html,/YouTube Music/);
+assert.match(html,/SoundCloud/);
+assert.match(html,/Jamendo Music/);
+assert.match(html,/YouTube Audio Library/);
+assert.match(html,/لا يعيد رفع أغاني هذه الخدمات/);

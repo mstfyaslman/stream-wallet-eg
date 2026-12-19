@@ -5,9 +5,12 @@ on:
     branches:
       - feature/mymusic-youtube-channel-connect
       - feature/mymusic-revenue-and-template-hub
+      - feature/mymusic-global-artist-library
   pull_request:
     branches:
       - feature/mymusic-youtube-channel-connect
+      - feature/mymusic-revenue-and-template-hub
+      - feature/mymusic-global-artist-library
       - feature/mymusic-ai-creator-studio-implementation
     paths:
       - "functions/api/mymusic-youtube.js"
@@ -16,11 +19,17 @@ on:
       - "scripts/check-mymusic-music-library.mjs"
       - "mymusic/youtube-studio.html"
       - "mymusic/index.html"
+      - "sitemap.xml"
+      - "mymusic/manifest.json"
       - "mymusic/creator-studio.html"
       - "mymusic/sw.js"
       - "mymusic/privacy.html"
       - "mymusic/terms.html"
       - "scripts/check-mymusic-youtube.mjs"
+      - "mymusic/artists.html"
+      - "functions/api/mymusic/catalog.js"
+      - "scripts/check-mymusic-artists.mjs"
+      - "mymusic/ARTIST-LIBRARY-AR.md"
       - "mymusic/revenue-and-templates.html"
       - "mymusic/REVENUE-PLAN-AR.md"
       - "scripts/check-mymusic-revenue.mjs"
@@ -40,3 +49,5 @@ jobs:
         run: node scripts/check-mymusic-music-library.mjs
       - name: Validate MyMusic revenue and templates page
         run: node scripts/check-mymusic-revenue.mjs
+      - name: Validate MyMusic global artist library
+        run: node scripts/check-mymusic-artists.mjs
