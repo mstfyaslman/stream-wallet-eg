@@ -66,8 +66,8 @@ export async function onRequest({ request, env }) {
     return answer ? json({ provider, answer }) : json({ error: "لم يُرجع Gemini إجابة نصية." }, 502);
   }
 
-  const openAiKey = env.MYMUSIC_OPENAI_API_KEY || env.OPENAI_API_KEY;
-  if (!openAiKey) return json({ error: "مفتاح OpenAI الخاص بـ MyMusic غير مضبوط في أسرار الخادم." }, 503);
+  const openAiKey = env.MYMUSIC_OPENAI_API_KEY;
+  if (!openAiKey) return json({ error: "مفتاح OpenAI المخصص لـ MyMusic غير مضبوط في أسرار الخادم." }, 503);
   const model = clean(env.MYMUSIC_OPENAI_MODEL || env.OPENAI_MODEL || "gpt-6.3-astra", 80);
   let response;
   try {
