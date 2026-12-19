@@ -44,7 +44,7 @@
 </main>
 <script>
 (()=>{'use strict';
-const $=id=>document.getElementById(id), api='/api/gemini';
+const $=id=>document.getElementById(id);
 const tabs=[...document.querySelectorAll('[data-tab]')],pages=[...document.querySelectorAll('.page')];
 tabs.forEach(b=>b.onclick=()=>{tabs.forEach(x=>x.classList.toggle('active',x===b));pages.forEach(p=>p.classList.toggle('hidden',p.id!==b.dataset.tab));});
 const codes='AD AE AF AG AL AM AO AR AT AU AZ BA BB BD BE BF BG BH BI BJ BN BO BR BS BT BW BY BZ CA CD CF CG CH CI CL CM CN CO CR CU CY CZ DE DK DO DZ EC EE EG ES ET FI FJ FR GA GB GH GR GT HK HR HU ID IE IL IN IQ IR IS IT JM JO JP KE KG KH KR KW KZ LB LK LT LU LV MA MC MD ME MG MK ML MM MN MX MY MZ NA NG NL NO NP NZ OM PA PE PH PK PL PR PT QA RO RS RU SA SD SE SG SI SK SN SO SY TH TN TR TW TZ UA UG US UY UZ VE VN YE ZA'.split(' ');
