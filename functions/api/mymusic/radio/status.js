@@ -30,7 +30,9 @@ export async function onRequest({ request, env }) {
           nowPlaying = {
             artist: clean(data.artist),
             title: clean(data.title),
-            album: clean(data.album)
+            album: clean(data.album),
+            lyrics: env.MYMUSIC_RADIO_LYRICS_LICENSE_CONFIRMED === "true" ? clean(data.lyrics, 1800) : "",
+            translation: env.MYMUSIC_RADIO_LYRICS_LICENSE_CONFIRMED === "true" ? clean(data.translation, 1800) : ""
           };
           if (!nowPlaying.artist && !nowPlaying.title) nowPlaying = null;
         }
