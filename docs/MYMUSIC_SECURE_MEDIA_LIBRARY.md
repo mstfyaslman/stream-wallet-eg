@@ -49,6 +49,13 @@
 - Saved song searches are stored in that visitor's browser storage only; they contain the selected artist/title/album/publisher text, never the audio file or phone path.
 - The Jotform community template/component intake is https://form.jotform.com/263522275392055. Contributions remain private for review and require rights confirmation and approval before they appear in the public template library.
 
+## MyMusic line-by-line Arabic translation
+- `functions/api/mymusic/translate.js` is a MyMusic-only Gemini translation endpoint; the MyMusic page must not call the shared `/api/gemini` route owned by the other Stream product.
+- Enable only after setting `MYMUSIC_TRANSLATION_ENABLED=true`, `GEMINI_API_KEY`, and the `MYMUSIC_NEWS_RATE_LIMITER` binding. Optional model override: `MYMUSIC_TRANSLATION_MODEL` (otherwise it uses the MyMusic news model or the documented default).
+- The visitor must supply text they have permission to translate. The endpoint caps request size and line count, uses same-origin checks and rate limiting, and returns no-store responses.
+- The prompt requests one Arabic translation line for each source line in the same order. If Gemini returns a different number of lines, the endpoint rejects the result rather than displaying a potentially misaligned translation.
+- This is line alignment, not word-level or timestamp synchronization. Timed lyrics/subtitles require a separately licensed timed source such as LRC/WebVTT and a track-matching integration.
+
 ## MyMusic AI Radio
 - The radio is designed to play in the page without an app or sign-in. It is not an active public broadcast until `MYMUSIC_RADIO_URL` points to a licensed HTTPS stream and `MYMUSIC_RADIO_LICENSE_CONFIRMED=true` is set after the broadcast permission is obtained.
 - `/api/mymusic/radio` redirects the audio player to the configured stream; this is a public stream endpoint, so it cannot make the stream URL secret from listeners. Prefer a provider-managed stream URL. Use a browser-supported audio format (for example MP3/AAC); HLS requires a compatible HLS player.
