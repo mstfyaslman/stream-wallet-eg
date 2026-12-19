@@ -9,6 +9,8 @@ on:
   pull_request:
     branches:
       - feature/mymusic-youtube-channel-connect
+      - feature/mymusic-revenue-and-template-hub
+      - feature/mymusic-global-artist-library
       - feature/mymusic-ai-creator-studio-implementation
     paths:
       - "functions/api/mymusic-youtube.js"
