@@ -66,18 +66,19 @@ export async function onRequest({ request, env }) {
     return answer ? json({ provider, answer }) : json({ error: "لم يُرجع Gemini إجابة نصية." }, 502);
   }
 
-  if (!env.MYMUSIC_OPENAI_API_KEY) return json({ error: "مفتاح OpenAI الخاص بـ MyMusic غير مضبوط في أسرار الخادم." }, 503);
-  const model = clean(env.MYMUSIC_OPENAI_MODEL || "gpt-6-luna", 80);
+  const openAiKey = env.MYMUSIC_OPENAI_API_KEY || env.OPENAI_API_KEY;
+  if (!openAiKey) return json({ error: "مفتاح OpenAI الخاص بـ MyMusic غير مضبوط في أسرار الخادم." }, 503);
+  const model = clean(env.MYMUSIC_OPENAI_MODEL || env.OPENAI_MODEL || "gpt-6.3-astra", 80);
   let response;
   try {
     response = await fetch("https://api.openai.com/v1/responses", {
       method: "POST",
-      headers: { "Content-Type": "application/json", "Authorization": "Bearer " + env.MYMUSIC_OPENAI_API_KEY },
+      headers: { "Content-Type": "application/json", "Authorization": "Bearer " + openAiKey },
       body: JSON.stringify({ model, instructions, input: prompt, max_output_tokens: 1200, store: false })
     });
   } catch { return json({ error: "تعذر الاتصال بمساعد OpenAI الآن." }, 502); }
   const data = await response.json().catch(() => ({}));
   if (!response.ok) return json({ error: response.status === 429 ? "حصة OpenAI وصلت إلى الحد الحالي؛ حاول لاحقًا." : "تعذر إكمال طلب ChatGPT. تحقق من صلاحية مفتاح API والنموذج." }, response.status === 429 ? 429 : 502);
-  const answer = (data.output || []).flatMap(item => item.content || []).filter(part => part.type === "output_text").map(part => part.text || "").join("\\n").trim();
+  const answer = (data.output || []).flatMap(item => item.content || []).filter(part => part.type === "output_text").map(part => part.text || "").join("\n").trim();
   return answer ? json({ provider, answer }) : json({ error: "لم يُرجع ChatGPT إجابة نصية." }, 502);
 }
