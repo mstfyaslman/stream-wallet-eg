@@ -37,6 +37,14 @@
 - Keep news and trivia distinct: verified news vs. clearly labelled light entertainment.
 - Use MyMusic branding, dark black/navy surfaces, burgundy/red accents; no gold, cyan, or purple.
 
+
+## In-site AI assistant and creator studio
+- `functions/api/mymusic/assistant.js` is a separate MyMusic route for visitor-selected ChatGPT or Gemini text assistance. It does not reuse the Stream Wallet OpenAI/Gemini routes and never sends the selected MP3 bytes, original filename, device identifier, or file path.
+- Before enabling it in Cloudflare, configure `MYMUSIC_ASSISTANT_ENABLED=true`, `MYMUSIC_NEWS_RATE_LIMITER`, `GEMINI_API_KEY`, and the separate `MYMUSIC_OPENAI_API_KEY` secret. Optional model overrides are `MYMUSIC_GEMINI_MODEL` and `MYMUSIC_OPENAI_MODEL`. The route fails closed when disabled, rate limiting is missing, or a provider key is absent.
+- OpenAI requests use the Responses API with `store:false`; Gemini requests use GenerateContent. API use can incur provider charges. The site must disclose this before offering paid AI usage to visitors; never expose provider keys in browser code.
+- The MyMusic Studio motion creator renders an animated waveform video locally in the browser. Audio is included only when the browser supports capturing the selected local audio stream; otherwise the export is silent and the UI reports that limitation. Native share-sheet handoff or manual upload is not the same as direct social publishing.
+- Direct Facebook/YouTube/Instagram publishing and follower analytics require each visitor's explicit OAuth authorization, the platforms' approved scopes, and their current API review. Do not claim these functions are live until verified.
+
 ## Current known blockers
 - No confirmed MyMusic authentication provider or OAuth credentials are configured.
 - No confirmed private R2 bucket binding/upload API is configured.
