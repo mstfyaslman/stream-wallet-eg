@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080a10">
+<meta name="description" content="استوديو MyMusic AI المجاني لتصميم منشورات الموسيقى والفنانين وتصديرها على جهازك.">
+<title>استوديو MyMusic AI المجاني</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#080a10;--panel:#111622;--line:#293243;--red:#c9344d;--ink:#f4f5f8;--muted:#a6afbf}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Cairo,system-ui,sans-serif}.wrap{width:min(1200px,96%);margin:auto;padding:16px 0 40px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding:8px 0 15px}.brand{font-size:25px;font-weight:900}.brand b{color:var(--red)}a{color:#f08092}.layout{display:grid;grid-template-columns:minmax(240px,310px) minmax(0,1fr);gap:14px;margin-top:15px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;min-width:0}.panel h2{font-size:17px;margin:0 0 10px}.field{display:grid;gap:5px;margin:10px 0}.field label{font-size:12px;color:var(--muted)}input,select,button{font:inherit}input,select{width:100%;background:#090e18;color:var(--ink);border:1px solid #374256;border-radius:8px;padding:9px}.btn{border:1px solid var(--line);background:#1a2230;color:var(--ink);padding:9px 12px;border-radius:9px;cursor:pointer;font-weight:700}.btn.primary{background:var(--red);border-color:var(--red)}.btn:disabled{opacity:.45;cursor:not-allowed}.actions{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0}.hint{font-size:11px;color:var(--muted);line-height:1.8}.canvas-wrap{display:flex;justify-content:center;align-items:flex-start;background:#080b12;border:1px solid var(--line);border-radius:12px;padding:12px;min-height:300px;overflow:auto}.canvas-wrap canvas{max-width:100%;height:auto!important;touch-action:none}.status{font-size:12px;color:var(--muted);padding:9px;background:#0b111b;border-right:3px solid var(--red);border-radius:7px;margin-top:10px}.templates{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.templates button{min-height:58px}.back{font-size:12px;text-decoration:none}.tag{color:#d5dbe5;font-size:11px}@media(max-width:760px){.layout{grid-template-columns:1fr}.canvas-wrap{min-height:200px;padding:7px}.templates{grid-template-columns:repeat(3,1fr)}}
+</style>
+<script src="https://unpkg.com/konva@10.14.0/konva.min.js" defer></script>
+</head>
+<body><main class="wrap">
+<header class="top"><div><div class="brand">My<b>Music</b> AI · Studio</div><span class="tag">استوديو تصميم مجاني داخل الموقع</span></div><a class="back" href="/mymusic.html">العودة إلى مجلة MyMusic</a></header>
+<div class="layout">
+<aside class="panel">
+<h2>ابدأ بتصميمك</h2>
+<div class="field"><label for="format">مقاس التصميم</label><select id="format"><option value="square">منشور مربع · 1:1</option><option value="story">قصة / Reel · 9:16</option><option value="wide">صورة YouTube · 16:9</option></select></div>
+<div class="templates">
+<button class="btn" data-template="artist">فنان</button><button class="btn" data-template="release">إصدار جديد</button><button class="btn" data-template="quote">اقتباس</button>
+</div>
+<div class="field"><label for="headline">العنوان</label><input id="headline" maxlength="90" value="NEW MUSIC"></div>
+<div class="field"><label for="subline">سطر إضافي</label><input id="subline" maxlength="120" value="Discover the sound"></div>
+<div class="field"><label for="textColor">لون النص</label><input id="textColor" type="color" value="#ffffff"></div>
+<div class="field"><label for="background">لون الخلفية</label><input id="background" type="color" value="#111622"></div>
+<div class="actions"><button class="btn" id="applyText">تحديث النص</button><button class="btn" id="addText">إضافة نص</button></div>
+<div class="field"><label for="photo">إضافة صورة من جهازك</label><input id="photo" type="file" accept="image/png,image/jpeg,image/webp"></div>
+<div class="actions"><button class="btn" id="addShape">إضافة شكل</button><button class="btn" id="delete" disabled>حذف العنصر المحدد</button></div>
+<div class="actions"><button class="btn" id="reset">إعادة التصميم</button><button class="btn primary" id="export">تصدير PNG</button></div>
+<p class="hint">اسحب العناصر لتحريكها، واضغط على العنصر لتحديده ثم استخدم مقابض الزوايا لتغيير حجمه. الملفات والصور تبقى داخل متصفحك ولا تُرفع إلى خادم MyMusic.</p>
+<div class="status" id="status" role="status" aria-live="polite">جارٍ تجهيز محرر التصميم…</div>
+</aside>
+<section class="panel">
+<h2>مساحة التصميم <span class="tag">اضغط واسحب العناصر</span></h2>
+<div class="canvas-wrap"><div id="stage"></div></div>
+<p class="hint">التصميم مجاني بدون اشتراك أو علامة مائية من محرر Konva. قد تحتاج اتصال إنترنت لتحميل مكتبة المحرر والخطوط في أول مرة.</p>
+</section>
+</div>
+</main>
+<script>
+(()=>{'use strict';
+const $=id=>document.getElementById(id);
+let stage=null,layer=null,transformer=null,titleNode=null,subNode=null,selected=null,ready=false;
+const dims={square:[720,720],story:[405,720],wide:[720,405]};
+function status(message){$('status').textContent=message}
+function select(node){selected=node;transformer.nodes(node?[node]:[]);$('delete').disabled=!node;layer.batchDraw()}
+function addTextNode(text,x,y,size,color,opts={}){const node=new Konva.Text({x,y,text,fontFamily:'Cairo',fontSize:size,fill:color,draggable:true,width:stage.width()-48,align:opts.align||'center',direction:opts.direction||'ltr',lineHeight:1.25,wrap:'word',...opts});node.on('click tap',()=>select(node));node.on('dragstart',()=>select(node));layer.add(node);return node}
+function drawTemplate(kind='artist'){if(!ready)return;const [w,h]=dims[$('format').value];if(stage){stage.destroy();}stage=new Konva.Stage({container:'stage',width:w,height:h});layer=new Konva.Layer();stage.add(layer);const bg=new Konva.Rect({x:0,y:0,width:w,height:h,fill:$('background').value,listening:false});layer.add(bg);
+const accent=new Konva.Rect({x:Math.round(w*.08),y:Math.round(h*.12),width:w*.84,height:Math.max(7,Math.round(h*.012)),fill:'#c9344d',cornerRadius:5,draggable:true});accent.on('click tap',()=>select(accent));layer.add(accent);
+const title=kind==='release'?'OUT NOW':kind==='quote'?'MUSIC IS LIFE':'ARTIST SPOTLIGHT';
+titleNode=addTextNode($('headline').value||title,24,Math.round(h*.36),Math.max(30,Math.round(w*.075)),$('textColor').value,{fontStyle:'bold'});
+subNode=addTextNode($('subline').value||'Discover the sound',24,Math.round(h*.54),Math.max(17,Math.round(w*.032)),$('textColor').value,{opacity:.86});
+const footer=addTextNode('MyMusic AI',24,h-55,17,'#e7a1ad',{fontStyle:'bold'});footer.listening(false);footer.draggable(false);
+transformer=new Konva.Transformer({rotateEnabled:true,enabledAnchors:['top-left','top-right','bottom-left','bottom-right'],borderStroke:'#e8798c',anchorStroke:'#fff',anchorFill:'#c9344d',anchorSize:9});layer.add(transformer);select(null);layer.draw();status('القالب جاهز. عدّل النصوص أو أضف صورتك وعناصر جديدة.')}
+function addCustomText(){const value=prompt('اكتب النص الذي تريد إضافته:');if(!value)return;const node=addTextNode(value,35,Math.round(stage.height()*.68),30,$('textColor').value,{fontStyle:'bold'});select(node);layer.draw()}
+function addPhoto(file){if(!file||!/^image\/(png|jpeg|webp)$/.test(file.type)){status('اختر صورة PNG أو JPG أو WebP.');return;}if(file.size>12*1024*1024){status('حجم الصورة أكبر من 12 ميجابايت.');return;}const url=URL.createObjectURL(file);const img=new Image();img.onload=()=>{const maxW=stage.width()*.68,maxH=stage.height()*.48,scale=Math.min(maxW/img.width,maxH/img.height,1);const node=new Konva.Image({image:img,x:(stage.width()-img.width*scale)/2,y:(stage.height()-img.height*scale)/2,width:img.width*scale,height:img.height*scale,draggable:true});node.on('click tap',()=>select(node));layer.add(node);node.moveToBottom();layer.children[0].moveToBottom();select(node);layer.draw();URL.revokeObjectURL(url);status('أضيفت الصورة محليًا. لم يتم رفعها إلى الإنترنت.');};img.onerror=()=>{URL.revokeObjectURL(url);status('تعذر قراءة الصورة. جرّب ملفًا آخر.');};img.src=url}
+function exportPNG(){if(!stage)return;select(null);layer.draw();const url=stage.toDataURL({pixelRatio:1.5,mimeType:'image/png'});const a=document.createElement('a');a.href=url;a.download='mymusic-ai-design.png';document.body.appendChild(a);a.click();a.remove();status('تم تجهيز صورة PNG للتنزيل على جهازك.')}
+function boot(){if(!window.Konva){status('تعذر تحميل محرر التصميم. تحقق من الاتصال ثم أعد تحميل الصفحة.');return;}ready=true;drawTemplate();}
+$('format').addEventListener('change',()=>drawTemplate());
+document.querySelectorAll('[data-template]').forEach(b=>b.addEventListener('click',()=>{const names={artist:'ARTIST SPOTLIGHT',release:'NEW RELEASE · OUT NOW',quote:'MUSIC IS LIFE'};$('headline').value=names[b.dataset.template];$('subline').value='Discover the sound';drawTemplate(b.dataset.template)}));
+$('applyText').addEventListener('click',()=>{if(!ready)return;titleNode.text($('headline').value);subNode.text($('subline').value);titleNode.fill($('textColor').value);subNode.fill($('textColor').value);layer.draw();status('تم تحديث النصوص.')});
+$('addText').addEventListener('click',()=>ready&&addCustomText());
+$('photo').addEventListener('change',e=>ready&&addPhoto(e.target.files?.[0]));
+$('addShape').addEventListener('click',()=>{if(!ready)return;const shape=new Konva.Rect({x:stage.width()*.38,y:stage.height()*.68,width:stage.width()*.24,height:Math.max(35,stage.height()*.07),fill:'#c9344d',cornerRadius:12,draggable:true});shape.on('click tap',()=>select(shape));layer.add(shape);select(shape);layer.draw()});
+$('delete').addEventListener('click',()=>{if(selected&&selected!==titleNode&&selected!==subNode){selected.destroy();select(null);layer.draw();status('تم حذف العنصر المحدد.')}else if(selected){status('استخدم تحديث النص لتغيير العنوان أو السطر الإضافي.')}});
+$('reset').addEventListener('click',()=>drawTemplate());
+$('export').addEventListener('click',exportPNG);
+$('background').addEventListener('input',()=>{if(layer?.children[0]){layer.children[0].fill($('background').value);layer.draw()}});
+if(document.readyState==='complete')boot();else window.addEventListener('load',boot,{once:true});
+})();
+</script>
+</body></html>
