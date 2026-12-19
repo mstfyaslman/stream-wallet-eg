@@ -5,10 +5,13 @@ on:
     branches:
       - feature/mymusic-youtube-channel-connect
       - feature/mymusic-revenue-and-template-hub
+      - feature/mymusic-global-artist-hub
   pull_request:
     branches:
       - feature/mymusic-youtube-channel-connect
       - feature/mymusic-ai-creator-studio-implementation
+      - feature/mymusic-revenue-and-template-hub
+      - feature/mymusic-global-artist-hub
     paths:
       - "functions/api/mymusic-youtube.js"
       - "functions/api/translate-captions.js"
