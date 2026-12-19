@@ -15,3 +15,10 @@ assert.match(api,/type==="tracks"/);
 assert.match(api,/Unsupported store region/);
 assert.match(sw,/artists\.html/);
 console.log("MyMusic global artist library checks passed.");
+
+assert.match(html,/استمع مجانًا من مصادر قانونية/);
+assert.match(html,/YouTube Music/);
+assert.match(html,/SoundCloud/);
+assert.match(html,/Jamendo Music/);
+assert.match(html,/YouTube Audio Library/);
+assert.match(html,/لا يعيد رفع أغاني هذه الخدمات/);
