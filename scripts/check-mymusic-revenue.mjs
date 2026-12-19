@@ -27,4 +27,7 @@ assert.match(home, /https:\/\/streamwallet-eg\.com\/mymusic\//);
 assert.match(manifest, /"short_name": "MyMusic AI"/);
 assert.match(sitemap, /https:\/\/streamwallet-eg\.com\/mymusic\/artists\.html/);
 assert.match(sitemap, /https:\/\/streamwallet-eg\.com\/mymusic\/creator-studio\.html/);
+assert.match(home, /href="https:\/\/streamwallet-eg\.com\/mymusic\/" aria-label="MyMusic AI/);
+assert.match(home, /href="\/mymusic\/creator-studio\.html" data-ar="مركز MyMusic"/);
+assert.doesNotMatch(home, /jotform\.com\/app\/263516151985564/);
 console.log("MyMusic revenue and templates checks passed.");
