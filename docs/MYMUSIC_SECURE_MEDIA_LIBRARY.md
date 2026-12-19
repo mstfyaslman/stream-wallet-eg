@@ -44,9 +44,20 @@
 - OpenAI requests use the Responses API with `store:false`; Gemini requests use GenerateContent. API use can incur provider charges. The site must disclose this before offering paid AI usage to visitors; never expose provider keys in browser code.
 - The MyMusic Studio motion creator renders an animated waveform video locally in the browser. Audio is included only when the browser supports capturing the selected local audio stream; otherwise the export is silent and the UI reports that limitation. Native share-sheet handoff or manual upload is not the same as direct social publishing.
 - Direct Facebook/YouTube/Instagram publishing and follower analytics require each visitor's explicit OAuth authorization, the platforms' approved scopes, and their current API review. Do not claim these functions are live until verified.
+- A visitor may create an animated MyMusic-branded post locally and use the device share sheet or download it. This is not direct platform publishing and does not reveal the visitor's audience/follower list.
+- An optional display alias may change the title shown in MyMusic layouts only. News lookup, artist attribution, copyright and licence fields must retain the original ID3 title and artist values.
+- Saved song searches are stored in that visitor's browser storage only; they contain the selected artist/title/album/publisher text, never the audio file or phone path.
+- The Jotform community template/component intake is https://form.jotform.com/263522275392055. Contributions remain private for review and require rights confirmation and approval before they appear in the public template library.
+
+## MyMusic AI Radio
+- The radio is designed to play in the page without an app or sign-in. It is not an active public broadcast until `MYMUSIC_RADIO_URL` points to a licensed HTTPS stream and `MYMUSIC_RADIO_LICENSE_CONFIRMED=true` is set after the broadcast permission is obtained.
+- `/api/mymusic/radio` redirects the audio player to the configured stream; this is a public stream endpoint, so it cannot make the stream URL secret from listeners. Prefer a provider-managed stream URL. Use a browser-supported audio format (for example MP3/AAC); HLS requires a compatible HLS player.
+- Optional `MYMUSIC_RADIO_METADATA_URL` may point to an owner-configured HTTPS JSON feed with current `artist`, `title`, and `album` fields. The status endpoint exposes only these cleaned fields. Lyrics and translation are returned only when `MYMUSIC_RADIO_LYRICS_LICENSE_CONFIRMED=true` and the configured metadata feed supplies them under a valid licence. The app must not invent current-track metadata or reproduce unlicensed lyrics.
+- The radio has no login gate. Rights confirmation is a server-side launch condition, not a listener sign-in requirement.
 
 ## Current known blockers
 - No confirmed MyMusic authentication provider or OAuth credentials are configured.
+- No licensed radio stream URL, rights confirmation, or now-playing/lyrics metadata feed has been configured.
 - No confirmed private R2 bucket binding/upload API is configured.
 - Existing mymusic.html local file selection creates browser object URLs only; it does not upload files to MyMusic.
 - MyMusic news endpoint, Gemini model access, rate-limiter binding, and Google Search grounding must be deployed and tested before claiming live news works. The shared `/api/gemini` route belongs to Stream Wallet and must not be modified for MyMusic news.
