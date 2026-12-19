@@ -46,11 +46,13 @@
 <script>
 let demoPaused=true;
 let myMusicSelectedTracks=[];
+const myMusicAudio=document.getElementById('audioPlayer');
+if(myMusicAudio){myMusicAudio.addEventListener('play',()=>{document.getElementById('playBtn').textContent='Ⅱ';demoPaused=false;});myMusicAudio.addEventListener('pause',()=>{document.getElementById('playBtn').textContent='▶';demoPaused=true;});myMusicAudio.addEventListener('ended',()=>{document.getElementById('playBtn').textContent='▶';demoPaused=true;});}
 function openLogin(){document.getElementById('loginModal').classList.add('open')}
 function closeLogin(){document.getElementById('loginModal').classList.remove('open')}
 function demoLogin(v){alert('هذه معاينة فقط. تسجيل الدخول عبر '+v+' غير موصول بعد.');}
 function demoPlay(a,b){document.getElementById('playingTitle').textContent=a;document.getElementById('playingSub').textContent=b+' · اختر ملفًا محليًا للتشغيل أو انتقل لمصدر مرخّص';document.getElementById('playBtn').textContent='▶';}
-function toggleDemo(){demoPaused=!demoPaused;document.getElementById('playBtn').textContent=demoPaused?'▶':'Ⅱ';}
+function toggleDemo(){const audio=document.getElementById('audioPlayer');if(!audio||!audio.src){document.getElementById('shareStatus')?.textContent='اختر ملف MP3 أولاً لبدء الاستماع.';return;}if(audio.paused){audio.play().catch(()=>{document.getElementById('playingSub').textContent='اضغط تشغيل من مشغل الصوت للسماح بالاستماع.';});}else{audio.pause();}}
 function filterRegion(region,el){document.querySelectorAll('.quick .pill').forEach(x=>x.classList.remove('active'));el.classList.add('active');document.querySelectorAll('#musicCards .card').forEach(c=>c.classList.toggle('hidden',region!=='all'&&c.dataset.region!==region));}
 function decodeID3Text(bytes){
  const enc=bytes[0]||0, data=bytes.slice(1);
