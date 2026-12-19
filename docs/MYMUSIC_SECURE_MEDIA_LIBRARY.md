@@ -1,0 +1,41 @@
+# MyMusic secure media library — implementation plan
+
+## Scope and separation
+- MyMusic is an independent music magazine and user media library.
+- Do not alter Stream Wallet / Stream Sales behavior, credentials, routes, or branding.
+- Never put private user audio/video files in Git, GitHub releases, or public static assets.
+
+## Phone-to-site import
+- The browser can only read files the user explicitly selects through the Android file picker (or a separately authorized Google Drive picker).
+- Selected files must be uploaded to a private Cloudflare R2 bucket through an authenticated Worker/API route. The current static player uses browser object URLs only; it does not upload files.
+- Upload must fail closed until authentication and the R2 binding are configured. Do not simulate success.
+- Require an explicit ownership/licence declaration and moderation status before any user upload can be published or shared.
+- Keep original private uploads private. Create a separate publication derivative only after rights review and user consent.
+
+## Privacy and security controls
+- Enforce authenticated ownership checks on every read, write, delete, and share operation.
+- Allowlist audio/video MIME types and inspect file signatures; enforce file-size and duration limits; rate-limit uploads; scan files before processing.
+- Store objects under random opaque identifiers, never user filenames or public predictable paths.
+- Strip GPS, device, filesystem-path, and other personal metadata from publication derivatives. Preserve required artist, title, album, copyright, and licence attribution fields.
+- Keep storage bucket private; use short-lived signed playback/download URLs. Never expose R2 credentials, API secrets, internal object keys, or phone metadata.
+- Use HTTPS, CSRF protections, strict CORS, secure session cookies, audit logs, and abuse reporting.
+- A website cannot secure the entire Android phone or inspect unrelated files. It can protect only data the user explicitly shares with MyMusic.
+
+## Download experience
+- Offer download only when the recording and any associated artwork/lyrics/translation are licensed for that use.
+- Set safe download filename from approved artist/title/album metadata, not the phone's original path.
+- Embed approved artist/title/album metadata in the downloadable copy where format support permits; offer translation as a separate UTF-8 SRT/VTT/TXT file when a verified timed or text translation exists.
+- Never fabricate lyrics or translations. Display rights/source information.
+
+## Magazine experience
+- Arabic and international discovery, artist profiles, albums/playlists, release coverage, sourced news, and light music trivia.
+- News/trivia should refresh on page open only through a configured, source-grounded provider; display source links and timestamps. Do not invent stories or present unsourced jokes as news.
+- Keep news and trivia distinct: verified news vs. clearly labelled light entertainment.
+- Use MyMusic branding, dark black/navy surfaces, burgundy/red accents; no gold, cyan, or purple.
+
+## Current known blockers
+- No confirmed MyMusic authentication provider or OAuth credentials are configured.
+- No confirmed private R2 bucket binding/upload API is configured.
+- Existing mymusic.html local file selection creates browser object URLs only; it does not upload files to MyMusic.
+- Gemini endpoint availability and web-search grounding must be tested before claiming automatic news works.
+- Jotform artist submission form is for submissions/review, not a substitute for the private user library.
