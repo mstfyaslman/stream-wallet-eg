@@ -24,6 +24,9 @@ on:
       - "mymusic/revenue-and-templates.html"
       - "mymusic/REVENUE-PLAN-AR.md"
       - "scripts/check-mymusic-revenue.mjs"
+      - "functions/api/mymusic-artists.js"
+      - "mymusic/artists.html"
+      - "scripts/check-mymusic-artists.mjs"
       - ".github/workflows/mymusic-youtube-check.yml"
 
 jobs:
@@ -40,3 +43,5 @@ jobs:
         run: node scripts/check-mymusic-music-library.mjs
       - name: Validate MyMusic revenue and templates page
         run: node scripts/check-mymusic-revenue.mjs
+      - name: Validate MyMusic global artist hub
+        run: node scripts/check-mymusic-artists.mjs
