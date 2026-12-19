@@ -55,7 +55,7 @@ jobs:
                 process.exit(1);
               }
             }
-            const scripts = [...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)];
+            const scripts = [...html.matchAll(/<script\\b[^>]*>([\\s\\S]*?)<\\/script>/gi)];
             for (const [index, match] of scripts.entries()) {
               try {
                 new vm.Script(match[1], { filename: file + ':script-' + (index + 1) });
@@ -65,15 +65,22 @@ jobs:
               }
             }
           }
-          for (const file of ['index.html', 'wallet.html', 'payment-plans.html', 'scheduled-payments.html']) {
+          // The root page is now a platform chooser. Wallet navigation belongs to wallet.html.
+          for (const file of ['wallet.html', 'payment-plans.html', 'scheduled-payments.html']) {
             const html = fs.readFileSync(file, 'utf8');
             if (!html.includes('telecom-partners.html')) {
               console.error('Missing partners navigation link in ' + file);
               process.exit(1);
             }
           }
+          const chooser = fs.readFileSync('index.html', 'utf8');
+          for (const marker of ['MyMusic', 'Stream Wallet', 'mymusic.html', 'streamwallet-eg.com']) {
+            if (!chooser.includes(marker)) {
+              console.error('Missing platform chooser marker ' + marker + ' in index.html');
+              process.exit(1);
+            }
+          }
           for (const [file, required] of [
-            ['index.html', ['embassy-services.html', 'payment-services.html', 'diplomatic-payments-entry']],
             ['sites-directory.html', ['embassy-services.html', 'payment-services.html', 'service-payment.html']],
             ['government-services.html', ['embassy-services.html', 'payment-services.html']],
             ['national-services-travel.html', ['embassy-services.html']]
@@ -86,7 +93,7 @@ jobs:
               }
             }
           }
-          console.log('All wallet, economy, and global-market pages plus embedded JavaScript syntax are valid.');
+          console.log('Platform chooser, wallet navigation, partner pages, and embedded JavaScript syntax are valid.');
           NODE
 
       - name: Run payment integration safety tests
