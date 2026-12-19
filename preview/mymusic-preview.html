@@ -35,7 +35,8 @@
 <div id="artistNewsResult" class="notice" aria-live="polite">اختر أغنية لعرض أحدث أخبار فنانها والعمل نفسه، مع المصادر والتواريخ.</div>
 <p class="notice">لن نبحث عن شركات إنتاج أخرى. إذا لم يوجد اسم شركة/ناشر في وسم TPUB داخل ملف MP3، فلن نعرض أخبار شركات إنتاج.</p>
 </div></div><div class="panel"><h2>مجلة لا تتوقف</h2><p class="notice">تصفح ملفات الفنانين، قصص الألبومات، حكايات صناعة الموسيقى، مقابلات وروابط رسمية. يمكن فتح الأخبار تلقائياً عند دخول المستمع بعد تفعيل خدمة الأخبار ومصادرها.</p><button class="btn hot" onclick="alert('هذه وظيفة تجريبية؛ التحديث التلقائي يحتاج ربط مصدر أخبار موثوق.')">تحديث المجلة</button></div></section>
-<section class="section" id="studio"><div class="section-head"><div><h2>MyMusic Studio</h2><p>ملفاتك، ألبوماتك، الترجمات ومشاركة أعمالك.</p></div><span class="tag">مساحة المستخدم</span></div><div class="studio"><div class="drop"><strong>أضف موسيقاك من جهازك</strong><p class="notice">اختر ملفات MP3. التشغيل وقراءة بيانات ID3 يتمان محليًا في المتصفح؛ لا يُرفع الملف إلى الخادم.</p><input id="localFiles" type="file" accept=".mp3,audio/mpeg" multiple onchange="previewFiles(this.files)"><div id="filePreview" class="notice">لم تختر ملفات بعد.</div></div><div class="panel"><strong>بيانات العمل قبل النشر</strong><input class="field" placeholder="اسم الفنان"><input class="field" placeholder="اسم الأغنية"><input class="field" placeholder="اسم الألبوم"><select class="field"><option>لغة العمل</option><option>English</option><option>Hindi</option><option>Other</option></select><label class="notice"><input type="checkbox"> أؤكد امتلاكي الحقوق أو تصريحاً يتيح الرفع والنشر.</label><p class="notice">النشر العام والتنزيل والترجمة لا تتم إلا بعد مراجعة الحقوق والموافقة.</p><button class="btn hot" onclick="alert('إرسال الطلب يحتاج ربط التخزين الآمن ونموذج المراجعة. استخدم نموذج تقديم الأعمال المنشور حالياً من رابط Jotform.')">تقديم للمراجعة</button></div></div></section>
+<section class="section" id="studio"><div class="section-head"><div><h2>MyMusic Studio</h2><p>ملفاتك، ألبوماتك، الترجمات ومشاركة أعمالك.</p></div><span class="tag">مساحة المستخدم</span></div><div class="studio"><div class="drop"><strong>أضف موسيقاك من جهازك</strong><p class="notice">اختر ملفات MP3. التشغيل وقراءة بيانات ID3 يتمان محليًا في المتصفح؛ لا يُرفع الملف إلى الخادم.</p><input id="localFiles" type="file" accept=".mp3,audio/mpeg" multiple onchange="previewFiles(this.files)"><div id="filePreview" class="notice">لم تختر ملفات بعد.</div></div><div class="panel"><strong>بيانات العمل قبل النشر</strong><input class="field" placeholder="اسم الفنان"><input class="field" placeholder="اسم الأغنية"><input class="field" placeholder="اسم الألبوم"><select class="field"><option>لغة العمل</option><option>English</option><option>Hindi</option><option>Other</option></select><label class="notice"><input type="checkbox"> أؤكد امتلاكي الحقوق أو تصريحاً يتيح الرفع والنشر.</label><p class="notice">النشر العام والتنزيل والترجمة لا تتم إلا بعد مراجعة الحقوق والموافقة.</p><a class="btn hot" style="display:inline-block;text-decoration:none" href="https://form.jotform.com/263522144575053" target="_blank" rel="noopener noreferrer">تقديم عمل للمراجعة عبر Jotform</a></div></div>
+<div class="panel" style="margin-top:14px"><div class="section-head"><div><h3>استوديو المنشورات الفريد</h3><p>أنشئ فيديو ترويجيًا متحركًا من بيانات الأغنية المختارة، ثم اختر وجهة المشاركة.</p></div><span class="tag">MyMusic Motion</span></div><div class="studio"><div><div class="wave-share" id="shareWave" aria-label="موجة صوتية متحركة"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><canvas id="shareCanvas" width="1080" height="1080" class="hidden"></canvas><p class="notice" id="shareTrackLabel">اختر ملف MP3 أولاً ليظهر اسم الفنان والأغنية من وسوم الملف.</p></div><div><label class="notice" for="socialPlatform">منصة المشاركة</label><select id="socialPlatform" class="field"><option value="facebook">Facebook</option><option value="youtube">YouTube</option><option value="instagram">Instagram</option><option value="tiktok">TikTok</option><option value="x">X</option></select><label class="notice" for="shareCaption">نص المنشور</label><textarea id="shareCaption" class="field" rows="3">اكتشفوا الموسيقى على MyMusic AI — استمعوا واقرؤوا أخبار الفنان.</textarea><div class="actions"><button class="btn hot" onclick="createMotionPost()">إنشاء فيديو متحرك</button><button class="btn" onclick="shareMotionPost()">مشاركة</button></div><div id="shareStatus" class="notice" aria-live="polite">الفيديو يُنشأ محليًا على جهازك. النشر المباشر وإحصاءات الجمهور يتطلبان ربط حساب المنصة وموافقتك.</div></div></div></div></section>
 <section class="section wide"><div class="panel"><h2>ترجمة داخل تجربة المشاهدة</h2><p class="notice">ترجمة متزامنة على الفيديو عند توافر ملف ترجمة بتوقيتات صحيحة، مع خيار تنزيل ملف ترجمة مستقل عندما تسمح الحقوق.</p><div class="list"><div class="listitem"><div class="thumb">CC</div><div><strong>ترجمة على الشاشة</strong><small>عربي · English · لغات متعددة</small></div></div><div class="listitem"><div class="thumb">⇩</div><div><strong>ملف ترجمة منفصل</strong><small>SRT / VTT / TXT حسب المادة المتاحة</small></div></div></div></div><div class="panel"><h2>مكتبتك الخاصة</h2><p class="notice">قوائمك المفضلة، ألبوماتك، سجل الاستماع والتنزيلات المسموح بها. لا تُكشف ملفاتك أو بيانات هاتفك أو مسارات التخزين للمستخدمين الآخرين.</p><button class="btn" onclick="openLogin()">الدخول إلى مكتبتي</button></div></section>
 <section class="section"><div class="section-head"><div><h2>المشاركة بطابع MyMusic</h2><p>بطاقات مشاركة أنيقة للأغاني والألبومات والقوائم، مع رابط يرجع إلى صفحة العمل في MyMusic.</p></div></div><div class="cards"><article class="card"><div class="cover">📲</div><h3>بطاقة أغنية</h3><p>غلاف واسم الفنان ورابط الاستماع.</p></article><article class="card"><div class="cover">🎨</div><h3>قالب ألبوم</h3><p>تصميم ترويجي مناسب للشبكات الاجتماعية.</p></article><article class="card"><div class="cover">📈</div><h3>لحظات وإحصائيات</h3><p>ملخصات مشاركة عندما تتوفر بيانات موثوقة.</p></article><article class="card"><div class="cover">🔗</div><h3>رابط MyMusic</h3><p>المشاركة تقود المستخدم إلى الاستماع داخل الموقع.</p></article></div></section>
 <div class="playerbar"><div class="thumb">♫</div><div class="meta"><strong id="playingTitle">اختر ملفًا صوتيًا من جهازك أو قائمة مرخصة</strong><small id="playingSub">المشغل التجريبي — الملفات المحلية لا تُرفع للخادم</small><audio id="audioPlayer" controls style="width:100%;max-width:330px;height:32px;display:block;margin-top:5px"></audio></div><button class="play" onclick="toggleDemo()" id="playBtn">▶</button></div>
@@ -84,6 +85,57 @@ async function readMp3Tags(file){
  }
  return tags;
 }
+
+let motionVideoBlob=null;
+function updateShareTrackLabel(){
+ const t=myMusicSelectedTracks[0];if(!t)return;
+ const label=[t.artist,t.title].filter(Boolean).join(' — ');
+ document.getElementById('shareTrackLabel').textContent=label||'بيانات الفنان والأغنية غير مكتملة في ملف MP3.';
+ document.getElementById('shareCaption').value=(label?label+'\\n':'')+'استمعوا واقرؤوا أحدث أخبار الفنان على MyMusic AI.';
+}
+function drawMotionFrame(ctx,w,h,t,track){
+ const g=ctx.createLinearGradient(0,0,w,h);g.addColorStop(0,'#090b13');g.addColorStop(.55,'#24101c');g.addColorStop(1,'#101a2b');
+ ctx.fillStyle=g;ctx.fillRect(0,0,w,h);
+ ctx.fillStyle='rgba(220,55,83,.10)';ctx.beginPath();ctx.arc(w*.78,h*.24,180+Math.sin(t/250)*20,0,Math.PI*2);ctx.fill();
+ ctx.textAlign='center';ctx.fillStyle='#f7f7fb';ctx.font='900 66px system-ui';ctx.fillText('MyMusic AI',w/2,h*.19);
+ ctx.fillStyle='#f27a91';ctx.font='700 28px system-ui';ctx.fillText('GLOBAL MUSIC MAGAZINE',w/2,h*.25);
+ ctx.fillStyle='#fff';ctx.font='800 48px system-ui';ctx.fillText((track.title||'DISCOVER MUSIC').slice(0,32),w/2,h*.54);
+ ctx.fillStyle='#c6cbd5';ctx.font='600 34px system-ui';ctx.fillText((track.artist||'MyMusic AI').slice(0,40),w/2,h*.61);
+ const bars=72,base=h*.78;for(let i=0;i<bars;i++){const phase=(i/bars)*Math.PI*8+t/240;const amp=18+Math.abs(Math.sin(phase)*Math.cos(phase*.43))*75;ctx.fillStyle=i%3===0?'#f16a83':'#b42e4b';ctx.fillRect(w*.13+i*(w*.74/bars),base-amp,Math.max(4,w*.006),amp*2);}
+ ctx.fillStyle='#f1a2b0';ctx.font='600 24px system-ui';ctx.fillText('Listen • Read • Discover',w/2,h*.91);
+}
+async function createMotionPost(){
+ const status=document.getElementById('shareStatus');const track=myMusicSelectedTracks[0];
+ if(!track){status.textContent='اختر ملف MP3 أولاً حتى نصمم منشورًا يحمل بيانات الفنان والأغنية الصحيحة.';return;}
+ if(!window.MediaRecorder||!HTMLCanvasElement.prototype.captureStream){status.textContent='المتصفح الحالي لا يدعم تصدير فيديو WebM. يمكنك استخدام معاينة الموجة المتحركة ومشاركة رابط MyMusic.';return;}
+ const canvas=document.getElementById('shareCanvas'),ctx=canvas.getContext('2d');
+ const stream=canvas.captureStream(30);const audio=document.getElementById('audioPlayer');
+ let audioStream=null;try{if(audio.captureStream)audioStream=audio.captureStream();else if(audio.mozCaptureStream)audioStream=audio.mozCaptureStream();}catch{}
+ if(audioStream)audioStream.getAudioTracks().forEach(track=>stream.addTrack(track));
+ const mime=['video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm'].find(type=>MediaRecorder.isTypeSupported(type));
+ if(!mime){status.textContent='تنسيق الفيديو غير مدعوم في هذا المتصفح.';return;}
+ const chunks=[];let recorder;
+ try{recorder=new MediaRecorder(stream,{mimeType:mime});}catch{status.textContent='تعذر بدء تسجيل الفيديو في هذا المتصفح.';return;}
+ const started=performance.now();
+ const draw=now=>{drawMotionFrame(ctx,canvas.width,canvas.height,now-started,track);if(recorder.state==='recording')requestAnimationFrame(draw);};
+ recorder.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data);};
+ recorder.onstop=()=>{motionVideoBlob=new Blob(chunks,{type:mime});const url=URL.createObjectURL(motionVideoBlob);const a=document.createElement('a');a.href=url;a.download='mymusic-ai-motion.webm';a.click();setTimeout(()=>URL.revokeObjectURL(url),60000);status.textContent=audioStream&&audioStream.getAudioTracks().length?'تم إنشاء فيديو متحرك مع الصوت من الملف المحلي وتنزيله.':'تم إنشاء فيديو متحرك صامت؛ لم يتم التقاط صوت الملف من المتصفح. يمكنك إضافة الصوت في محرر الفيديو.';stream.getTracks().forEach(t=>t.stop());};
+ recorder.start();requestAnimationFrame(draw);
+ if(audio.paused){try{await audio.play();}catch{}}
+ status.textContent='جارٍ إنشاء فيديو متحرك مدته 8 ثوانٍ. لا تغلق الصفحة أثناء التصدير.';
+ setTimeout(()=>{if(recorder.state==='recording')recorder.stop();},8000);
+}
+async function shareMotionPost(){
+ const status=document.getElementById('shareStatus');const platform=document.getElementById('socialPlatform').value;
+ const labels={facebook:'Facebook',youtube:'YouTube',instagram:'Instagram',tiktok:'TikTok',x:'X'};
+ if(!motionVideoBlob){status.textContent='أنشئ الفيديو المتحرك أولاً ثم اضغط مشاركة.';return;}
+ const file=new File([motionVideoBlob],'mymusic-ai-motion.webm',{type:'video/webm'});
+ const text=document.getElementById('shareCaption').value+'\\n'+location.origin;
+ try{
+  if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:'MyMusic AI',text});status.textContent='تم فتح قائمة المشاركة على جهازك. اختر '+labels[platform]+' وأكمل النشر بنفسك.';}
+  else {const a=document.createElement('a');a.href=URL.createObjectURL(file);a.download='mymusic-ai-motion.webm';a.click();status.textContent='تم تنزيل الفيديو. افتح '+labels[platform]+' وارفعه يدويًا؛ النشر المباشر غير موصول.';}
+ }catch(error){status.textContent='لم تكتمل المشاركة. يمكنك استخدام ملف الفيديو الذي تم تنزيله ورفعه يدويًا إلى '+labels[platform]+'.';}
+}
 function safeNewsUrl(value){try{const u=new URL(value);return (u.protocol==='https:'||u.protocol==='http:')?escapeHtml(u.href):'#';}catch{return '#';}}
 function escapeHtml(s){return String(s||'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));}
 function renderLibraryNews(){
@@ -111,6 +163,9 @@ async function previewFiles(files){
  renderLibraryNews();
  if(!myMusicSelectedTracks.length){
   document.getElementById('artistNewsResult').textContent='لم نعثر على اسم فنان أو عنوان في وسوم ID3. أضف بيانات الفنان والأغنية إلى ملف MP3 ثم أعد اختياره؛ لن نستخدم اسم الملف كبديل.';
+ } else {
+  updateShareTrackLabel();
+  loadLibraryTrackNews(0);
  }
 }
 async function loadLibraryTrackNews(index){
