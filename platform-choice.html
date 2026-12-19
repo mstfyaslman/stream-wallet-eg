@@ -26,11 +26,6 @@ a{color:inherit}.wrap{width:min(1100px,92%);margin:auto;padding:34px 0 24px}.bra
 <footer class="footer">للاستفسارات ومتابعة المنصات: <a href="https://form.jotform.com/263518209928062">تواصل معنا</a><br>© STREAM — منصات مستقلة وخدمات منفصلة</footer>
 </main>
 <script>
-/* The MyMusic deployment URL must be configured only after its independent deployment is verified. */
-const MYMUSIC_URL = "";
-document.getElementById("mymusic-entry").addEventListener("click",()=>{
- if(MYMUSIC_URL){location.href=MYMUSIC_URL;return;}
- alert("منصة MyMusic قيد ربط رابطها المستقل الصحيح. لن نوجّهك إلى رابط المحفظة بالخطأ.");
-});
+document.getElementById("mymusic-entry").addEventListener("click",()=>{location.href="/mymusic.html";});
 </script>
 </body></html>
