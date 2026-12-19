@@ -12,12 +12,13 @@ for(const token of ['id="artistSearch"','id="searchResults"','id="profilePanel"'
 assert.ok(home.includes('href="/mymusic/artists.html"'),"Artist hub navigation link missing");
 assert.ok(sw.includes('"/mymusic/artists.html"'),"Artist hub missing from PWA shell");
 assert.ok(sw.includes("mymusic-shell-v4"),"PWA cache version not bumped");
-const scripts=[...page.matchAll(/<script>([\\s\\S]*?)<\\/script>/g)];
-assert.equal(scripts.length,1,"Expected one artist hub application script");
+const scriptStart=page.indexOf("<script>");
+const scriptEnd=page.indexOf("</script>",scriptStart);
+assert.ok(scriptStart>=0&&scriptEnd>scriptStart,"Expected one artist hub application script");
 const dir=mkdtempSync(join(tmpdir(),"mymusic-artists-check-"));
 try{
  const app=join(dir,"artists-inline.js"),server=join(dir,"mymusic-artists.mjs");
- writeFileSync(app,scripts[0][1]);writeFileSync(server,api);
+ writeFileSync(app,page.slice(scriptStart+8,scriptEnd));writeFileSync(server,api);
  for(const file of [app,server]){const r=spawnSync(process.execPath,["--check",file],{encoding:"utf8"});assert.equal(r.status,0,"Syntax error in "+file+": "+r.stderr);}
 }finally{rmSync(dir,{recursive:true,force:true});}
 console.log("MyMusic global artist hub checks passed.");
