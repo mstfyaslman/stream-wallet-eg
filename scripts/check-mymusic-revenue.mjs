@@ -1,0 +1,16 @@
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+const page = readFileSync("mymusic/revenue-and-templates.html", "utf8");
+const home = readFileSync("mymusic/index.html", "utf8");
+const sw = readFileSync("mymusic/sw.js", "utf8");
+const plan = readFileSync("mymusic/REVENUE-PLAN-AR.md", "utf8");
+assert.match(page, /lang="ar" dir="rtl"/);
+assert.match(page, /form\.jotform\.com\/263518347393061/);
+assert.match(page, /لا توجد عملية دفع|لا توجد عملية دفع أو اشتراك/);
+assert.match(page, /canva\.com\/d\//);
+assert.match(page, /لا إعلانات تقطع الأغاني/);
+assert.match(home, /revenue-and-templates\.html/);
+assert.match(sw, /revenue-and-templates\.html/);
+assert.match(plan, /لا نبيع بيانات المستخدمين/);
+assert.match(plan, /لا توجد أسعار أو عمليات تحصيل/);
+console.log("MyMusic revenue and templates checks passed.");
