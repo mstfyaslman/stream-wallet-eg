@@ -19,6 +19,9 @@ on:
       - "mymusic/privacy.html"
       - "mymusic/terms.html"
       - "scripts/check-mymusic-youtube.mjs"
+      - "mymusic/revenue-and-templates.html"
+      - "mymusic/REVENUE-PLAN-AR.md"
+      - "scripts/check-mymusic-revenue.mjs"
       - ".github/workflows/mymusic-youtube-check.yml"
 
 jobs:
@@ -33,3 +36,5 @@ jobs:
         run: node scripts/check-mymusic-youtube.mjs
       - name: Validate MyMusic music library and creative studio
         run: node scripts/check-mymusic-music-library.mjs
+      - name: Validate MyMusic revenue and templates page
+        run: node scripts/check-mymusic-revenue.mjs
