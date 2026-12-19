@@ -29,17 +29,13 @@
 </div></section>
 <section class="section wide"><div class="panel"><div class="section-head"><div><h2>من غرفة الأخبار</h2><p>أخبار موسيقية وروابط للمصادر — تُفعّل التحديثات الحية عند ربط مزود الأخبار.</p></div><span class="tag">أخبار</span></div><div class="newsgrid"><article class="news"><small>ثقافة موسيقية · فقرة تجريبية</small><h3>لماذا تعلق نغمة واحدة في أذهاننا؟</h3><p>فقرة خفيفة عن الذاكرة والإيقاع واللحن، وليست خبراً عاجلاً.</p></article><article class="news"><small>طرائف موسيقية · محتوى تجريبي</small><h3>هل للأغنية جواز سفر؟</h3><p>رحلة اللحن بين اللغات قد تمنحه حياة جديدة — زاوية مرحة داخل المجلة.</p></article></div><p class="notice">الأخبار الفعلية ستُعرض بتاريخ النشر واسم المصدر ورابطه. عند تفعيل مصدر الأخبار ستتحدث بطاقة الفنان المرتبط بالأغنية، ويستمر الصوت أثناء قراءة أخبار أخرى. هذه البطاقات الحالية تجريبية وليست أخبارًا حقيقية.</p>
 <div class="section" style="margin:14px 0 0;background:#0b111a">
-<h3 style="margin:0 0 8px">أخبار الفنان والأغنية التي تستمع إليها</h3>
-<p class="notice">اكتب اسم الفنان واسم الأغنية للحصول على بحث إخباري مخصص. لا نستنتج هوية الفنان من اسم ملف الهاتف ولا نرسل بيانات الجهاز.</p>
-<div class="search"><input id="newsArtist" placeholder="اسم الفنان / الفرقة"><input id="newsTrack" placeholder="اسم الأغنية أو الألبوم"></div>
-<button class="btn hot" onclick="loadArtistNews()">اعرض أحدث أخبار هذا الفنان</button>
-<div id="artistNewsResult" class="notice" aria-live="polite">ستظهر الأخبار هنا مع المصادر والتواريخ إذا كانت خدمة البحث متاحة.</div>
-<hr style="border:0;border-top:1px solid #293447;margin:16px 0">
-<h3 style="margin:0 0 8px">أخبار موسيقية أخرى</h3>
-<div class="search"><input id="otherNewsQuery" placeholder="ابحث عن فنان آخر أو إصدار أو مهرجان"><button class="btn" onclick="loadOtherNews()">بحث</button></div>
-<div id="otherNewsResult" class="notice" aria-live="polite">يمكنك متابعة موضوعات أخرى مع بقاء مشغل الصوت في أسفل الصفحة.</div>
+<h3 style="margin:0 0 8px">أخبار حقيقية مرتبطة بمكتبتك</h3>
+<p class="notice">اختر ملفات MP3 من هاتفك. نقرأ محليًا وسوم ID3 الخاصة بالفنان والأغنية والألبوم واسم الناشر إن وُجد. نرسل هذه الحقول النصية فقط للبحث؛ لا نرسل الملف أو اسمه الأصلي أو مساره أو بيانات جهازك.</p>
+<div id="libraryNewsItems" class="list"><div class="notice">اختر ملفات MP3 من قسم MyMusic Studio أولًا.</div></div>
+<div id="artistNewsResult" class="notice" aria-live="polite">اختر أغنية لعرض أحدث أخبار فنانها والعمل نفسه، مع المصادر والتواريخ.</div>
+<p class="notice">لن نبحث عن شركات إنتاج أخرى. إذا لم يوجد اسم شركة/ناشر في وسم TPUB داخل ملف MP3، فلن نعرض أخبار شركات إنتاج.</p>
 </div></div><div class="panel"><h2>مجلة لا تتوقف</h2><p class="notice">تصفح ملفات الفنانين، قصص الألبومات، حكايات صناعة الموسيقى، مقابلات وروابط رسمية. يمكن فتح الأخبار تلقائياً عند دخول المستمع بعد تفعيل خدمة الأخبار ومصادرها.</p><button class="btn hot" onclick="alert('هذه وظيفة تجريبية؛ التحديث التلقائي يحتاج ربط مصدر أخبار موثوق.')">تحديث المجلة</button></div></section>
-<section class="section" id="studio"><div class="section-head"><div><h2>MyMusic Studio</h2><p>ملفاتك، ألبوماتك، الترجمات ومشاركة أعمالك.</p></div><span class="tag">مساحة المستخدم</span></div><div class="studio"><div class="drop"><strong>أضف موسيقاك من جهازك</strong><p class="notice">اختر ملفاً من جهازك لمعاينته في هذه الصفحة. هذا النموذج لا يرفع الملف إلى خادم MyMusic بعد.</p><input id="localFiles" type="file" accept="audio/*,video/*" multiple onchange="previewFiles(this.files)"><div id="filePreview" class="notice">لم تختر ملفات بعد.</div></div><div class="panel"><strong>بيانات العمل قبل النشر</strong><input class="field" placeholder="اسم الفنان"><input class="field" placeholder="اسم الأغنية"><input class="field" placeholder="اسم الألبوم"><select class="field"><option>لغة العمل</option><option>English</option><option>Hindi</option><option>Other</option></select><label class="notice"><input type="checkbox"> أؤكد امتلاكي الحقوق أو تصريحاً يتيح الرفع والنشر.</label><p class="notice">النشر العام والتنزيل والترجمة لا تتم إلا بعد مراجعة الحقوق والموافقة.</p><button class="btn hot" onclick="alert('إرسال الطلب يحتاج ربط التخزين الآمن ونموذج المراجعة. استخدم نموذج تقديم الأعمال المنشور حالياً من رابط Jotform.')">تقديم للمراجعة</button></div></div></section>
+<section class="section" id="studio"><div class="section-head"><div><h2>MyMusic Studio</h2><p>ملفاتك، ألبوماتك، الترجمات ومشاركة أعمالك.</p></div><span class="tag">مساحة المستخدم</span></div><div class="studio"><div class="drop"><strong>أضف موسيقاك من جهازك</strong><p class="notice">اختر ملفات MP3. التشغيل وقراءة بيانات ID3 يتمان محليًا في المتصفح؛ لا يُرفع الملف إلى الخادم.</p><input id="localFiles" type="file" accept=".mp3,audio/mpeg" multiple onchange="previewFiles(this.files)"><div id="filePreview" class="notice">لم تختر ملفات بعد.</div></div><div class="panel"><strong>بيانات العمل قبل النشر</strong><input class="field" placeholder="اسم الفنان"><input class="field" placeholder="اسم الأغنية"><input class="field" placeholder="اسم الألبوم"><select class="field"><option>لغة العمل</option><option>English</option><option>Hindi</option><option>Other</option></select><label class="notice"><input type="checkbox"> أؤكد امتلاكي الحقوق أو تصريحاً يتيح الرفع والنشر.</label><p class="notice">النشر العام والتنزيل والترجمة لا تتم إلا بعد مراجعة الحقوق والموافقة.</p><button class="btn hot" onclick="alert('إرسال الطلب يحتاج ربط التخزين الآمن ونموذج المراجعة. استخدم نموذج تقديم الأعمال المنشور حالياً من رابط Jotform.')">تقديم للمراجعة</button></div></div></section>
 <section class="section wide"><div class="panel"><h2>ترجمة داخل تجربة المشاهدة</h2><p class="notice">ترجمة متزامنة على الفيديو عند توافر ملف ترجمة بتوقيتات صحيحة، مع خيار تنزيل ملف ترجمة مستقل عندما تسمح الحقوق.</p><div class="list"><div class="listitem"><div class="thumb">CC</div><div><strong>ترجمة على الشاشة</strong><small>عربي · English · لغات متعددة</small></div></div><div class="listitem"><div class="thumb">⇩</div><div><strong>ملف ترجمة منفصل</strong><small>SRT / VTT / TXT حسب المادة المتاحة</small></div></div></div></div><div class="panel"><h2>مكتبتك الخاصة</h2><p class="notice">قوائمك المفضلة، ألبوماتك، سجل الاستماع والتنزيلات المسموح بها. لا تُكشف ملفاتك أو بيانات هاتفك أو مسارات التخزين للمستخدمين الآخرين.</p><button class="btn" onclick="openLogin()">الدخول إلى مكتبتي</button></div></section>
 <section class="section"><div class="section-head"><div><h2>المشاركة بطابع MyMusic</h2><p>بطاقات مشاركة أنيقة للأغاني والألبومات والقوائم، مع رابط يرجع إلى صفحة العمل في MyMusic.</p></div></div><div class="cards"><article class="card"><div class="cover">📲</div><h3>بطاقة أغنية</h3><p>غلاف واسم الفنان ورابط الاستماع.</p></article><article class="card"><div class="cover">🎨</div><h3>قالب ألبوم</h3><p>تصميم ترويجي مناسب للشبكات الاجتماعية.</p></article><article class="card"><div class="cover">📈</div><h3>لحظات وإحصائيات</h3><p>ملخصات مشاركة عندما تتوفر بيانات موثوقة.</p></article><article class="card"><div class="cover">🔗</div><h3>رابط MyMusic</h3><p>المشاركة تقود المستخدم إلى الاستماع داخل الموقع.</p></article></div></section>
 <div class="playerbar"><div class="thumb">♫</div><div class="meta"><strong id="playingTitle">اختر ملفًا صوتيًا من جهازك أو قائمة مرخصة</strong><small id="playingSub">المشغل التجريبي — الملفات المحلية لا تُرفع للخادم</small><audio id="audioPlayer" controls style="width:100%;max-width:330px;height:32px;display:block;margin-top:5px"></audio></div><button class="play" onclick="toggleDemo()" id="playBtn">▶</button></div>
@@ -47,33 +43,84 @@
 </main>
 <div class="modal" id="loginModal" onclick="if(event.target===this)closeLogin()"><div class="modalbox"><h2>مرحباً بك في MyMusic</h2><p>واجهة توضيحية لطرق الدخول المقترحة. لن يتم تسجيل الدخول فعلياً قبل ربط مزودي الهوية وإعداد الحماية.</p><button class="btn hot" style="width:100%" onclick="demoLogin('البريد الإلكتروني')">المتابعة بالبريد الإلكتروني</button><div class="social"><button class="btn" onclick="demoLogin('Google')">Google</button><button class="btn" onclick="demoLogin('Facebook')">Facebook</button><button class="btn" onclick="demoLogin('رقم الهاتف')">رقم الهاتف OTP</button><button class="btn" onclick="demoLogin('ChatGPT')">ChatGPT · قريباً</button></div><p class="notice">ChatGPT وInstagram وخيارات أخرى لن تظهر كدخول فعّال إلا بعد توفر تكامل رسمي وموافقة المزود.</p><button class="btn ghost" onclick="closeLogin()">إغلاق</button></div></div>
 <script>
-let demoPaused=true;
+let demoPaused=true;\nlet myMusicSelectedTracks=[];
 function openLogin(){document.getElementById('loginModal').classList.add('open')}
 function closeLogin(){document.getElementById('loginModal').classList.remove('open')}
 function demoLogin(v){alert('هذه معاينة فقط. تسجيل الدخول عبر '+v+' غير موصول بعد.');}
 function demoPlay(a,b){document.getElementById('playingTitle').textContent=a;document.getElementById('playingSub').textContent=b+' · اختر ملفًا محليًا للتشغيل أو انتقل لمصدر مرخّص';document.getElementById('playBtn').textContent='▶';}
 function toggleDemo(){demoPaused=!demoPaused;document.getElementById('playBtn').textContent=demoPaused?'▶':'Ⅱ';}
 function filterRegion(region,el){document.querySelectorAll('.quick .pill').forEach(x=>x.classList.remove('active'));el.classList.add('active');document.querySelectorAll('#musicCards .card').forEach(c=>c.classList.toggle('hidden',region!=='all'&&c.dataset.region!==region));}
-function previewFiles(files){let box=document.getElementById('filePreview');if(!files.length){box.textContent='لم تختر ملفات بعد.';return;}box.textContent='تم اختيار '+files.length+' ملف/ملفات لهذه الجلسة. لا نعرض اسم الجهاز أو مسار الملف، ولم يتم رفع أي ملف.';let first=Array.from(files).find(f=>f.type.startsWith('audio/'));if(first){let a=document.getElementById('audioPlayer');if(a.dataset.url)URL.revokeObjectURL(a.dataset.url);let u=URL.createObjectURL(first);a.src=u;a.dataset.url=u;document.getElementById('playingTitle').textContent='ملف صوتي محلي — خاص بهذه الجلسة';document.getElementById('playingSub').textContent='تشغيل من المتصفح فقط؛ لم يتم الرفع إلى MyMusic';a.play().catch(()=>{});}}
-async function requestMusicNews(query,targetId){
- const target=document.getElementById(targetId); if(!target)return;
- const clean=String(query||'').trim();
- if(!clean){target.textContent='اكتب اسم الفنان أو الموضوع أولاً.';return;}
- target.textContent='جارٍ البحث عن أحدث المعلومات… قد يستغرق ذلك لحظات.';
+function decodeID3Text(bytes){
+ const enc=bytes[0]||0, data=bytes.slice(1);
  try{
-  const response=await fetch('/api/gemini',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({prompt:'أنت محرر أخبار موسيقية في MyMusic AI. ابحث باستخدام Google Search عن أحدث الأخبار المنشورة والموثوقة حول الموضوع التالي: '+clean+'. اكتب بالعربية ملخصاً موجزاً من 3 إلى 5 نقاط. لكل خبر اذكر عنواناً واضحاً، تاريخ النشر إن كان متاحاً، اسم المصدر، ورابطاً مباشراً كاملاً. لا تخترع خبراً أو تاريخاً أو رابطاً. ميّز بوضوح بين تاريخ النشر وتاريخ الحدث. إذا لم تجد مصادر حديثة كافية فقل ذلك صراحة، ولا تستخدم معلومات قديمة كأنها جديدة. لا تعرض كلمات أغاني محمية بحقوق النشر.',enableSearch:true,maxOutputTokens:1400})});
+  if(enc===1)return new TextDecoder('utf-16').decode(data).replace(/\\u0000+$/g,'').trim();
+  if(enc===2)return new TextDecoder('utf-16be').decode(data).replace(/\\u0000+$/g,'').trim();
+  if(enc===3)return new TextDecoder('utf-8').decode(data).replace(/\\u0000+$/g,'').trim();
+  return new TextDecoder('iso-8859-1').decode(data).replace(/\\u0000+$/g,'').trim();
+ }catch{return '';}
+}
+async function readMp3Tags(file){
+ const buffer=await file.slice(0,256*1024).arrayBuffer();
+ const b=new Uint8Array(buffer); const tags={title:'',artist:'',album:'',publisher:''};
+ if(b.length>=10&&String.fromCharCode(...b.slice(0,3))==='ID3'){
+  const version=b[3]; const size=((b[6]&127)<<21)|((b[7]&127)<<14)|((b[8]&127)<<7)|(b[9]&127);
+  let p=10,limit=Math.min(b.length,10+size);
+  while(p+10<=limit){
+   const id=String.fromCharCode(...b.slice(p,p+4)); if(!id.trim()||id.charCodeAt(0)===0)break;
+   let n=version===4?((b[p+4]&127)<<21)|((b[p+5]&127)<<14)|((b[p+6]&127)<<7)|(b[p+7]&127):((b[p+4]<<24)|(b[p+5]<<16)|(b[p+6]<<8)|b[p+7]);
+   if(n<=0||p+10+n>limit)break;
+   const val=decodeID3Text(b.slice(p+10,p+10+n));
+   if(id==='TIT2')tags.title=val; if(id==='TPE1')tags.artist=val; if(id==='TALB')tags.album=val; if(id==='TPUB')tags.publisher=val;
+   p+=10+n;
+  }
+ }
+ if(!tags.title&&!tags.artist&&b.length>=128){
+  const v1=b.slice(-128);
+  if(String.fromCharCode(...v1.slice(0,3))==='TAG'){
+   const read=(a,z)=>new TextDecoder('iso-8859-1').decode(v1.slice(a,z)).replace(/\\u0000/g,'').trim();
+   tags.title=read(3,33);tags.artist=read(33,63);tags.album=read(63,93);
+  }
+ }
+ return tags;
+}
+function escapeHtml(s){return String(s||'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));}
+function renderLibraryNews(){
+ const box=document.getElementById('libraryNewsItems');if(!box)return;
+ if(!myMusicSelectedTracks.length){box.innerHTML='<div class="notice">اختر ملفات MP3 من قسم MyMusic Studio أولًا.</div>';return;}
+ box.innerHTML=myMusicSelectedTracks.map((t,i)=>'<div class="listitem"><div class="thumb">♫</div><div><strong>'+escapeHtml(t.title||'عنوان غير موجود في الوسوم')+'</strong><small>'+escapeHtml(t.artist||'فنان غير محدد في الوسوم')+(t.album?' · '+escapeHtml(t.album):'')+'</small></div><button class="btn" onclick="loadLibraryTrackNews('+i+')">أخبار هذا العمل</button></div>').join('');
+}
+async function previewFiles(files){
+ const box=document.getElementById('filePreview');if(!files.length){box.textContent='لم تختر ملفات بعد.';return;}
+ const chosen=Array.from(files).filter(f=>f.name.toLowerCase().endsWith('.mp3')||f.type==='audio/mpeg');
+ if(!chosen.length){box.textContent='اختر ملفات MP3 فقط لهذه المعاينة.';return;}
+ myMusicSelectedTracks=[];
+ const first=chosen[0];const a=document.getElementById('audioPlayer');
+ if(a.dataset.url)URL.revokeObjectURL(a.dataset.url);
+ const u=URL.createObjectURL(first);a.src=u;a.dataset.url=u;
+ document.getElementById('playingTitle').textContent='تشغيل ملف MP3 محلي — خاص بهذه الجلسة';
+ document.getElementById('playingSub').textContent='لا نرسل الملف أو اسم الملف أو مساره إلى خادم الأخبار';
+ a.play().catch(()=>{});
+ box.textContent='جارٍ قراءة بيانات الأغاني محليًا من '+chosen.length+' ملف/ملفات…';
+ for(const file of chosen.slice(0,30)){
+  try{const tags=await readMp3Tags(file);if(tags.title||tags.artist){myMusicSelectedTracks.push(tags);}}
+  catch{}
+ }
+ box.textContent='تمت قراءة بيانات ID3 محليًا. لم يتم رفع الملفات ولم يتم إرسال أسماء الملفات أو معلومات الجهاز.';
+ renderLibraryNews();
+ if(!myMusicSelectedTracks.length){
+  document.getElementById('artistNewsResult').textContent='لم نعثر على اسم فنان أو عنوان في وسوم ID3. أضف بيانات الفنان والأغنية إلى ملف MP3 ثم أعد اختياره؛ لن نستخدم اسم الملف كبديل.';
+ }
+}
+async function loadLibraryTrackNews(index){
+ const t=myMusicSelectedTracks[index];const target=document.getElementById('artistNewsResult');if(!t||!target)return;
+ target.textContent='جارٍ البحث عن أحدث الأخبار الموثوقة لهذا الفنان والأغنية…';
+ try{
+  const response=await fetch('/api/mymusic/news',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({sourceType:'selected-mp3-id3',artist:t.artist,title:t.title,album:t.album,publisher:t.publisher})});
   const data=await response.json().catch(()=>({}));
-  if(!response.ok) throw new Error(data.error||'خدمة الأخبار غير متاحة حالياً.');
-  const result=typeof data.text==='string'?data.text.trim():'';
-  target.textContent=result||'لم تصل نتائج نصية. حاول مرة أخرى لاحقاً.';
- }catch(error){target.textContent='تعذر جلب الأخبار الآن: '+(error&&error.message?error.message:'خطأ اتصال')+'. سيظل تشغيل الصوت متاحاً؛ لم نوقف المشغل.';}
+  if(!response.ok)throw new Error(data.error||'تعذر البحث عن الأخبار.');
+  const sources=(data.sources||[]).map(s=>'<li><a href="'+escapeHtml(s.url)+'" target="_blank" rel="noopener noreferrer">'+escapeHtml(s.title)+'</a></li>').join('');
+  target.innerHTML='<strong>أخبار '+escapeHtml(t.artist||'الفنان')+' — '+escapeHtml(t.title||'العمل')+'</strong><p style="white-space:pre-wrap;line-height:1.9">'+escapeHtml(data.summary)+'</p><strong>المصادر والتقارير</strong><ul>'+sources+'</ul><small>نتائج بحث لهذا الطلب فقط؛ لم يتم حفظ بيانات ملفك أو تخزين نتائج البحث في مكتبة عامة.</small>';
+ }catch(error){target.textContent='لم نتمكن من جلب الأخبار الآن: '+(error.message||'خطأ اتصال')+'. قد تكون خدمة البحث غير مفعّلة على الخادم بعد. مشغل الصوت مستمر.';}
 }
-function loadArtistNews(){
- const artist=document.getElementById('newsArtist').value.trim();
- const track=document.getElementById('newsTrack').value.trim();
- if(!artist){document.getElementById('artistNewsResult').textContent='اكتب اسم الفنان أولاً.';return;}
- requestMusicNews('الفنان/الفرقة: '+artist+(track?'، العمل الموسيقي: '+track:''),'artistNewsResult');
-}
-function loadOtherNews(){requestMusicNews(document.getElementById('otherNewsQuery').value,'otherNewsResult');}
 </script>
 </body></html>
