@@ -28,8 +28,12 @@
 - Never fabricate lyrics or translations. Display rights/source information.
 
 ## Magazine experience
-- Arabic and international discovery, artist profiles, albums/playlists, release coverage, sourced news, and light music trivia.
-- News/trivia should refresh on page open only through a configured, source-grounded provider; display source links and timestamps. Do not invent stories or present unsourced jokes as news.
+- International/non-Arabic music discovery only for this release: artist profiles, albums/playlists, release coverage, sourced news, and light music trivia. Do not add an Arabic-song catalogue.
+- News must be tied to the exact artist and track tags read locally from MP3 files explicitly selected by the user. Search for the artist's current news and that track's news; show publication dates, source titles, and source URLs. Do not substitute the original filename for missing artist/title tags.
+- Production/publishing company news may be searched only when the exact company appears in the selected MP3's publisher tag (`TPUB`); never guess or introduce other companies. If the tag is absent, omit company news.
+- `functions/api/mymusic/news.js` is a dedicated MyMusic-only endpoint; it must not reuse or alter the shared Stream Wallet Gemini prompt/route. It requests Google Search grounding and returns only the current request's summary and source links, with `Cache-Control: no-store`.
+- Keep grounded results request-scoped; do not create a shared news cache or republish results to unrelated users. Show source attribution and any required Search Suggestions according to Google's current grounding terms.
+- Before enabling the endpoint in Cloudflare, configure `GEMINI_API_KEY`, `MYMUSIC_NEWS_ENABLED=true`, `MYMUSIC_NEWS_MODEL` (if overriding the default), and a `MYMUSIC_NEWS_RATE_LIMITER` rate-limiting binding. The endpoint fails closed when the enable flag or rate limiter is missing. Test the deployed model and Google Search grounding before claiming live news works.
 - Keep news and trivia distinct: verified news vs. clearly labelled light entertainment.
 - Use MyMusic branding, dark black/navy surfaces, burgundy/red accents; no gold, cyan, or purple.
 
@@ -37,5 +41,5 @@
 - No confirmed MyMusic authentication provider or OAuth credentials are configured.
 - No confirmed private R2 bucket binding/upload API is configured.
 - Existing mymusic.html local file selection creates browser object URLs only; it does not upload files to MyMusic.
-- Gemini endpoint availability and web-search grounding must be tested before claiming automatic news works.
+- MyMusic news endpoint, Gemini model access, rate-limiter binding, and Google Search grounding must be deployed and tested before claiming live news works. The shared `/api/gemini` route belongs to Stream Wallet and must not be modified for MyMusic news.
 - Jotform artist submission form is for submissions/review, not a substitute for the private user library.
