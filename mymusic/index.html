@@ -2,13 +2,23 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#151a35"><meta name="description" content="MyMusic — اكتشف الأغاني من الصوت، وابحث باسم الفنان أو الأغنية أو مقطع كلمات، واستمع إلى معاينات وروابط رسمية.">
-<meta name="robots" content="index,follow"><link rel="canonical" href="https://mymusic-egypt.pages.dev/mymusic/">
-<meta property="og:title" content="MyMusic — اكتشف الأغنية اللي بتدور عليها"><meta property="og:description" content="Song Finder، بحث موسيقي، معاينات رسمية وأخبار الموسيقى."><meta property="og:type" content="website">
-<link rel="manifest" href="/mymusic/manifest.json"><link rel="icon" href="/mymusic/icon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#151a35">
+<meta name="description" content="MyMusic AI — منصة الموسيقى والاستماع والمشاهدة واكتشاف الفنانين والألبومات، مع ترجمة الفيديو وأدوات صناعة المحتوى.">
+<meta name="application-name" content="MyMusic AI"><meta name="apple-mobile-web-app-title" content="MyMusic AI">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://streamwallet-eg.com/mymusic/">
+<meta property="og:site_name" content="MyMusic AI"><meta property="og:locale" content="ar_EG">
+<meta property="og:title" content="MyMusic AI | استمع، شاهد، واكتشف الموسيقى">
+<meta property="og:description" content="اكتشف الموسيقى والفنانين، استمع إلى المعاينات الرسمية، شاهد الفيديوهات مع الترجمة، واصنع محتواك داخل MyMusic AI.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://streamwallet-eg.com/mymusic/">
+<meta property="og:image" content="https://streamwallet-eg.com/mymusic/icon.svg"><meta property="og:image:alt" content="MyMusic AI">
+<meta name="twitter:card" content="summary"><meta name="twitter:title" content="MyMusic AI | الموسيقى والإبداع"><meta name="twitter:description" content="استمع واكتشف وشاهد مع MyMusic AI."><meta name="twitter:image" content="https://streamwallet-eg.com/mymusic/icon.svg">
+<link rel="manifest" href="/mymusic/manifest.json"><link rel="icon" href="/mymusic/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/mymusic/icon.svg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"MyMusic AI","alternateName":["MyMusic","ماي ميوزيك AI"],"url":"https://streamwallet-eg.com/mymusic/","inLanguage":["ar","en"],"description":"منصة لاكتشاف الموسيقى والاستماع إلى المعاينات ومشاهدة الفيديوهات والترجمة وصناعة المحتوى."}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"MyMusic AI","url":"https://streamwallet-eg.com/mymusic/","applicationCategory":"MultimediaApplication","operatingSystem":"Web, Android, iOS","inLanguage":["ar","en"],"description":"اكتشاف الموسيقى والفنانين، تشغيل المعاينات الرسمية، مشاهدة الفيديوهات والترجمة وأدوات المبدعين."}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-<title>MyMusic | اكتشف الموسيقى</title>
+<title>MyMusic AI | استمع، شاهد، واكتشف الموسيقى</title>
 <style>
 :root{--paper:#f5f0e8;--white:#fffdf9;--ink:#151a35;--muted:#69708a;--line:#e5dfd5;--coral:#e75c50;--coral2:#c74640;--lilac:#aaa1d2;--navy:#151a35;--shadow:0 16px 42px rgba(21,26,53,.09)}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:Cairo,Arial,sans-serif;line-height:1.7}a{color:inherit}button,input{font:inherit}button{cursor:pointer}.wrap{width:min(1160px,92%);margin:auto}
@@ -41,7 +51,7 @@ h1{font-size:clamp(36px,5.4vw,66px);line-height:1.16;letter-spacing:-2px;margin:
 </head>
 <body>
 <header><div class="wrap head">
-<a class="brand" href="/mymusic/" aria-label="MyMusic"><span class="disc"></span> MyMusic</a>
+<a class="brand" href="https://streamwallet-eg.com/mymusic/" aria-label="MyMusic AI — الصفحة الرئيسية"><span class="disc"></span> MyMusic</a>
 <nav><a href="#finder" data-ar="Song Finder" data-en="Song Finder">Song Finder</a><a href="#discover" data-ar="اكتشف" data-en="Discover">اكتشف</a><a href="#news" data-ar="أخبار الموسيقى" data-en="Music News">أخبار الموسيقى</a><a href="#ai" data-ar="مساعد ذكي" data-en="AI Assistant">مساعد ذكي</a><a href="/mymusic/music-library.html" data-ar="استوديو MyMusic الإبداعي" data-en="MyMusic Creative Studio">استوديو MyMusic الإبداعي</a><a href="/mymusic/youtube-studio.html" data-ar="قنوات YouTube" data-en="YouTube channels">قنوات YouTube</a><a href="/mymusic/creator-milestones.html" data-ar="احتفل بإنجازك" data-en="Creator milestones">احتفل بإنجازك</a><a href="/mymusic/artists.html" data-ar="الفنانون والألبومات" data-en="Artists & albums">الفنانون والألبومات</a><a href="/mymusic/revenue-and-templates.html" data-ar="القوالب والتعاون" data-en="Templates & partnerships">القوالب والتعاون</a></nav>
 <div class="actions"><button class="pill" id="langBtn" type="button">EN</button><button class="pill primary" id="loginBtn" type="button" data-ar="تسجيل الدخول" data-en="Sign in">تسجيل الدخول</button></div>
 </div></header>
@@ -50,7 +60,7 @@ h1{font-size:clamp(36px,5.4vw,66px);line-height:1.16;letter-spacing:-2px;margin:
 <div><span class="eyebrow" data-ar="اكتشف الصوت وراء كل لحظة" data-en="Find the sound behind every moment">اكتشف الصوت وراء كل لحظة</span>
 <h1 data-ar="الأغنية اللي بتدور عليها… <em>هتلاقيها.</em>" data-en="The song you're looking for… <em>starts here.</em>">الأغنية اللي بتدور عليها… <em>هتلاقيها.</em></h1>
 <p class="lead" data-ar="ابحث باسم الأغنية أو الفنان أو جزء من الكلمات، أو جرّب Song Finder للتعرّف على مقطع صوتي تختاره." data-en="Search by song, artist or a lyric fragment, or try Song Finder to identify an audio clip you choose.">ابحث باسم الأغنية أو الفنان أو جزء من الكلمات، أو جرّب Song Finder للتعرّف على مقطع صوتي تختاره.</p>
-<div class="hero-cta"><a class="pill primary" href="#finder" data-ar="ابدأ Song Finder" data-en="Start Song Finder">ابدأ Song Finder</a><a class="pill dark" href="/mymusic/artists.html" data-ar="الفنانون والألبومات" data-en="Artists & albums">الفنانون والألبومات</a><a class="pill" href="#discover" data-ar="اكتشف الموسيقى" data-en="Explore music">اكتشف الموسيقى</a><a class="pill" href="/mymusic/youtube-studio.html" data-ar="اربط قناتك على YouTube" data-en="Connect YouTube channel">اربط قناتك على YouTube</a></div></div>
+<div class="hero-cta"><a class="pill primary" href="https://streamwallet-eg.com/mymusic/#finder" data-ar="ادخل MyMusic AI وابدأ الاستماع" data-en="Enter MyMusic AI">ادخل MyMusic AI وابدأ الاستماع</a><a class="pill dark" href="/mymusic/artists.html" data-ar="الفنانون والألبومات" data-en="Artists & albums">الفنانون والألبومات</a><a class="pill" href="#discover" data-ar="اكتشف الموسيقى" data-en="Explore music">اكتشف الموسيقى</a><a class="pill" href="/mymusic/youtube-studio.html" data-ar="اربط قناتك على YouTube" data-en="Connect YouTube channel">اربط قناتك على YouTube</a></div></div>
 <div class="visual" aria-hidden="true"><div class="vinyl"></div><div class="float-card fc1">SONG FINDER<small>تعرف على الصوت</small></div><div class="float-card fc2">♪ 30s PREVIEW<small>معاينة رسمية قصيرة</small></div><div class="float-card fc3">MY MUSIC<small>اكتشف. استمع. كرر.</small></div></div>
 </div></section>
 <section class="section wrap" id="finder"><div class="finder">
