@@ -10,6 +10,40 @@
 :root{color-scheme:dark;--bg:#080a10;--panel:#111622;--panel2:#171e2b;--line:#293243;--red:#c9344d;--ink:#f4f5f8;--muted:#a6afbf}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Cairo,system-ui,sans-serif}a{color:#f08092}button,input,select,textarea{font:inherit}.wrap{width:min(1240px,94%);margin:auto;padding:20px 0 50px}.mast{display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid var(--line);padding:8px 0 17px}.brand{font-size:30px;font-weight:900}.brand b{color:var(--red)}.mast small,.muted{color:var(--muted)}.hero{padding:26px 0 18px}.hero h1{font-size:clamp(27px,5vw,48px);margin:0 0 8px;line-height:1.35}.hero p{max-width:850px;color:var(--muted);line-height:2;margin:0}.nav{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}.nav button,.btn{border:1px solid var(--line);background:var(--panel2);color:var(--ink);padding:9px 14px;border-radius:10px;cursor:pointer;font-weight:700}.nav button.active,.btn.main{background:var(--red);border-color:var(--red)}.section{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;margin:13px 0}.section h2{margin:0 0 5px;font-size:21px}.muted{font-size:13px;line-height:1.85}.tools{display:flex;gap:8px;flex-wrap:wrap;margin:13px 0}.tools input,.tools select,.translate textarea{background:#090e18;color:var(--ink);border:1px solid #374256;border-radius:9px;padding:10px;min-width:0}.tools input{flex:1;min-width:170px}.tools select{min-width:140px}.letters{display:flex;flex-wrap:wrap;gap:5px;margin:12px 0}.letters button{background:#0b111b;color:var(--ink);border:1px solid var(--line);border-radius:7px;min-width:31px;padding:5px;cursor:pointer}.letters button.active{background:var(--red)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin-top:13px}.tile{background:#0b1019;border:1px solid var(--line);border-radius:12px;padding:13px;min-width:0}.tile h3{font-size:15px;margin:0 0 4px;overflow-wrap:anywhere}.tile p{margin:3px 0}.tile button{margin-top:8px}.state{background:#0a1019;border-right:3px solid var(--red);padding:9px 12px;border-radius:7px;color:var(--muted);font-size:12px;margin:10px 0}.hidden{display:none}.player{width:100%;margin-top:12px}.video{width:100%;max-height:510px;background:#000;border-radius:11px;margin-top:12px}.feature{display:grid;grid-template-columns:1.2fr 1fr;gap:12px}.feature .tile{min-height:130px}.profile{display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap}.profile img{width:104px;height:104px;object-fit:cover;border-radius:12px;background:#202735}.profilebody{flex:1;min-width:220px}.translate textarea{width:100%;min-height:115px;margin-top:10px}.subtitle{background:#080b12;border:1px solid var(--line);border-radius:9px;padding:13px;margin-top:10px;white-space:pre-wrap;line-height:1.9}.foot{text-align:center;color:#778195;font-size:12px;padding:20px}.tag{font-size:11px;color:#c4ccda;border:1px solid #3a4558;border-radius:30px;padding:2px 8px}
 @media(max-width:650px){.feature{grid-template-columns:1fr}.section{padding:14px}.brand{font-size:25px}.mast small{font-size:11px}}
+
+/* MyMusic editorial visual refresh — additive styles only */
+:root{--bg:#05070d;--panel:#0c1220;--panel2:#111a2c;--line:#27334a;--red:#e12b48;--red-deep:#74162b;--ink:#f7f8fc;--muted:#aab4c7}
+body{background:radial-gradient(ellipse at 8% 4%,rgba(117,20,43,.28),transparent 32%),radial-gradient(ellipse at 92% 25%,rgba(26,42,70,.38),transparent 34%),linear-gradient(180deg,#060810,#080b14 58%,#05070d);min-height:100vh}
+.wrap{width:min(1320px,94%);padding-top:18px}
+.mast{position:relative;border:1px solid rgba(117,137,170,.18);border-radius:18px;padding:12px 18px;background:rgba(10,15,27,.78);box-shadow:0 14px 40px rgba(0,0,0,.2);backdrop-filter:blur(12px)}
+.brand{letter-spacing:-1px;font-size:clamp(26px,4vw,36px);text-shadow:0 5px 25px rgba(225,43,72,.16)}
+.brand b{color:#f04a63}
+.mast small{border:1px solid rgba(225,43,72,.35);background:rgba(117,22,43,.18);padding:5px 11px;border-radius:99px}
+.hero{position:relative;overflow:hidden;margin:18px 0 15px;padding:clamp(22px,4vw,42px);border:1px solid #2c3448;border-radius:22px;background:linear-gradient(110deg,rgba(36,12,25,.96),rgba(13,22,39,.97) 62%,rgba(8,13,24,.98));box-shadow:0 22px 65px rgba(0,0,0,.26)}
+.hero:after{content:"♫";position:absolute;left:clamp(12px,5vw,70px);top:50%;transform:translateY(-54%) rotate(-9deg);font-size:clamp(100px,19vw,220px);line-height:1;color:rgba(240,74,99,.10);font-weight:900;pointer-events:none}
+.hero h1{position:relative;z-index:1;max-width:850px;font-size:clamp(29px,5vw,54px);letter-spacing:-.8px}
+.hero p{position:relative;z-index:1;max-width:760px;font-size:clamp(13px,1.4vw,15px);color:#c0c8d6}
+.nav{position:sticky;top:8px;z-index:10;flex-wrap:nowrap;overflow-x:auto;padding:8px;margin:0 0 14px;border:1px solid rgba(117,137,170,.17);border-radius:15px;background:rgba(7,11,20,.91);backdrop-filter:blur(14px);scrollbar-width:thin}
+.nav button{white-space:nowrap;border-radius:9px;padding:9px 15px;background:#10192a;border-color:#26334a;transition:background .18s,border-color .18s,transform .18s}
+.nav button:hover,.btn:hover{border-color:#a52b43;transform:translateY(-1px)}
+.nav button.active,.btn.main{background:linear-gradient(120deg,#8f1832,#e12b48);border-color:#e12b48;box-shadow:0 7px 22px rgba(225,43,72,.18)}
+.section{background:linear-gradient(145deg,rgba(14,21,36,.98),rgba(9,14,25,.98));border-color:rgba(112,130,160,.22);border-radius:18px;padding:clamp(15px,2.2vw,23px);box-shadow:0 14px 40px rgba(0,0,0,.16)}
+.section h2{font-size:clamp(19px,2.2vw,24px);letter-spacing:-.25px}
+.tools input,.tools select,.translate textarea{background:#070d18;border-color:#303d55;border-radius:11px}
+.tools input:focus,.tools select:focus,.translate textarea:focus{outline:2px solid rgba(225,43,72,.55);outline-offset:1px}
+.grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,215px),1fr));gap:13px}
+.tile{background:linear-gradient(155deg,#111b2d,#090f1b);border-color:#27364e;border-radius:15px;padding:15px;transition:transform .18s,border-color .18s,box-shadow .18s}
+.tile:hover{transform:translateY(-2px);border-color:#8f2940;box-shadow:0 12px 28px rgba(0,0,0,.22)}
+.tile h3{font-size:16px}
+.btn{border-radius:10px;transition:transform .18s,border-color .18s,background .18s}
+.state{background:rgba(7,13,24,.82);border:1px solid rgba(117,137,170,.14);border-right:3px solid #c52a45;border-radius:10px;padding:11px 13px}
+.profile img{border:1px solid #3b465b;box-shadow:0 8px 22px #0005}
+.subtitle{background:#070c16;border-color:#2c3850}
+.foot{border-top:1px solid rgba(117,137,170,.16);margin-top:24px}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #ff7185;outline-offset:3px}
+@media(max-width:650px){.wrap{width:94%;padding-top:12px}.mast{padding:10px 12px}.hero{border-radius:16px;padding:21px 17px}.hero:after{left:8px;opacity:.7}.nav{top:4px}.nav button{padding:8px 12px;font-size:12px}.section{border-radius:15px;margin:10px 0}.grid{grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:9px}.tile{padding:11px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+
 </style></head>
 <body><main class="wrap">
 <header class="mast"><div class="brand">My<b>Music</b> ♫</div><small>المجلة الموسيقية العالمية</small></header>
