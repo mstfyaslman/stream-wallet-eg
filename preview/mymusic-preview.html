@@ -165,7 +165,7 @@ function decodeID3Text(bytes){
   return new TextDecoder('iso-8859-1').decode(data).replace(/\u0000+$/g,'').trim();
  }catch{return '';}
 }
-async function readMp3Tags(file){
+function cleanTrackTag(value){return String(value||'').replace(/[\\u0000-\\u001f\\u007f]/g,' ').replace(/\\s+/g,' ').trim().slice(0,180);}\n async function readMp3Tags(file){
  const buffer=await file.slice(0,256*1024).arrayBuffer();
  const b=new Uint8Array(buffer); const tags={title:'',artist:'',album:'',publisher:''};
  if(b.length>=10&&String.fromCharCode(...b.slice(0,3))==='ID3'){
@@ -262,7 +262,7 @@ function renderLibraryNews(){
 }
 async function previewFiles(files){
  const box=document.getElementById('filePreview');if(!files.length){box.textContent='لم تختر ملفات بعد.';return;}
- const chosen=Array.from(files).filter(f=>f.name.toLowerCase().endsWith('.mp3')||f.type==='audio/mpeg');
+ const chosen=Array.from(files).filter(f=>(f.type==='audio/mpeg'||/\\.mp3$/i.test(f.name))&&f.size>0&&f.size<=100*1024*1024);
  if(!chosen.length){box.textContent='اختر ملفات MP3 فقط لهذه المعاينة.';return;}
  myMusicSelectedTracks=[];
  const first=chosen[0];const a=document.getElementById('audioPlayer');
@@ -273,10 +273,10 @@ async function previewFiles(files){
  a.play().catch(()=>{});
  box.textContent='جارٍ قراءة بيانات الأغاني محليًا من '+chosen.length+' ملف/ملفات…';
  for(const file of chosen.slice(0,30)){
-  try{const tags=await readMp3Tags(file);if(tags.title||tags.artist){myMusicSelectedTracks.push(tags);}}
+  try{const tags=await readMp3Tags(file);const safeTags={title:cleanTrackTag(tags.title),artist:cleanTrackTag(tags.artist),album:cleanTrackTag(tags.album),publisher:cleanTrackTag(tags.publisher)};if(safeTags.title||safeTags.artist){myMusicSelectedTracks.push(safeTags);}}
   catch{}
  }
- box.textContent='تمت قراءة بيانات ID3 محليًا. لم يتم رفع الملفات ولم يتم إرسال أسماء الملفات أو معلومات الجهاز.';
+ box.textContent='تمت قراءة بيانات ID3 محليًا. لم يتم رفع الملفات ولا نعرض أسماء الملفات أو مساراتها أو معلومات الجهاز.';
  renderLibraryNews();
  if(!myMusicSelectedTracks.length){
   document.getElementById('artistNewsResult').textContent='لم نعثر على اسم فنان أو عنوان في وسوم ID3. أضف بيانات الفنان والأغنية إلى ملف MP3 ثم أعد اختياره؛ لن نستخدم اسم الملف كبديل.';
