@@ -1,274 +1,31 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Stream Wallet - محفظة ستريم للخدمات الرقمية وتكاملات الدفع بعد اعتماد مزودي الخدمة.">
-<title>محفظة ستريم | Stream Wallet - v4.0.0 - 11:42</title>
-<link rel="canonical" href="https://streamwallet-eg.com/" />
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#070912">
+<meta name="description" content="اختر الدخول إلى MyMusic أو Stream Wallet.">
+<title>منصات STREAM | اختر منصتك</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
-:root{--blue:#1877F2;--purple:#a855f7;--bg:#050a14;--card:#0f1a33;--border:#24365f;--text:#e8eefc;--muted:#9fb0d0}
-body{font-family:'Cairo',sans-serif;background:var(--bg);color:var(--text);line-height:1.8}
-.topbar{position:sticky;top:0;z-index:99;background:rgba(5,10,20,.92);border-bottom:1px solid var(--border);padding:12px 0}
-.top-inner{width:min(1280px,94%);margin:auto;display:flex;justify-content:space-between;align-items:center}
-.clock{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:118px;padding:4px 12px;border:1px solid var(--border);border-radius:12px;background:#0b1630;line-height:1.35;font-variant-numeric:tabular-nums}.clock-time{font-size:18px;font-weight:800;letter-spacing:.5px;color:#fff;direction:ltr}.clock-date{font-size:10px;color:var(--muted);white-space:nowrap}
-.brand{display:flex;gap:10px;align-items:center;font-weight:800}
-.brand-icon{width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,var(--blue),var(--purple));display:grid;place-items:center;color:#fff}
-.nav{display:flex;gap:6px;flex-wrap:wrap}
-.nav a{padding:6px 10px;border:1px solid var(--border);border-radius:999px;color:var(--muted);text-decoration:none;font-size:11px}
-.hero{width:min(1280px,94%);margin:12px auto;padding:9px 12px;border-radius:16px;background:linear-gradient(145deg,#0a1931,#12244f 60%,#1a1033);border:1px solid #2a3f6d}
-.badge{display:inline-block;background:rgba(24,119,242,.15);border:1px solid rgba(24,119,242,.35);color:#8ab4ff;padding:4px 8px;border-radius:999px;font-size:10px;font-weight:700}
-.hero h1{font-size:clamp(18px,2.4vw,27px);margin:5px 0;line-height:1.2}
-.hero h1 span{background:linear-gradient(90deg,#1877F2,#a855f7,#ec4899);-webkit-background-clip:text;background-clip:text;color:transparent}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:6px;margin-top:7px}
-.stat{background:rgba(11,22,48,.9);border:1px solid var(--border);border-radius:10px;padding:5px 7px;text-align:center;font-size:11px;line-height:1.5}
-.stat b{font-size:15px;display:block;color:#fff}
-.section{width:min(1280px,94%);margin:24px auto}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
-.card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:14px}
-.card b{display:block;color:#fff;margin-bottom:4px}
-.card p{color:var(--muted);font-size:11px;line-height:1.7}
-.btn{display:inline-block;padding:7px 12px;border-radius:999px;background:var(--blue);color:#fff;text-decoration:none;font-size:11px;font-weight:700;margin-top:8px}
-.footer{margin-top:30px;padding:18px 0;border-top:1px solid var(--border);background:#060b18;text-align:center;color:var(--muted);font-size:10px}
-
-/* Stream Wallet compact header + shared home-page palette */
-.topbar{height:42px;min-height:42px;padding:3px 0!important;overflow:hidden}
-.top-inner{height:36px;min-height:36px;gap:8px;flex-wrap:nowrap}
-.brand{flex:0 0 auto;gap:7px;white-space:nowrap;font-size:13px}
-.brand-icon{width:30px;height:30px;border-radius:8px}
-.clock{flex:0 0 auto;min-width:82px;padding:1px 6px;border-radius:8px;line-height:1.15}
-.clock-time{font-size:13px}.clock-date{font-size:8px}
-.nav{flex:1 1 auto;min-width:0;max-width:66%;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;white-space:nowrap;scrollbar-width:none;gap:4px}
-.nav::-webkit-scrollbar{display:none}.nav a{flex:0 0 auto;padding:3px 7px;font-size:10px;line-height:1.4}
-@media(max-width:600px){.top-inner{gap:5px}.brand{font-size:11px}.brand-icon{width:27px;height:27px}.clock{min-width:72px}.clock-time{font-size:11px}.nav{max-width:none}.nav a{padding:3px 6px;font-size:9px}}
-:root{--bg:#050a14;--card:#0f1a33;--border:#24365f;--text:#e8eefc;--muted:#9fb0d0}
-dialog,[role="dialog"],.modal,.modal-content,.popup,.popup-content,.sw-modal{background-color:var(--card)!important;color:var(--text)!important;border-color:var(--border)!important;filter:none!important}
-dialog::backdrop,.modal-backdrop,.popup-backdrop{background:rgba(5,10,20,.94)!important}
-
-/* Compact expandable groups: all original content remains in the DOM */
-details.sw-compact-group{width:min(1280px,94%);margin:10px auto;border:1px solid var(--border);border-radius:12px;background:#091329;overflow:hidden}
-details.sw-compact-group>summary{cursor:pointer;list-style:none;padding:9px 13px;color:#dce8ff;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:space-between;gap:8px}
-details.sw-compact-group>summary::-webkit-details-marker{display:none}
-details.sw-compact-group>summary:after{content:'＋';color:#9fb0d0;font-size:15px}
-details.sw-compact-group[open]>summary:after{content:'−'}
-details.sw-compact-group>.section{width:100%;margin:0;padding:0 10px 12px}
-details.sw-compact-group .section{scroll-margin-top:55px}
-
-/* Economy dashboard quick access — additive only */
-.sw-economy-entry{width:min(1280px,94%);margin:12px auto;padding:13px;border:1px solid #31466f;border-radius:15px;background:linear-gradient(125deg,#0b1830,#111d36 68%,#28121d);display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center}
-.sw-economy-entry h2{font-size:16px;margin:0 0 3px;color:#f2f6ff}.sw-economy-entry p{font-size:11px;color:#aebfdd;margin:0 0 7px}.sw-economy-tags{display:flex;gap:6px;flex-wrap:wrap}.sw-economy-tags span{font-size:10px;padding:3px 8px;border:1px solid #34496d;border-radius:20px;color:#d4e2fa;background:#0a1428}.sw-economy-link{display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;text-decoration:none;background:#173a68;color:#fff;border:1px solid #416a9c;border-radius:10px;padding:9px 13px;font-size:11px;font-weight:800}
-@media(max-width:600px){.sw-economy-entry{grid-template-columns:1fr}.sw-economy-link{width:100%}}
+:root{color-scheme:dark;--bg:#06070d;--panel:#0c1222;--panel2:#101a30;--red:#ed233d;--red2:#8f142b;--white:#f7f8fc;--muted:#aeb8cc;--line:#28334b}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;font-family:Cairo,system-ui,sans-serif;color:var(--white);background:radial-gradient(ellipse at 12% 15%,#32101b 0,transparent 32%),radial-gradient(ellipse at 90% 85%,#111f3c 0,transparent 34%),var(--bg)}
+a{color:inherit}.wrap{width:min(1100px,92%);margin:auto;padding:34px 0 24px}.brand{text-align:center;margin-bottom:28px}.mark{display:inline-flex;align-items:center;gap:12px;font-size:clamp(32px,7vw,58px);font-weight:900;letter-spacing:2px}.symbol{width:42px;height:42px;border:3px solid var(--red);border-radius:13px;display:grid;place-items:center;color:var(--red);font-size:25px}.tagline{color:var(--muted);margin:0;font-size:14px}.heading{text-align:center;margin:28px 0 26px}.heading h1{font-size:clamp(22px,4vw,36px);margin:0 0 8px}.heading p{color:var(--muted);margin:0}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.card{position:relative;overflow:hidden;min-height:420px;padding:26px;border:1px solid var(--line);border-radius:24px;background:linear-gradient(145deg,rgba(16,26,48,.97),rgba(8,11,20,.98));box-shadow:0 18px 55px #0008}.card:before{content:"";position:absolute;inset:0 auto 0 0;width:4px;background:linear-gradient(var(--red),transparent)}.art{height:125px;border-radius:17px;margin-bottom:20px;display:grid;place-items:center;background:radial-gradient(circle,#263e68,#10172a 58%,#0a0d17);font-size:64px}.wallet .art{background:radial-gradient(circle,#5c1427,#1b1423 56%,#0a0d17)}.eyebrow{color:#ff697c;font-size:12px;font-weight:800;letter-spacing:.5px}.card h2{font-size:clamp(26px,4vw,36px);margin:4px 0}.card h2 span{color:var(--red)}.card p{color:var(--muted);line-height:1.9;margin:8px 0 18px}.status{display:inline-block;padding:7px 12px;border:1px solid #a52b43;background:#35101b;color:#ffb9c3;border-radius:999px;font-size:13px;font-weight:800;margin-bottom:12px}.features{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 22px}.features span{border:1px solid var(--line);border-radius:999px;padding:5px 10px;color:#d6deed;font-size:12px}.btn{display:flex;justify-content:center;align-items:center;text-decoration:none;border:0;border-radius:13px;padding:13px 18px;font:800 15px Cairo;cursor:pointer;background:linear-gradient(110deg,#a91530,var(--red));color:white;box-shadow:0 8px 25px #ed233d33}.btn.secondary{background:#19243a;border:1px solid #354663;box-shadow:none}.btn:focus-visible{outline:3px solid white;outline-offset:3px}.notice{margin:18px auto 0;padding:12px 16px;border:1px solid var(--line);border-radius:14px;color:var(--muted);text-align:center;font-size:12px}.footer{text-align:center;color:#7f8aa0;font-size:12px;margin-top:24px}.footer a{color:#ff7586;text-decoration:none}
+@media(max-width:720px){.wrap{padding-top:22px}.cards{grid-template-columns:1fr}.card{min-height:0;padding:20px}.art{height:100px}.heading{margin:20px 0}.brand{margin-bottom:18px}}
 </style>
-<link rel="manifest" href="/manifest.json"><meta name="theme-color" content="#0b1830"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Stream Wallet"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"></head>
-<body>
-<!-- Stream Sales public preview entry: additive link; existing wallet content is preserved. -->
-<div id="stream-sales-preview-entry" dir="rtl" style="position:relative;z-index:1000;width:min(1280px,94%);margin:12px auto;padding:14px 16px;border:1px solid #743044;border-radius:14px;background:linear-gradient(120deg,#100b12,#1b1019 65%,#240f19);display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;font-family:'Cairo',sans-serif;color:#f5eaf0">
-  <div><strong style="display:block;font-size:16px;color:#fff">اكتشف منصة STREAM SALES</strong><span style="font-size:12px;color:#d9bfc9">إدارة المبيعات والخدمات والطلبات والعملاء — النسخة التجريبية للمعاينة</span></div>
-  <a href="/stream-sales.html" style="display:inline-block;padding:9px 16px;border-radius:999px;background:#8f2945;color:#fff;text-decoration:none;font-weight:800;font-size:13px">افتح منصة STREAM SALES ↗</a>
-</div>
-
-
-<div class="topbar">
-<div class="top-inner">
-<div class="brand"><div class="brand-icon">M</div> محفظة ستريم</div>
-<div class="clock" id="stream-egypt-clock" role="timer" aria-label="الوقت والتاريخ بتوقيت مصر"><span class="clock-time" id="stream-egypt-time">--:--:--</span><span class="clock-date" id="stream-egypt-date">توقيت مصر</span></div>
-<div class="nav">
-<a href="#wallet">المحفظة</a>
-<a href="/global-platform.html">🌐 Stream Wallet Global</a>
-<a href="/economy.html">📊 الاقتصاد والأسواق</a>
-<a href="/global-markets.html">🌐 الأسواق العالمية</a>
-<a href="/sites-directory.html">🗂️ دليل المواقع</a>
-<a href="/telecom-partners.html">شركاء الاتصالات والدفع</a>
-<a href="/payment-plans.html">خطط الدفع</a>
-<a href="/revenue-center.html">مركز الإيرادات</a>
-<a href="#pay">الدفع</a>
-<a href="/services/">خدمات الشحن</a>
-<a href="/account.html">حساب العميل</a>
-<a href="/partners.html">الشركاء والمساهمون</a>
-<a href="/business-application.html">طلب تعاون تجاري</a>
-<a href="/legal-protection.html">سياسة الحماية والحقوق القانونية</a>\n<a href="/auto-routing.html">التوجيه التلقائي</a>
-<a href="/government-services.html">الخدمات الحكومية</a>
-<a href="/embassy-services.html">السفارات</a>
-<a href="/payment-services.html">المدفوعات والخدمات</a>
-<a href="#channels">القنوات</a>
-<a href="#branches">الفروع</a>
-</div>
-</div>
-</div>
-
-<div class="hero" id="wallet">
-<div class="badge">🔒 خدمات دفع رقمية • تكاملات قيد الإعداد • حماية بيانات</div>
-<h1>محفظة <span>ستريم</span> للدفع الإلكتروني</h1>
-<p style="color:#9fb0d0;font-size:11px;margin-top:6px">واجهة المحفظة لا تخزن بيانات البطاقة. أي عملية دفع فعلية تتطلب ربط مزود دفع معتمد وإتمام إجراءات التفعيل والتحقق.</p>
-<div class="stats">
-<div class="stat"><b>حسب مزود الخدمة</b> تشفير</div>
-<div class="stat"><b>0</b> وصول للبطاقة</div>
-<div class="stat"><b>معايير مزود الدفع</b> معتمد</div>
-<div class="stat"><b>24/7</b> دفع فوري</div>
-</div>
-</div>
-
-<section class="sw-economy-entry" id="economy-live-entry" aria-label="أخبار الاقتصاد وأسواق المال">
-<div><h2>📊 أخبار المال والاقتصاد وأسواق العملات</h2><p>تابع أخبار الاقتصاد والشركات والبنوك، أسعار العملات مقابل الجنيه، البورصة المصرية والمؤشرات العالمية والذهب والنفط.</p><div class="sw-economy-tags"><span>أخبار المال والأعمال</span><span>الدولار والعملات</span><span>EGX30 والأسهم</span><span>الذهب والنفط</span><span>تاريخ ووقت التحديث</span></div></div>
-<a class="sw-economy-link" href="/economy.html">فتح غرفة الأخبار والأسواق ←</a></section>
-
-<div class="section" id="sites-directory-entry"><div class="card"><b>🗂️ دليل المواقع والخدمات الموحد</b><p>التواصل الاجتماعي والترفيه والموسيقى والوزارات والخدمات الحكومية والدفع والمحافظ، كل مجموعة في مكان واحد مع بحث سريع.</p><a class="btn" href="/sites-directory.html">فتح دليل المواقع المصنّف</a></div></div>
-
-
-
-<div class="section" id="stream-store-entry"><div class="card"><b>🛍️ متجر ستريم للأجهزة والتسوق</b><p>اطلب الهواتف والكمبيوتر والأجهزة من الشركات والفروع والموردين بعد التحقق. تنفذ التحصيل والتسوية جهة مصرفية أو مقدم دفع معتمد بعد التعاقد والموافقات.</p><a class="btn" href="/store.html">فتح متجر ستريم · 7 لغات</a></div></div>
-<div class="section" id="imported-device-entry"><div class="card" style="border-color:#713149;background:linear-gradient(125deg,#0f1a33,#211321)"><b>📱 تسجيل وتشغيل الهواتف القادمة من الخارج</b><p>قراءة رقم IMEI يدويًا أو بمسح باركود العلبة بالكاميرا، ثم الانتقال للاستعلام الرسمي عن حالة التسجيل والرسوم وإتمام السداد عبر تليفوني.</p><a class="btn" href="/imported-device-registration.html">فتح خدمة تسجيل وتشغيل الجهاز</a><p style="margin-top:7px;color:#f0c6ce;font-size:11px">الاستعلام والسداد النهائيان عبر القنوات الرسمية؛ ربط التحصيل الداخلي في ستريم غير مفعّل لحين اعتماد API واتفاقية رسمية.</p></div></div>
-<div class="section" id="import-export-clearance-entry"><div class="card" style="border-color:#713149;background:linear-gradient(125deg,#0f1a33,#211321)"><b>🌐 استيراد جميع الأجهزة والجمارك والتخليص والتوصيل</b><p>سجل الهواتف والكمبيوتر والأجهزة المنزلية والكهربائية والكاميرات والمعدات وبيانات الفواتير والشحن والمنشأ والمستندات، وجهّز طلب مراجعة الرسوم والإجراءات والتوصيل.</p><a class="btn" href="/import-export-clearance.html">فتح مركز الأجهزة والاستيراد والتخليص</a><p style="margin-top:7px;color:#f0c6ce;font-size:11px">التسجيل وتجهيز المستندات محليًا؛ تقدير الرسوم النهائي والتحصيل والإفراج والتوصيل تتطلب الجهات والتكاملات الرسمية.</p></div></div>\n<div class="section" id="stream-checkout-entry"><div class="card" style="border-color:#713149;background:linear-gradient(125deg,#0f1a33,#211321)"><b>🛒 Stream Checkout · مراجعة الطلب</b><p>راجع تفاصيل المنتج وموافقتك قبل الانتقال إلى الدفع على Amazon أو Noon الرسميين. لا يوجد تحصيل داخل Stream في هذه المرحلة.</p><a class="btn" href="/stream-checkout.html">فتح Stream Checkout</a></div></div>\n<div class="section" id="shopping-hub-entry"><div class="card" style="border-color:#6f263c;background:linear-gradient(125deg,#0f1a33,#211321)"><b>🛒 التسوق المحلي والعالمي · Amazon.eg وNoon</b><p>بوابة التسوق داخل محفظة Stream Wallet. تصفح أمازون عبر رابط الشريك streamwallets-21، أو انتقل إلى متجر نون الرسمي. الشراء والدفع يتمان على موقع المتجر نفسه.</p><a class="btn" href="/shopping.html">فتح بوابة التسوق الكاملة</a><a class="btn" rel="nofollow sponsored" href="https://www.amazon.eg/s?k=electronics&tag=streamwallets-21" target="_blank">تسوق من Amazon.eg</a><a class="btn" href="https://www.noon.com/egypt-ar/" target="_blank" rel="noopener">تسوق من Noon Egypt</a></div></div>
-
-<div class="section" id="business-application-entry"><div class="card" style="border-color:#713149;background:linear-gradient(125deg,#0f1a33,#211321)"><b>🤝 طلب تعاون تجاري أو تسجيل تاجر</b><p>قدّم طلبك للتعاون مع Stream Wallet كشركة شحن أو متجر إلكتروني أو تاجر أو مقدم خدمة أو جهة رعاية وتكامل تقني. جميع الطلبات تخضع للمراجعة ولا تعني موافقة أو شراكة تلقائية.</p><a class="btn" href="/business-application.html">تقديم طلب تعاون تجاري</a></div></div>
-
-<div class="section" id="telecom-partners-entry"><div class="card"><b>📡 شركاء الاتصالات والدفع</b><p>قسم شركات المحمول والهاتف الأرضي والإنترنت المنزلي والبنوك ومقدمي الدفع، مع توضيح الجهات المستهدفة وحالة كل تعاون وضوابط الخصم.</p><a class="btn" href="/telecom-partners.html">عرض شركاء الاتصالات والدفع</a></div></div>
-
-<div class="section" id="stream-services-entry">
-<div class="card">
-<b>📱 خدمات الشحن والدفع</b>
-<p>شحن رصيد Vodafone وOrange وe& وWE، باقات الإنترنت والمكالمات، كروت الشحن، المحافظ الإلكترونية ووسائل الدفع الأخرى. حالة كل خدمة موضحة بوضوح.</p>
-<a class="btn" href="/services/">عرض خدمات Stream Wallet</a>
-</div>
-</div>
-
-<div class="section" id="government-services-entry">
-<div class="card">
-<b>🏛️ الخدمات الحكومية المصرية</b>
-<p>ابحث عن خدمات الوزارات والجهات الحكومية، وانتقل إلى البوابة الرسمية لإتمام الطلب والسداد إذا كانت الخدمة تدعم ذلك. الدفع من رصيد ستريم يتطلب تكاملًا رسميًا معتمدًا.</p>
-<a class="btn" href="/government-services.html">بحث الخدمات الحكومية</a>
-</div>
-</div>
-
-<div class="section" id="national-services-travel-entry">
-<div class="card">
-<b>🇪🇬 دليل الوزارات والتأمينات والسفر</b>
-<p>دليل موسع للجهات الحكومية والتأمينات والمعاشات والهجرة والجوازات والطيران والمطارات والبواخر وشركات السياحة المرخصة، مع روابط الجهات الرسمية.</p>
-<a class="btn" href="/national-services-travel.html">فتح الدليل الشامل</a>
-</div>
-</div>
-
-
-<div class="section" id="diplomatic-payments-entry">
-<div class="card" style="border-color:#6f263c;background:linear-gradient(135deg,#0f1a33,#171321)">
-<b>🌍 السفارات العربية والأجنبية والمدفوعات القنصلية</b>
-<p>بوابة مستقلة للوصول إلى سفارة المملكة العربية السعودية والسفارات العربية والأجنبية ووزارة الخارجية، وخدمات التأشيرات والتصديقات والمعاملات القنصلية. تعرض الرسوم الرسمية فقط بعد التحقق من الجهة المختصة.</p>
-<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:9px">
-<a class="btn" href="/embassy-services.html">فتح دليل السفارات والخدمات القنصلية</a>
-<a class="btn" href="/payment-services.html">جميع المدفوعات والخدمات</a>
-<a class="btn" href="/payment-plans.html">خطط الدفع وشحن المحفظة</a>
-</div>
-<p style="margin-top:9px;color:#f0c6ce;font-size:11px">حالة التحصيل: غير مفعّل حالياً. لا يتم خصم أي مبلغ أو تفعيل خدمة مدفوعة قبل ربط مزود معتمد والتحقق من الدفع على الخادم.</p>
-</div>
-</div>
-
-
-<div class="section" id="bank-misr-integration-entry"><div class="card" style="border-color:#713149;background:linear-gradient(125deg,#0f1a33,#211321)"><b>🏦 قبول المدفوعات الإلكترونية عبر بنك مصر</b><p>مسار مخصص لطلب قبول مدفوعات التجارة الإلكترونية وتجهيز الربط المصرفي الآمن. حالة التحصيل تظل غير مفعّلة حتى موافقة البنك وتوفير مواصفات API واختبارها.</p><a class="btn" href="/bank-misr-integration.html">تفاصيل الربط المصرفي وحالة التهيئة</a></div></div>\n<div class="section" id="pay">
-<h3>💳 دفع عبر المحفظة</h3>
-<div class="grid" style="margin-top:10px">
-<div class="card"><b>▶️ YouTube Premium / Music</b><p>اشتراك رسمي عبر Google Billing - بدون إعلانات - تجديد شهري</p><a class="btn" href="#">دفع عبر المحفظة</a></div>
-<div class="card"><b>📘 Facebook & Instagram Ads</b><p>【entity-Meta¦canonical_name=Meta】 Verified + تمويل إعلانات - فاتورة رسمية من 【entity-Meta¦canonical_name=Meta】</p><a class="btn" href="#">شحن رصيد</a></div>
-<div class="card"><b>🎵 Spotify / Netflix / Shahid</b><p>اشتراكات رسمية عبر Paddle وشركاء معتمدين</p><a class="btn" href="#">اشتراك</a></div>
-<div class="card"><b>📡 القنوات المشفرة</b><p>beIN Connect - OSN - Shahid VIP - TOD - عبر وكلاء معتمدين فقط</p><a class="btn" href="#">اشتراك رسمي</a></div>
-<div class="card"><b>🎬 شراء أفلام</b><p>Google Play Movies - Apple TV - Shahid Cinema - شراء 4K رسمي</p><a class="btn" href="#">شراء فيلم</a></div>
-<div class="card"><b>💳 شحن أرصدة</b><p>Google Play - iTunes - PlayStation - Xbox - Steam - PUBG UC - Free Fire</p><a class="btn" href="#">شحن رصيد</a></div>
-<div class="card"><b>📺 إعلانات YouTube</b><p>طلب إعداد وتمويل حملات الفيديو عبر Google Ads.</p><a class="btn" href="#">طلب إعلان YouTube</a></div>
-<div class="card"><b>📘 إعلانات Facebook</b><p>حملات ممولة وإدارة إعلانات Facebook عبر Meta Ads Manager.</p><a class="btn" href="#">طلب إعلان Facebook</a></div>
-<div class="card"><b>📸 إعلانات Instagram</b><p>ترويج المنشورات والقصص والحملات الإعلانية عبر الأدوات الرسمية.</p><a class="btn" href="#">طلب إعلان Instagram</a></div>
-<div class="card"><b>🧩 خدمات Meta للأعمال</b><p>إعداد وربط وإدارة الأصول التجارية والصلاحيات والمساعدة الفنية.</p><a class="btn" href="#">عرض خدمات Meta</a></div>
-<div class="card"><b>🔎 إعلانات Google</b><p>حملات البحث وشبكة العرض وYouTube من خلال Google Ads.</p><a class="btn" href="#">طلب إعلان Google</a></div>
-<div class="card"><b>🎬 إعلانات TikTok</b><p>إعداد طلب حملات الفيديو والإعلانات الممولة.</p><a class="btn" href="#">طلب إعلان TikTok</a></div>
-<div class="card"><b>👻 إعلانات Snapchat</b><p>حملات إعلانية عبر Snapchat Ads Manager.</p><a class="btn" href="#">طلب إعلان Snapchat</a></div>
-<div class="card"><b>📹 شحن واشتراكات Bigo Live</b><p>افتح قناة BIGO الرسمية للشحن. تحقق من BIGO ID قبل الدفع.</p><a class="btn" href="https://mobile.bigo.tv/" target="_blank" rel="noopener noreferrer">الشحن الرسمي</a></div>
-<div class="card"><b>📣 إعلانات Bigo Live</b><p>بوابة BIGO Ads الرسمية للتواصل وطلب الحملات الإعلانية.</p><a class="btn" href="https://bigoads.com/solutions/user-acquisition" target="_blank" rel="noopener noreferrer">بوابة BIGO Ads</a> <a class="btn" href="https://bigoads.com/about/contact-us" target="_blank" rel="noopener noreferrer">تواصل مع فريق BIGO Ads</a></div>
-</div>
-</div>
-
-<div class="section" id="channels">
-<h3>📡 القنوات المشفرة - اشتراك رسمي فقط</h3>
-<div class="grid" style="margin-top:10px">
-<div class="card"><b>⚽ beIN Sports</b><p>12 شهر - beIN Connect - فاتورة رسمية - تفعيل على حسابك</p><a class="btn" href="#">اشتراك عبر المحفظة</a></div>
-<div class="card"><b>🎬 beIN Entertainment</b><p>باقة أفلام ومسلسلات رسمية</p><a class="btn" href="#">اشتراك</a></div>
-<div class="card"><b>📺 OSN / OSN+</b><p>OSN Streaming الرسمي - موزع معتمد</p><a class="btn" href="#">اشتراك</a></div>
-<div class="card"><b>⭐ Shahid VIP / TOD</b><p>Shahid VIP + TOD Sports - مباشر لحسابك</p><a class="btn" href="#">اشتراك</a></div>
-</div>
-</div>
-
-<div class="section" id="branches">
-<h3>🏢 الفروع والتوكيلات</h3>
-<div class="grid" style="margin-top:10px">
-<div class="card"><b>🏢 الفرع الرئيسي - المنيا</b><p>📍 المنيا - شارع المحافظة<br>🕘 9ص - 9م<br>📞 واتساب بيزنس عبر Meta<br><span style="color:#6ee7b7">● مفتوح الآن</span></p></div>
-<div class="card"><b>🏢 فرع القاهرة - الدقي</b><p>📍 الجيزة - الدقي<br>🕘 قيد التجهيز<br><span style="color:#fbbf24">● قريباً</span></p></div>
-<div class="card"><b>🏢 فرع الإسكندرية</b><p>📍 سموحة<br>🕘 قيد التجهيز<br><span style="color:#fbbf24">● قريباً</span></p></div>
-<div class="card"><b>🌐 فرع رقمي Online 24/7</b><p>محفظة إلكترونية - دفع فوري - تشفير كامل<br><span style="color:#93c5fd">● متاح الآن</span></p></div>
-</div>
-<div class="grid" style="margin-top:12px">
-<div class="card"><b>💙 تكاملات Meta</b><p>قنوات Meta مثل Facebook وWhatsApp Business عند إتاحة الربط الرسمي - لا توجد شراكة معلنة</p></div>
-<div class="card"><b>💳 Paymob Egypt</b><p>بوابة مرخصة من البنك المركزي المصري - بطاقات + محافظ + فوري</p></div>
-<div class="card"><b>🏦 مزودو الدفع</b><p>خيارات تكامل محتملة بعد التعاقد والتحقق من المتطلبات</p></div>
-<div class="card"><b>🌍 مزودو الدفع الدوليون</b><p>تُتاح الخدمات بعد قبول الحساب وإبرام الاتفاقيات اللازمة</p></div>
-</div>
-</div>
-
-<div class="section">
-<h3>🔒 الأمان - صفر وصول</h3>
-<div class="card">
-<p style="font-size:11px;line-height:2;color:#9fb0d0">
-🔐 TLS 1.3 - الاتصال مشفر<br>
-🛡️ معايير مزود الدفع Level 1 - أعلى معيار دفع<br>
-🔑 Tokenization - البطاقة تتحول لرمز مشفر<br>
-👁️‍🗨️ Zero Knowledge - أنا لا أرى بيانات بطاقتك<br>
-📜 عقد قانوني لكل شريك توكيل<br>
-🏦 حساب بنكي رسمي للتمويل - تحويل بعقد<br>
-⚠️ القنوات المشفرة: اشتراك رسمي فقط عبر وكلاء معتمدين - لا كسر تشفير<br>
-▶️ YouTube / Facebook / Instagram: عبر Google Billing و Meta Billing الرسمي فقط
-</p>
-</div>
-</div>
-
-<div class="footer">
-© 2026 محفظة ستريم - Stream Wallet - Build 2026-11-30 11:42 Africa/Cairo<br>
-تستخدم خدمات Meta Pay كوسيلة دفع فقط وليست مملوكة لشركة Meta Platforms Inc - دفع قانوني مشفر
-</div>
-
+</head>
+<body><main class="wrap">
+<header class="brand"><div class="mark"><span class="symbol">▶</span> STREAM</div><p class="tagline">منصة الخدمات الرقمية المتكاملة</p></header>
+<section class="heading"><h1>اختر المنصة التي تريد الدخول إليها</h1><p>منصتان مستقلتان، ولكل منصة خدماتها وتجربتها الخاصة.</p></section>
+<section class="cards" aria-label="اختيار المنصة">
+<article class="card music"><div class="art" aria-hidden="true">♫</div><span class="eyebrow">MUSIC • VIDEO • AI</span><h2>My<span>Music</span></h2><p>عالم الموسيقى والفيديو والترجمة والأدوات الإبداعية المدعومة بالذكاء الاصطناعي.</p><div class="features"><span>موسيقى وفيديو</span><span>ترجمة</span><span>أدوات إبداعية</span></div><button class="btn" type="button" id="mymusic-entry">دخول ماي ميوزيك ←</button></article>
+<article class="card wallet"><div class="art" aria-hidden="true">▣</div><span class="eyebrow">DIGITAL PAYMENTS</span><h2>Stream <span>Wallet</span></h2><div class="status">جاري إعدادها لإطلاقها قريبًا</div><p>محفظة ستريم للدفع الإلكتروني والحلول الرقمية للأفراد والتجار. سيتم الإعلان عن الخدمات المتاحة عند اكتمال التجهيز والموافقات اللازمة.</p><div class="features"><span>تجربة رقمية عصرية</span><span>اهتمام بالأمان والخصوصية</span><span>خدمات قيد الإعداد</span></div><a class="btn secondary" href="https://streamwallet-eg.com/">استكشف محفظة ستريم ←</a></article>
+</section>
+<div class="notice">تنويه: محفظة ستريم قيد الإعداد ولم يبدأ تفعيل استقبال المدفوعات. لا تُجرى أي عملية دفع من هذه الصفحة.</div>
+<footer class="footer">للاستفسارات ومتابعة المنصات: <a href="https://form.jotform.com/263518209928062">تواصل معنا</a><br>© STREAM — منصات مستقلة وخدمات منفصلة</footer>
+</main>
 <script>
-(function(){
-  const timeNode=document.getElementById("stream-egypt-time");
-  const dateNode=document.getElementById("stream-egypt-date");
-  if(!timeNode||!dateNode)return;
-  const timeFormat=new Intl.DateTimeFormat("ar-EG",{timeZone:"Africa/Cairo",hour:"2-digit",minute:"2-digit",second:"2-digit",hourCycle:"h23"});
-  const dateFormat=new Intl.DateTimeFormat("ar-EG",{timeZone:"Africa/Cairo",weekday:"long",day:"numeric",month:"long",year:"numeric"});
-  function updateEgyptClock(){
-    const now=new Date();
-    timeNode.textContent=timeFormat.format(now);
-    dateNode.textContent=dateFormat.format(now)+" · مصر";
-  }
-  updateEgyptClock();
-  window.setInterval(updateEgyptClock,1000);
-})();
+document.getElementById("mymusic-entry").addEventListener("click",()=>{location.href="/mymusic.html";});
 </script>
-<!-- sw-compact-groups-init -->
-<script>
-(function(){
-  var groups=[
-    ['stream-store-entry','🛍️ التسوق والمتجر'],
-    ['stream-services-entry','📱 الشحن وخدمات الدفع'],
-    ['government-services-entry','🏛️ الخدمات الحكومية'],
-    ['national-services-travel-entry','🇪🇬 الوزارات والسفر والجهات الرسمية'],
-    ['pay','💳 الاشتراكات والإعلانات ووسائل الدفع'],
-    ['channels','📺 الترفيه والقنوات'],
-    ['branches','🏢 الفروع والشركاء']
-  ];
-  groups.forEach(function(item){
-    var section=document.getElementById(item[0]);
-    if(!section||section.parentElement.classList.contains('sw-compact-group'))return;
-    var details=document.createElement('details');details.className='sw-compact-group';
-    var summary=document.createElement('summary');summary.textContent=item[1];
-    section.parentNode.insertBefore(details,section);details.appendChild(summary);details.appendChild(section);
-  });
-})();
-</script>
-<script src="/stream-wallet-app.js" defer></script><script src="/chatgpt-assistant.js" defer></script><script src="/gemini-assistant.js" defer></script></body>
-</html>
+</body></html>
