@@ -22,4 +22,13 @@
   <url><loc>https://streamwallet-eg.com/import-export-clearance.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://streamwallet-eg.com/economy.html</loc><changefreq>hourly</changefreq><priority>0.8</priority></url>
   <url><loc>https://streamwallet-eg.com/sites-directory.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://streamwallet-eg.com/bank-misr-integration.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>\n</urlset>
+  <url><loc>https://streamwallet-eg.com/bank-misr-integration.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>\n  <url><loc>https://streamwallet-eg.com/mymusic/</loc><changefreq>weekly</changefreq><priority>0.95</priority></url>
+  <url><loc>https://streamwallet-eg.com/mymusic/artists.html</loc><changefreq>monthly</changefreq><priority>0.75</priority></url>
+  <url><loc>https://streamwallet-eg.com/mymusic/revenue-and-templates.html</loc><changefreq>monthly</changefreq><priority>0.75</priority></url>
+  <url><loc>https://streamwallet-eg.com/mymusic/creator-studio.html</loc><changefreq>monthly</changefreq><priority>0.75</priority></url>
+  <url><loc>https://streamwallet-eg.com/mymusic/youtube-studio.html</loc><changefreq>monthly</changefreq><priority>0.75</priority></url>
+  <url><loc>https://streamwallet-eg.com/mymusic/music-library.html</loc><changefreq>monthly</changefreq><priority>0.75</priority></url>
+  <url><loc>https://streamwallet-eg.com/mymusic/creator-milestones.html</loc><changefreq>monthly</changefreq><priority>0.75</priority></url>
+  <url><loc>https://streamwallet-eg.com/mymusic/privacy.html</loc><changefreq>monthly</changefreq><priority>0.3</priority></url>
+  <url><loc>https://streamwallet-eg.com/mymusic/terms.html</loc><changefreq>monthly</changefreq><priority>0.3</priority></url>
+</urlset>
