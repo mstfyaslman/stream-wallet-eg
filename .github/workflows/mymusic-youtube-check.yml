@@ -4,8 +4,10 @@ on:
   push:
     branches:
       - feature/mymusic-youtube-channel-connect
+      - feature/mymusic-revenue-and-template-hub
   pull_request:
     branches:
+      - feature/mymusic-youtube-channel-connect
       - feature/mymusic-ai-creator-studio-implementation
     paths:
       - "functions/api/mymusic-youtube.js"
