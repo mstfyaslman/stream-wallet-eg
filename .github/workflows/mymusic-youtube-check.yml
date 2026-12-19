@@ -19,6 +19,8 @@ on:
       - "scripts/check-mymusic-music-library.mjs"
       - "mymusic/youtube-studio.html"
       - "mymusic/index.html"
+      - "sitemap.xml"
+      - "mymusic/manifest.json"
       - "mymusic/creator-studio.html"
       - "mymusic/sw.js"
       - "mymusic/privacy.html"
