@@ -273,7 +273,7 @@ async function previewFiles(files){
 
 function renderTrackCredits(details,lyricsAttribution,translationAttribution,sources){
  const box=document.getElementById('trackCreditsPanel');if(!box)return;
- const safeLink=(x)=>x&&x.url&&/^https?:\\/\\//i.test(x.url)?'<a href="'+safeNewsUrl(x.url)+'" target="_blank" rel="noopener noreferrer">'+escapeHtml(x.name||x.provider||'فتح المصدر')+'</a>':'غير متاح من مصدر موثوق';
+ const safeLink=(x)=>x&&x.url&&/^https?:\/\//i.test(x.url)?'<a href="'+safeNewsUrl(x.url)+'" target="_blank" rel="noopener noreferrer">'+escapeHtml(x.name||x.provider||'فتح المصدر')+'</a>':'غير متاح من مصدر موثوق';
  const val=(x)=>x&&String(x).trim()?escapeHtml(String(x)):'لم يرد في مصدر موثوق';
  const row=(label,value)=>'<div class="credit-row"><b>'+label+':</b><span>'+value+'</span></div>';
  const credits=Array.isArray(details.credits)?details.credits:[];
