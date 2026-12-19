@@ -43,7 +43,8 @@
 </main>
 <div class="modal" id="loginModal" onclick="if(event.target===this)closeLogin()"><div class="modalbox"><h2>مرحباً بك في MyMusic</h2><p>واجهة توضيحية لطرق الدخول المقترحة. لن يتم تسجيل الدخول فعلياً قبل ربط مزودي الهوية وإعداد الحماية.</p><button class="btn hot" style="width:100%" onclick="demoLogin('البريد الإلكتروني')">المتابعة بالبريد الإلكتروني</button><div class="social"><button class="btn" onclick="demoLogin('Google')">Google</button><button class="btn" onclick="demoLogin('Facebook')">Facebook</button><button class="btn" onclick="demoLogin('رقم الهاتف')">رقم الهاتف OTP</button><button class="btn" onclick="demoLogin('ChatGPT')">ChatGPT · قريباً</button></div><p class="notice">ChatGPT وInstagram وخيارات أخرى لن تظهر كدخول فعّال إلا بعد توفر تكامل رسمي وموافقة المزود.</p><button class="btn ghost" onclick="closeLogin()">إغلاق</button></div></div>
 <script>
-let demoPaused=true;\nlet myMusicSelectedTracks=[];
+let demoPaused=true;
+let myMusicSelectedTracks=[];
 function openLogin(){document.getElementById('loginModal').classList.add('open')}
 function closeLogin(){document.getElementById('loginModal').classList.remove('open')}
 function demoLogin(v){alert('هذه معاينة فقط. تسجيل الدخول عبر '+v+' غير موصول بعد.');}
@@ -53,10 +54,10 @@ function filterRegion(region,el){document.querySelectorAll('.quick .pill').forEa
 function decodeID3Text(bytes){
  const enc=bytes[0]||0, data=bytes.slice(1);
  try{
-  if(enc===1)return new TextDecoder('utf-16').decode(data).replace(/\\u0000+$/g,'').trim();
-  if(enc===2)return new TextDecoder('utf-16be').decode(data).replace(/\\u0000+$/g,'').trim();
-  if(enc===3)return new TextDecoder('utf-8').decode(data).replace(/\\u0000+$/g,'').trim();
-  return new TextDecoder('iso-8859-1').decode(data).replace(/\\u0000+$/g,'').trim();
+  if(enc===1)return new TextDecoder('utf-16').decode(data).replace(/\u0000+$/g,'').trim();
+  if(enc===2)return new TextDecoder('utf-16be').decode(data).replace(/\u0000+$/g,'').trim();
+  if(enc===3)return new TextDecoder('utf-8').decode(data).replace(/\u0000+$/g,'').trim();
+  return new TextDecoder('iso-8859-1').decode(data).replace(/\u0000+$/g,'').trim();
  }catch{return '';}
 }
 async function readMp3Tags(file){
@@ -77,12 +78,13 @@ async function readMp3Tags(file){
  if(!tags.title&&!tags.artist&&b.length>=128){
   const v1=b.slice(-128);
   if(String.fromCharCode(...v1.slice(0,3))==='TAG'){
-   const read=(a,z)=>new TextDecoder('iso-8859-1').decode(v1.slice(a,z)).replace(/\\u0000/g,'').trim();
+   const read=(a,z)=>new TextDecoder('iso-8859-1').decode(v1.slice(a,z)).replace(/\u0000/g,'').trim();
    tags.title=read(3,33);tags.artist=read(33,63);tags.album=read(63,93);
   }
  }
  return tags;
 }
+function safeNewsUrl(value){try{const u=new URL(value);return (u.protocol==='https:'||u.protocol==='http:')?escapeHtml(u.href):'#';}catch{return '#';}}
 function escapeHtml(s){return String(s||'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));}
 function renderLibraryNews(){
  const box=document.getElementById('libraryNewsItems');if(!box)return;
@@ -118,7 +120,7 @@ async function loadLibraryTrackNews(index){
   const response=await fetch('/api/mymusic/news',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({sourceType:'selected-mp3-id3',artist:t.artist,title:t.title,album:t.album,publisher:t.publisher})});
   const data=await response.json().catch(()=>({}));
   if(!response.ok)throw new Error(data.error||'تعذر البحث عن الأخبار.');
-  const sources=(data.sources||[]).map(s=>'<li><a href="'+escapeHtml(s.url)+'" target="_blank" rel="noopener noreferrer">'+escapeHtml(s.title)+'</a></li>').join('');
+  const sources=(data.sources||[]).map(s=>'<li><a href="'+safeNewsUrl(s.url)+'" target="_blank" rel="noopener noreferrer">'+escapeHtml(s.title)+'</a></li>').join('');
   target.innerHTML='<strong>أخبار '+escapeHtml(t.artist||'الفنان')+' — '+escapeHtml(t.title||'العمل')+'</strong><p style="white-space:pre-wrap;line-height:1.9">'+escapeHtml(data.summary)+'</p><strong>المصادر والتقارير</strong><ul>'+sources+'</ul><small>نتائج بحث لهذا الطلب فقط؛ لم يتم حفظ بيانات ملفك أو تخزين نتائج البحث في مكتبة عامة.</small>';
  }catch(error){target.textContent='لم نتمكن من جلب الأخبار الآن: '+(error.message||'خطأ اتصال')+'. قد تكون خدمة البحث غير مفعّلة على الخادم بعد. مشغل الصوت مستمر.';}
 }
