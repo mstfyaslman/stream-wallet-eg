@@ -19,8 +19,10 @@ export async function onRequest({ request, env }) {
 
   const origin = request.headers.get("Origin");
   const requestUrl = new URL(request.url);
-  if (origin && new URL(origin).origin !== requestUrl.origin) {
-    return json({ error: "Cross-origin requests are not accepted." }, 403);
+  if (origin) {
+    try {
+      if (new URL(origin).origin !== requestUrl.origin) return json({ error: "Cross-origin requests are not accepted." }, 403);
+    } catch { return json({ error: "Invalid request origin." }, 403); }
   }
 
   if (env.MYMUSIC_NEWS_ENABLED !== "true") {
@@ -67,7 +69,7 @@ export async function onRequest({ request, env }) {
     publisher ? `Publisher/label tag from this MP3 only: "${publisher}"` : ""
   ].filter(Boolean).join("\n");
 
-  const prompt = `Research current, verifiable music news for this exact music-library item.\n${identity}\n\nRules:\n- Search for the exact artist and/or exact track above. Prioritize the artist's latest credible news, this track's release/performance/news, official artist announcements, and reputable music journalism.\n- If a publisher/label tag is supplied, you may search news about that exact named company only when clearly tied to this artist, album, or track. Do not introduce, guess, or list any other production company, label, distributor, or publisher. If no company tag was supplied, do not discuss production companies.\n- Distinguish confirmed reporting from rumours. If no reliable current report is found, say so plainly. Never invent dates, quotes, releases, partnerships, or links.\n- Return a concise Arabic digest with publication dates and clearly named source links. Do not reproduce article text; summarize briefly. Include separate headings: latest news about the artist, news specifically about this track, and (only if supplied) the tagged company.\n- This response is for the individual user request. Do not ask for or reveal device details, file paths, personal metadata, or the original filename.`;
+  const prompt = `Research current, verifiable music news for this exact music-library item.\n${identity}\n\nRules:\n- Search for the exact artist and/or exact track above. Prioritize the artist's latest credible news, this track's release/performance/news, official artist announcements, and reputable music journalism.\n- If a publisher/label tag is supplied, you may search news about that exact named company only when clearly tied to this artist, album, or track. Do not introduce, guess, or list any other production company, label, distributor, or publisher. If no company tag was supplied, do not discuss production companies. In all artist/track sections, avoid naming any production company or label unless it is exactly the supplied publisher tag.\n- Distinguish confirmed reporting from rumours. If no reliable current report is found, say so plainly. Never invent dates, quotes, releases, partnerships, or links.\n- Return a concise Arabic digest with publication dates and clearly named source links. Do not reproduce article text; summarize briefly. Include separate headings: latest news about the artist, news specifically about this track, and (only if supplied) the tagged company.\n- This response is for the individual user request. Do not ask for or reveal device details, file paths, personal metadata, or the original filename.`;
 
   const model = clean(env.MYMUSIC_NEWS_MODEL || "gemini-3.8-flash", 80);
   const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;
