@@ -165,7 +165,8 @@ function decodeID3Text(bytes){
   return new TextDecoder('iso-8859-1').decode(data).replace(/\u0000+$/g,'').trim();
  }catch{return '';}
 }
-function cleanTrackTag(value){return String(value||'').replace(/[\\u0000-\\u001f\\u007f]/g,' ').replace(/\\s+/g,' ').trim().slice(0,180);}\n async function readMp3Tags(file){
+function cleanTrackTag(value){return String(value||'').replace(/[\\u0000-\\u001f\\u007f]/g,' ').replace(/\\s+/g,' ').trim().slice(0,180);}
+ async function readMp3Tags(file){
  const buffer=await file.slice(0,256*1024).arrayBuffer();
  const b=new Uint8Array(buffer); const tags={title:'',artist:'',album:'',publisher:''};
  if(b.length>=10&&String.fromCharCode(...b.slice(0,3))==='ID3'){
