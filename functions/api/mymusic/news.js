@@ -6,7 +6,7 @@ const HEADERS = {
 
 function clean(value, max = 160) {
   return typeof value === "string"
-    ? value.replace(/[\\u0000-\\u001f\\u007f]/g, " ").replace(/\\s+/g, " ").trim().slice(0, max)
+    ? value.replace(/[\u0000-\\u001f\\u007f]/g, " ").replace(/\s+/g, " ").trim().slice(0, max)
     : "";
 }
 
@@ -52,9 +52,9 @@ export async function onRequest({ request, env }) {
     title ? `Track: "${title}"` : "",
     album ? `Album: "${album}"` : "",
     publisher ? `Publisher/label tag from this MP3 only: "${publisher}"` : ""
-  ].filter(Boolean).join("\\n");
+  ].filter(Boolean).join("\n");
 
-  const prompt = `Research current, verifiable music news for this exact music-library item.\n${identity}\n\nRules:\n- Search for the exact artist and/or exact track above. Prioritize the artist's latest credible news, this track's release/performance/news, official artist/label announcements, and reputable music journalism.\n- If a publisher/label tag is supplied, you may search news about that exact named company only when clearly tied to this artist, album, or track. Do not introduce, guess, or list any other production company, label, distributor, or publisher. If no company tag was supplied, do not discuss production companies.\n- Distinguish confirmed reporting from rumours. If no reliable current report is found, say so plainly. Never invent dates, quotes, releases, partnerships, or links.\n- Return a concise Arabic digest with publication dates and clearly named source links. Do not reproduce article text; summarize briefly. Include separate headings: latest news about the artist, news specifically about this track, and (only if supplied) the tagged company.\n- This response is for the individual user request. Do not ask for or reveal device details, file paths, personal metadata, or the original filename.`;
+  const prompt = `Research current, verifiable music news for this exact music-library item.\n${identity}\n\nRules:\n- Search for the exact artist and/or exact track above. Prioritize the artist's latest credible news, this track's release/performance/news, official artist announcements, and reputable music journalism.\n- If a publisher/label tag is supplied, you may search news about that exact named company only when clearly tied to this artist, album, or track. Do not introduce, guess, or list any other production company, label, distributor, or publisher. If no company tag was supplied, do not discuss production companies.\n- Distinguish confirmed reporting from rumours. If no reliable current report is found, say so plainly. Never invent dates, quotes, releases, partnerships, or links.\n- Return a concise Arabic digest with publication dates and clearly named source links. Do not reproduce article text; summarize briefly. Include separate headings: latest news about the artist, news specifically about this track, and (only if supplied) the tagged company.\n- This response is for the individual user request. Do not ask for or reveal device details, file paths, personal metadata, or the original filename.`;
 
   const model = clean(env.MYMUSIC_NEWS_MODEL || "gemini-3.8-flash", 80);
   const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;
@@ -87,7 +87,7 @@ export async function onRequest({ request, env }) {
   const summary = (candidate?.content?.parts || []).map(part => part.text || "").join("").trim();
   const grounding = candidate?.groundingMetadata || {};
   const chunks = Array.isArray(grounding.groundingChunks) ? grounding.groundingChunks : [];
-  const sources = chunks.map(chunk => chunk?.web).filter(web => web?.uri && web?.title)
+  const sources = chunks.map(chunk => chunk?.web).filter(web => web?.uri && web?.title && /^https?:\/\//i.test(web.uri))
     .map(web => ({ title: clean(web.title, 220), url: web.uri }))
     .filter((item, index, all) => all.findIndex(other => other.url === item.url) === index)
     .slice(0, 8);
