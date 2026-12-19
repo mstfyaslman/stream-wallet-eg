@@ -27,7 +27,7 @@
 <article class="card"><div class="cover">💿</div><h3>ألبومات وقوائم</h3><p>أغلفة جذابة وقوائم تحفظها في مكتبتك.</p><button class="btn" onclick="demoPlay('ألبومات وقوائم','مكتبة الموسيقى')">عرض الألبومات</button></article>
 <article class="card"><div class="cover">🆕</div><h3>إصدارات جديدة</h3><p>متابعة الجديد مع تاريخ الإصدار ومصدر موثوق.</p><button class="btn" onclick="demoPlay('الإصدارات الجديدة','جديد الموسيقى')">اكتشف الجديد</button></article>
 </div></section>
-<section class="section" id="radio"><div class="section-head"><div><h2>MyMusic AI Radio</h2><p>راديو يعمل داخل الموقع دون تطبيق أو تسجيل دخول.</p></div><span class="tag">Radio</span></div><div class="panel"><div class="row"><div><strong id="radioNowTitle">MyMusic AI Radio</strong><p class="notice" id="radioNowMeta">الراديو يحتاج عنوان بث مرخصًا وإعداد بيانات الأغنية الحالية.</p></div><span class="tag" id="radioStatus">غير متصل</span></div><audio id="radioPlayer" controls preload="none" style="width:100%;margin-top:12px"></audio><div class="actions"><button class="btn hot" id="radioStart" onclick="startMyMusicRadio()">تشغيل الراديو</button><button class="btn" onclick="stopMyMusicRadio()">إيقاف</button></div><p class="notice">لن يبدأ بث عام قبل اعتماد مصدر موسيقي مرخص. اسم الأغنية والفنان والترجمة تظهر عند توفير موجز بيانات وحقوق كلمات/ترجمة؛ لا نخمنها من صوت البث.</p></div></section><section class="section wide"><div class="panel"><div class="section-head"><div><h2>من غرفة الأخبار</h2><p>أخبار موسيقية وروابط للمصادر — تُفعّل التحديثات الحية عند ربط مزود الأخبار.</p></div><span class="tag">أخبار</span></div><div class="newsgrid"><article class="news"><small>ثقافة موسيقية · فقرة تجريبية</small><h3>لماذا تعلق نغمة واحدة في أذهاننا؟</h3><p>فقرة خفيفة عن الذاكرة والإيقاع واللحن، وليست خبراً عاجلاً.</p></article><article class="news"><small>طرائف موسيقية · محتوى تجريبي</small><h3>هل للأغنية جواز سفر؟</h3><p>رحلة اللحن بين اللغات قد تمنحه حياة جديدة — زاوية مرحة داخل المجلة.</p></article></div><p class="notice">الأخبار الفعلية ستُعرض بتاريخ النشر واسم المصدر ورابطه. عند تفعيل مصدر الأخبار ستتحدث بطاقة الفنان المرتبط بالأغنية، ويستمر الصوت أثناء قراءة أخبار أخرى. هذه البطاقات الحالية تجريبية وليست أخبارًا حقيقية.</p>
+<section class="section" id="radio"><div class="section-head"><div><h2>MyMusic AI Radio</h2><p>راديو يعمل داخل الموقع دون تطبيق أو تسجيل دخول.</p></div><span class="tag">Radio</span></div><div class="panel"><div class="row"><div><strong id="radioNowTitle">MyMusic AI Radio</strong><p class="notice" id="radioNowMeta">الراديو يحتاج عنوان بث مرخصًا وإعداد بيانات الأغنية الحالية.</p></div><span class="tag" id="radioStatus">غير متصل</span></div><audio id="radioPlayer" controls preload="none" style="width:100%;margin-top:12px"></audio><div id="radioLyrics" class="subtitle">الكلمات والترجمة تظهر عند توافر مصدر مرخص لها.</div><div class="actions"><button class="btn hot" id="radioStart" onclick="startMyMusicRadio()">تشغيل الراديو</button><button class="btn" onclick="stopMyMusicRadio()">إيقاف</button></div><p class="notice">لن يبدأ بث عام قبل اعتماد مصدر موسيقي مرخص. اسم الأغنية والفنان والترجمة تظهر عند توفير موجز بيانات وحقوق كلمات/ترجمة؛ لا نخمنها من صوت البث.</p></div></section><section class="section wide"><div class="panel"><div class="section-head"><div><h2>من غرفة الأخبار</h2><p>أخبار موسيقية وروابط للمصادر — تُفعّل التحديثات الحية عند ربط مزود الأخبار.</p></div><span class="tag">أخبار</span></div><div class="newsgrid"><article class="news"><small>ثقافة موسيقية · فقرة تجريبية</small><h3>لماذا تعلق نغمة واحدة في أذهاننا؟</h3><p>فقرة خفيفة عن الذاكرة والإيقاع واللحن، وليست خبراً عاجلاً.</p></article><article class="news"><small>طرائف موسيقية · محتوى تجريبي</small><h3>هل للأغنية جواز سفر؟</h3><p>رحلة اللحن بين اللغات قد تمنحه حياة جديدة — زاوية مرحة داخل المجلة.</p></article></div><p class="notice">الأخبار الفعلية ستُعرض بتاريخ النشر واسم المصدر ورابطه. عند تفعيل مصدر الأخبار ستتحدث بطاقة الفنان المرتبط بالأغنية، ويستمر الصوت أثناء قراءة أخبار أخرى. هذه البطاقات الحالية تجريبية وليست أخبارًا حقيقية.</p>
 <div class="section" style="margin:14px 0 0;background:#0b111a">
 <h3 style="margin:0 0 8px">أخبار حقيقية مرتبطة بمكتبتك</h3>
 <p class="notice">اختر ملفات MP3 من هاتفك. نقرأ محليًا وسوم ID3 الخاصة بالفنان والأغنية والألبوم واسم الناشر إن وُجد. نرسل هذه الحقول النصية فقط للبحث؛ لا نرسل الملف أو اسمه الأصلي أو مساره أو بيانات جهازك.</p>
@@ -51,6 +51,36 @@
 <script>
 let demoPaused=true;
 let myMusicSelectedTracks=[];
+
+
+function renderGoogleSearchSuggestions(markup){
+ const box=document.getElementById('googleSuggestions');if(!box)return;
+ box.replaceChildren();
+ if(!markup){box.textContent='لم يقدّم Google اقتراحات بحث إضافية لهذه النتيجة.';return;}
+ const frame=document.createElement('iframe');
+ frame.title='Google Search suggestions';
+ frame.setAttribute('sandbox','allow-scripts allow-forms');
+ frame.setAttribute('referrerpolicy','no-referrer');
+ frame.style.cssText='width:100%;min-height:110px;border:0;border-radius:8px;background:#fff;margin-top:8px';
+ frame.srcdoc=String(markup).slice(0,12000);
+ box.appendChild(frame);
+}
+let myMusicRadioMetaTimer=null;
+async function refreshMyMusicRadioMetadata(){
+ try{
+  const r=await fetch('/api/mymusic/radio/status',{headers:{'Accept':'application/json'}});
+  const d=await r.json();
+  if(d.nowPlaying){
+   document.getElementById('radioNowTitle').textContent=d.nowPlaying.title||'MyMusic AI Radio';
+   document.getElementById('radioNowMeta').textContent=[d.nowPlaying.artist,d.nowPlaying.album].filter(Boolean).join(' — ');
+   const lyrics=document.getElementById('radioLyrics');
+   if(lyrics){
+    const parts=[d.nowPlaying.lyrics?('Lyrics: '+d.nowPlaying.lyrics):'',d.nowPlaying.translation?('Translation: '+d.nowPlaying.translation):''].filter(Boolean);
+    lyrics.textContent=parts.join('\\n\\n')||'الكلمات والترجمة تظهر عند توافر مصدر مرخص لها.';
+   }
+  }
+ }catch{}
+}
 
 function applyDisplayAlias(){
  const t=myMusicSelectedTracks[0];const v=document.getElementById('displayAlias').value.trim();
@@ -82,10 +112,10 @@ async function startMyMusicRadio(){
  status.textContent='جارٍ التحقق…';
  try{const r=await fetch('/api/mymusic/radio/status',{headers:{'Accept':'application/json'}});const d=await r.json().catch(()=>({}));
  if(!r.ok||!d.enabled){status.textContent='غير متصل';meta.textContent=d.message||'لم يتم إعداد مصدر بث مرخص حتى الآن.';return;}
- audio.src='/api/mymusic/radio';await audio.play();status.textContent='على الهواء';meta.textContent=d.nowPlaying?([d.nowPlaying.artist,d.nowPlaying.title].filter(Boolean).join(' — ')||'بث مباشر'):'بث مباشر — بيانات الأغنية الحالية غير متاحة بعد';
+ audio.src='/api/mymusic/radio';await audio.play();status.textContent='على الهواء';meta.textContent=d.nowPlaying?([d.nowPlaying.artist,d.nowPlaying.title].filter(Boolean).join(' — ')||'بث مباشر'):'بث مباشر — بيانات الأغنية الحالية غير متاحة بعد';refreshMyMusicRadioMetadata();if(myMusicRadioMetaTimer)clearInterval(myMusicRadioMetaTimer);myMusicRadioMetaTimer=setInterval(refreshMyMusicRadioMetadata,20000);
  }catch{status.textContent='تعذر الاتصال';meta.textContent='تعذر التحقق من بث الراديو الآن.';}
 }
-function stopMyMusicRadio(){const a=document.getElementById('radioPlayer');a.pause();a.removeAttribute('src');a.load();document.getElementById('radioStatus').textContent='متوقف';}
+function stopMyMusicRadio(){const a=document.getElementById('radioPlayer');a.pause();a.removeAttribute('src');a.load();if(myMusicRadioMetaTimer)clearInterval(myMusicRadioMetaTimer);myMusicRadioMetaTimer=null;document.getElementById('radioStatus').textContent='متوقف';}
 async function showRadioNowPlaying(){
  try{const r=await fetch('/api/mymusic/radio/status');const d=await r.json();if(d.nowPlaying){document.getElementById('radioNowTitle').textContent=d.nowPlaying.title||'MyMusic AI Radio';document.getElementById('radioNowMeta').textContent=[d.nowPlaying.artist,d.nowPlaying.album].filter(Boolean).join(' — ');}}
  catch{}
@@ -239,8 +269,8 @@ async function loadLibraryTrackNews(index){
   if(!response.ok)throw new Error(data.error||'تعذر البحث عن الأخبار.');
   const sources=(data.sources||[]).map(s=>'<li><a href="'+safeNewsUrl(s.url)+'" target="_blank" rel="noopener noreferrer">'+escapeHtml(s.title)+'</a></li>').join('');
   const labelNote=t.publisher?'<p><small>بيان الناشر/الشركة كما ورد في وسم الملف فقط: '+escapeHtml(t.publisher)+'</small></p>':'';
-  const suggestions=data.searchSuggestions?'<p><small>'+escapeHtml(data.searchSuggestions)+'</small></p>':'';
-  target.innerHTML='<strong>أخبار '+escapeHtml(t.artist||'الفنان')+' — '+escapeHtml(t.displayTitle||t.title||'العمل')+'</strong>'+labelNote+'<p style="white-space:pre-wrap;line-height:1.9">'+escapeHtml(data.summary)+'</p><strong>المصادر والتقارير</strong><ul>'+sources+'</ul>'+suggestions+'<small>نتائج بحث لهذا الطلب فقط؛ لم يتم حفظ بيانات ملفك أو تخزين نتائج البحث في مكتبة عامة.</small>';
+  renderGoogleSearchSuggestions(data.searchSuggestions);
+  target.innerHTML='<strong>أخبار '+escapeHtml(t.artist||'الفنان')+' — '+escapeHtml(t.displayTitle||t.title||'العمل')+'</strong>'+labelNote+'<p style="white-space:pre-wrap;line-height:1.9">'+escapeHtml(data.summary)+'</p><strong>المصادر والتقارير</strong><ul>'+sources+'</ul>'+'<small>نتائج بحث لهذا الطلب فقط؛ لم يتم حفظ بيانات ملفك أو تخزين نتائج البحث في مكتبة عامة.</small>';
  }catch(error){target.textContent='لم نتمكن من جلب الأخبار الآن: '+(error.message||'خطأ اتصال')+'. قد تكون خدمة البحث غير مفعّلة على الخادم بعد. مشغل الصوت مستمر.';}
 }
 </script>
