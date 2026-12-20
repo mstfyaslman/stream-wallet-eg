@@ -5,7 +5,8 @@ const FEEDS = [
   {id:"ahram-arts",name:"بوابة الأهرام",kind:"arts",url:"https://news.google.com/rss/search?q=site%3Agate.ahram.org.eg%20(%D9%81%D9%86%20OR%20%D8%B3%D9%8A%D9%86%D9%85%D8%A7%20OR%20%D9%85%D9%88%D8%B3%D9%8A%D9%82%D9%89)%20when%3A7d&hl=ar&gl=EG&ceid=EG%3Aar"},
   {id:"variety",name:"Variety",kind:"arts",url:"https://news.google.com/rss/search?q=site%3Avariety.com%20(cinema%20OR%20film%20OR%20TV)%20when%3A7d&hl=en&gl=US&ceid=US%3Aen"},
   {id:"billboard",name:"Billboard",kind:"music",url:"https://news.google.com/rss/search?q=site%3Abillboard.com%20(music%20OR%20album%20OR%20charts)%20when%3A7d&hl=en&gl=US&ceid=US%3Aen"},
-  {id:"reuters-sports",name:"Reuters",kind:"sports",url:"https://news.google.com/rss/search?q=site%3Areuters.com%20(sports%20OR%20football)%20when%3A7d&hl=en&gl=US&ceid=US%3Aen"}
+  {id:"reuters-sports",name:"Reuters",kind:"sports",url:"https://news.google.com/rss/search?q=site%3Areuters.com%20(sports%20OR%20football)%20when%3A7d&hl=en&gl=US&ceid=US%3Aen"},
+  {id:"bbc-world",name:"BBC News عربي",kind:"world",url:"https://news.google.com/rss/search?q=site%3Abbc.com%2Farabic%20(%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1%20OR%20%D8%AB%D9%82%D8%A7%D9%81%D8%A9)%20when%3A7d&hl=ar&gl=EG&ceid=EG%3Aar"}
 ];
 const clean = s => (s||"").replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g,"$1").replace(/<[^>]+>/g," ").replace(/&amp;/g,"&").replace(/&quot;/g,'"').replace(/&#39;|&apos;/g,"'").replace(/&lt;/g,"<").replace(/&gt;/g,">").replace(/&#(\d+);/g,(_,n)=>String.fromCharCode(Number(n))).replace(/\s+/g," ").trim();
 const tag = (s,n) => {const m=s.match(new RegExp("<"+n+"(?:\\s[^>]*)?>([\\s\\S]*?)</"+n+">","i"));return m?clean(m[1]):""};
