@@ -1,24 +1,24 @@
 
-#mmVisualDirectory{margin:20px auto;padding:16px;background:#0b1830;border:1px solid #65172b;border-radius:16px;color:#fff}
+#mmVisualDirectory{margin:20px auto;padding:16px;background:#07152f;border:1px solid #ffd52a;border-radius:16px;color:#fff}
 #mmVisualDirectory .mmvd-heading{font-size:1.2rem;margin:0 0 6px}
 #mmVisualDirectory .mmvd-intro{opacity:.85;margin:0 0 14px}
 #mmVisualDirectory .mmvd-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
-#mmVisualDirectory .mmvd-card{overflow:hidden;background:#10213d;border:1px solid #65172b;border-radius:13px}
-#mmVisualDirectory .mmvd-card img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#050608}
+#mmVisualDirectory .mmvd-card{overflow:hidden;background:#12305d;border:1px solid #ffd52a;border-radius:13px}
+#mmVisualDirectory .mmvd-card img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#07152f}
 #mmVisualDirectory .mmvd-body{padding:12px}
 #mmVisualDirectory .mmvd-body h3{font-size:1rem;margin:0 0 7px}
 #mmVisualDirectory .mmvd-body p{font-size:.86rem;opacity:.85;min-height:44px;margin:0 0 10px}
-#mmVisualDirectory button,#mmvdModal button{font:inherit;background:#65172b;color:#fff;border:1px solid #fff;border-radius:9px;padding:8px 13px;cursor:pointer}
+#mmVisualDirectory button,#mmvdModal button{font:inherit;background:#ffd52a;color:#fff;border:1px solid #fff;border-radius:9px;padding:8px 13px;cursor:pointer}
 #mmVisualDirectory .mmvd-ad{margin:12px 0 0;padding:10px;border:1px dashed #fff;border-radius:9px;text-align:center;font-size:.8rem;opacity:.85}
 #mmvdModal{position:fixed;inset:0;z-index:10060;background:#000d;display:none;place-items:center;padding:12px}
 #mmvdModal.open{display:grid}
-#mmvdModal .mmvd-window{width:min(980px,100%);height:min(88dvh,850px);background:#0b1830;border:1px solid #65172b;border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
-#mmvdModal .mmvd-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px;background:#050608;border-bottom:1px solid #65172b}
+#mmvdModal .mmvd-window{width:min(980px,100%);height:min(88dvh,850px);background:#07152f;border:1px solid #ffd52a;border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+#mmvdModal .mmvd-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px;background:#07152f;border-bottom:1px solid #ffd52a}
 #mmvdModal .mmvd-head h2{font-size:1rem;margin:0}
 #mmvdModal .mmvd-content{padding:12px;overflow:auto;min-height:0;flex:1}
 #mmvdModal .mmvd-gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:12px 0}
-#mmvdModal .mmvd-gallery img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:9px;border:1px solid #65172b}
-#mmvdModal .mmvd-frame{width:100%;height:52vh;border:1px solid #65172b;border-radius:10px;background:#fff}
+#mmvdModal .mmvd-gallery img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:9px;border:1px solid #ffd52a}
+#mmvdModal .mmvd-frame{width:100%;height:52vh;border:1px solid #ffd52a;border-radius:10px;background:#fff}
 #mmvdModal .mmvd-ad{padding:12px;margin:12px 0;border:1px dashed #fff;border-radius:9px;text-align:center;opacity:.85}
 #mmvdModal .mmvd-actions{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
 #mmvdModal .mmvd-note{font-size:.85rem;opacity:.85;line-height:1.7}
@@ -34,7 +34,7 @@
 #mmVisualDirectory .mmvd-mini-gallery img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:7px}
 #mmVisualDirectory .mmvd-body p{font-size:.75rem;line-height:1.55;min-height:0;margin:5px 0 8px}
 #mmVisualDirectory button,#mmvdModal button{font-size:.72rem;padding:7px 9px}
-#mmVisualDirectory .mmvd-ad{font-size:.69rem;line-height:1.5;padding:8px;margin-top:8px;background:#071225}
+#mmVisualDirectory .mmvd-ad{font-size:.69rem;line-height:1.5;padding:8px;margin-top:8px;background:#07152f}
 #mmvdModal .mmvd-head h2{font-size:.78rem!important;font-weight:600}
 #mmvdModal .mmvd-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}
 #mmvdModal .mmvd-gallery img{aspect-ratio:16/9}
@@ -50,23 +50,23 @@
 }
 
 /* Brand marks alongside editorial gallery imagery */
-#mmVisualDirectory .mmvd-card img.mmvd-logo{display:inline-block;width:30px;height:30px;aspect-ratio:1;object-fit:contain;padding:3px;margin:0 0 7px;background:#fff;border:1px solid #65172b;border-radius:7px}
+#mmVisualDirectory .mmvd-card img.mmvd-logo{display:inline-block;width:30px;height:30px;aspect-ratio:1;object-fit:contain;padding:3px;margin:0 0 7px;background:#fff;border:1px solid #ffd52a;border-radius:7px}
 
 
 /* Safe visual enhancement: keep every existing card, link, image and action intact */
 #mmVisualDirectory .mmvd-card{position:relative;display:flex;flex-direction:column;transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}
-#mmVisualDirectory .mmvd-card:hover{transform:translateY(-2px);border-color:#e34b69;box-shadow:0 8px 22px #0006}
+#mmVisualDirectory .mmvd-card:hover{transform:translateY(-2px);border-color:#12305d;box-shadow:0 8px 22px #0006}
 #mmVisualDirectory .mmvd-body{display:flex;flex-direction:column;align-items:stretch;flex:1}
 #mmVisualDirectory .mmvd-body h3{order:0}
-#mmVisualDirectory .mmvd-region{display:inline-flex;align-self:flex-start;order:1;margin:0 0 7px;padding:3px 7px;border-radius:20px;background:#17365c;border:1px solid #3975a8;color:#dcecff;font-size:.61rem;line-height:1.4}
+#mmVisualDirectory .mmvd-region{display:inline-flex;align-self:flex-start;order:1;margin:0 0 7px;padding:3px 7px;border-radius:20px;background:#12305d;border:1px solid #12305d;color:#ffffff;font-size:.61rem;line-height:1.4}
 #mmVisualDirectory .mmvd-body>img:not(.mmvd-logo){order:3}
 #mmVisualDirectory .mmvd-body>.mmvd-logo{order:2}
 #mmVisualDirectory .mmvd-body>p{order:4}
 #mmVisualDirectory .mmvd-mini-gallery{order:5}
-#mmVisualDirectory .mmvd-body>button{order:6;align-self:flex-start;min-width:92px;background:linear-gradient(135deg,#9e2444,#d13c5b);border:1px solid #f08aa0;box-shadow:0 3px 10px #0004}
+#mmVisualDirectory .mmvd-body>button{order:6;align-self:flex-start;min-width:92px;background:linear-gradient(135deg,#12305d,#12305d);border:1px solid #ffffff;box-shadow:0 3px 10px #0004}
 #mmVisualDirectory .mmvd-body>button:hover,#mmvdModal button:hover{filter:brightness(1.15)}
-#mmVisualDirectory .mmvd-ad{order:7;color:#d6e5f7;border-color:#42658d;background:linear-gradient(120deg,#10213d,#172c49)}
-#mmVisualDirectory button:focus-visible,#mmvdModal button:focus-visible{outline:2px solid #8dc8ff;outline-offset:2px}
+#mmVisualDirectory .mmvd-ad{order:7;color:#ffffff;border-color:#12305d;background:linear-gradient(120deg,#12305d,#07152f)}
+#mmVisualDirectory button:focus-visible,#mmvdModal button:focus-visible{outline:2px solid #ffffff;outline-offset:2px}
 #mmvdModal .mmvd-head{position:sticky;top:0;z-index:2}
 #mmvdModal .mmvd-head button{white-space:nowrap}
 @media(max-width:600px){#mmVisualDirectory .mmvd-region{font-size:.56rem;padding:2px 5px}#mmVisualDirectory .mmvd-body>button{min-width:0}}
