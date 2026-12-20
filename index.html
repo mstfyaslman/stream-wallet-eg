@@ -50,6 +50,106 @@ body{background:radial-gradient(ellipse at 12% 0%,#183e73 0,transparent 35%),rad
 .official-content-card a{color:#f4d21f;font-weight:800;text-decoration:none}
 @media(max-width:760px){.official-content-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.brand-symbol{width:37px;height:37px}}
 @media(max-width:520px){.official-content-grid{grid-template-columns:1fr}}
+
+
+/* =========================================================
+   MyMusic Egypt - Custom Theme (Approved Reference Palette)
+   Visual-only override: preserve all existing content and behavior.
+   ========================================================= */
+:root {
+  --bg-main: #050508;
+  --bg-card: #0A1633;
+  --bg-card-hover: #102B7A;
+  --bg-glow-blue: #0E4D8B;
+  --bg-glow-purple: #3B1245;
+  --brand-cyan: #42B4E6;
+  --brand-pink: #F25596;
+  --brand-purple: #9B30FF;
+  --brand-yellow: #FFD21F;
+  --brand-ice: #8CE8FF;
+  --text-primary: #FFFFFF;
+  --text-secondary: #9BA4B5;
+  --border-dark: #141418;
+  --border-glow: rgba(66, 180, 230, 0.25);
+  --gradient-hero: radial-gradient(circle at 20% 20%, #3B1245 0%, transparent 45%),
+                   radial-gradient(circle at 80% 30%, #0E4D8B 0%, #050508 75%);
+  --gradient-button: linear-gradient(135deg, #102B7A 0%, #0A1633 100%);
+}
+html, body {
+  background-color: var(--bg-main) !important;
+  color: var(--text-primary) !important;
+}
+body {
+  background-image: var(--gradient-hero) !important;
+  background-attachment: fixed;
+}
+header, nav, .top {
+  background-color: rgba(5, 5, 8, 0.85) !important;
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border-glow) !important;
+}
+.card, article, section > div[class*="card"], [class*="box"],
+.news-card, .side-story, .panel, .feature, .simple-link,
+.official-content-card {
+  background-color: var(--bg-card) !important;
+  border-color: var(--border-glow) !important;
+  color: var(--text-primary) !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6) !important;
+}
+.hero-main, .side-story, .panel, .news-card, .feature, .simple-link,
+.official-content-card, .nogoum-panel {
+  background-image: linear-gradient(145deg, #0A1633, #050508) !important;
+}
+button, .btn, a[class*="btn"], .filterbar button,
+.share-row a, .share-row button {
+  background: var(--gradient-button) !important;
+  color: var(--text-primary) !important;
+  border: 1px solid var(--brand-cyan) !important;
+  transition: all 0.3s ease;
+}
+button:hover, .btn:hover, a[class*="btn"]:hover,
+.filterbar button:hover, .share-row a:hover, .share-row button:hover {
+  background: var(--brand-cyan) !important;
+  color: var(--border-dark) !important;
+  box-shadow: 0 0 15px rgba(66, 180, 230, 0.5) !important;
+}
+.badge, .tag, span[class*="tag"], span[class*="badge"],
+.topnav a, .chips span, .pill {
+  background-color: var(--brand-purple) !important;
+  color: var(--text-primary) !important;
+  border-color: var(--brand-yellow) !important;
+}
+h1, h2, h3, h4, .brand, .brand-lockup {
+  color: var(--text-primary) !important;
+}
+a, .more, .news-body a, .footer a {
+  color: var(--brand-ice) !important;
+}
+a:hover, .more:hover, .news-body a:hover, .footer a:hover {
+  color: var(--brand-pink) !important;
+}
+p, small, time, .subtitle, .muted, .news-body p,
+.side-story p, .panel p, .feature p, .simple-link span {
+  color: var(--text-secondary) !important;
+}
+footer, .footer {
+  background-color: var(--border-dark) !important;
+  border-top: 1px solid var(--border-glow) !important;
+  color: var(--text-secondary) !important;
+}
+.hero h1 span, .eyebrow, .meta, .brand b, .brand-music,
+.feature .ico, .station-mark, .cover {
+  color: var(--brand-yellow) !important;
+}
+.cover, .cover.alt, .cover.music {
+  background: radial-gradient(circle at 50% 35%, #0E4D8B, #0A1633 62%, #050508) !important;
+}
+.ad-modal, #mmvdModal { background: rgba(5, 5, 8, 0.92) !important; }
+.ad-dialog, #mmvdModal .mmvd-window {
+  background: var(--bg-card) !important;
+  border-color: var(--border-glow) !important;
+}
+
 </style>
 <meta name="theme-color" content="#071a38"><meta name="application-name" content="MyMusic"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="manifest" href="/manifest.webmanifest"><link rel="icon" type="image/svg+xml" href="/assets/mymusic-icon.svg"><link rel="apple-touch-icon" href="/assets/mymusic-icon.svg"></head>
 <body>
