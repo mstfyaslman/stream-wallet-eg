@@ -1,0 +1,20 @@
+{
+  "name": "MyMusic • بوابة نجوم FM",
+  "short_name": "MyMusic",
+  "description": "مجلة MyMusic للأخبار والفن والفيديو وبوابة نجوم FM",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#071a38",
+  "theme_color": "#071a38",
+  "icons": [
+    {
+      "src": "/assets/mymusic-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
