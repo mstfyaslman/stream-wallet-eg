@@ -35,7 +35,7 @@ img,video,iframe{background:transparent!important}
 </style></head>
 <body>
 <main class="wrap">
-<header class="top"><div class="brand">MyMusic <b class="brand-partner">نجوم FM 100.6</b></div><nav class="topnav" aria-label="أقسام المجلة"><a href="#news">الأخبار</a><a href="/mymusic-nogoum.html#listen">الراديو</a><a href="/mymusic-nogoum.html#content">الفيديو</a><a href="/mymusic.html">الموسيقى والفن</a><a href="#nogoum">نجوم FM 100.6</a></nav></header>
+<header class="top"><div class="brand">MyMusic <b class="brand-partner">نجوم FM 100.6</b></div><nav class="topnav" aria-label="أقسام المجلة"><a href="#news">الأخبار</a><a href="/mymusic-nogoum.html#listen">الراديو</a><a href="/mymusic-nogoum.html#video">الفيديو</a><a href="/mymusic.html">الموسيقى والفن</a><a href="#nogoum">نجوم FM 100.6</a></nav></header>
 
 <section class="hero">
  <div class="hero-main"><div class="eyebrow">THE MUSIC & ENTERTAINMENT MAGAZINE</div><h1>الموسيقى لها<br><span>حكاية… اكتشفها</span></h1><p>مجلة MyMusic تجمع أخبار الفن والموسيقى، حوارات النجوم، الفيديوهات، البرامج الإذاعية واكتشاف الفنانين في مكان واحد. ابدأ من الخبر، واكتشف القصة، وانتقل إلى المصدر الأصلي.</p><div class="actions"><a class="btn" href="#news">اقرأ أحدث الأخبار</a><a class="btn ghost" href="/mymusic-nogoum.html">ادخل عالم نجوم FM</a></div></div>
@@ -79,7 +79,7 @@ img,video,iframe{background:transparent!important}
 <script>
 (()=>{'use strict';
 const buttons=[...document.querySelectorAll('[data-filter]')],cards=[...document.querySelectorAll('.news-card')],empty=document.getElementById('emptyState');
-const theme=document.getElementById('siteTheme');if(theme){const saved=localStorage.getItem('mymusic-skin')||'night';document.body.dataset.skin=saved;theme.value=saved;theme.addEventListener('change',()=>{document.body.dataset.skin=theme.value;localStorage.setItem('mymusic-skin',theme.value);});}
+
 buttons.forEach(button=>button.addEventListener('click',()=>{
  const filter=button.dataset.filter;let visible=0;
  buttons.forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
