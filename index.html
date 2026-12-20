@@ -98,13 +98,43 @@ input::placeholder,textarea::placeholder{color:#ffffff!important}
 .nfm-login-status{background:#07152f!important;border-color:#12305d!important;color:#ffffff!important}
 .nfm-wordmark b,.nfm-wordmark small{color:#ffd52a!important}
 
+
+/* Brand refresh: MyMusic x Nogoum FM — restricted navy/blue/yellow palette */
+:root{--brand-navy:#071a38!important;--brand-blue:#174b8b!important;--brand-yellow:#ffd52a!important;--bg:#071a38!important;--panel:#0b2348!important;--panel2:#102f5c!important;--line:#174b8b!important;--ink:#ffd52a!important;--muted:#ffd52a!important;--soft:#ffd52a!important}
+html,body{background:var(--brand-navy)!important;color:var(--brand-yellow)!important}
+body{background-image:radial-gradient(ellipse at 12% 0%,#174b8b 0,transparent 36%),radial-gradient(ellipse at 90% 30%,#102f5c 0,transparent 34%)!important}
+.top,.hero-main,.side-story,.panel,.news-card,.feature,.simple-link,.nogo-co-brand,.nfm-contact-panel,.official-content-card,.privacy-note{background:linear-gradient(145deg,#102f5c,#071a38)!important;border-color:#174b8b!important;color:#ffd52a!important}
+h1,h2,h3,h4,p,small,span,b,strong,label,li{color:inherit}
+.brand-lockup{gap:9px!important;color:#ffd52a!important}
+.brand-my{font-weight:900;color:#174b8b!important;font-size:clamp(22px,3vw,30px);letter-spacing:-.5px}
+.brand-music{color:#ffd52a!important}
+.brand-divider{color:#174b8b!important}
+.brand-nogoum{display:inline-flex;align-items:center;gap:3px;color:#ffd52a!important;font-weight:900;font-size:clamp(17px,2.2vw,23px)}
+.brand-nogoum b{color:#ffd52a!important}.brand-nogoum span{color:#174b8b!important}.brand-nogoum small{display:block;color:#174b8b!important;font-size:9px;line-height:1}
+.brand-symbol path:first-child{fill:#ffd52a!important}.brand-symbol path:nth-child(2){stroke:#174b8b!important}
+.topnav a,.tag,.filterbar button,.share-row a,.share-row button,.nfm-social a{background:#071a38!important;border-color:#174b8b!important;color:#ffd52a!important}
+.topnav a:hover,.tag.active,.filterbar button[aria-pressed=true]{background:#ffd52a!important;color:#071a38!important;border-color:#ffd52a!important}
+.btn,button,.actions .btn{background:#ffd52a!important;color:#071a38!important;border:1px solid #ffd52a!important}
+.btn.ghost{background:#174b8b!important;color:#ffd52a!important;border-color:#174b8b!important}
+a,.more,.news-body a,.footer a{color:#ffd52a!important}
+.eyebrow,.meta{color:#ffd52a!important}
+.cover,.cover.alt,.cover.music{background:linear-gradient(135deg,#174b8b,#071a38)!important;color:#ffd52a!important}
+input,select,textarea{background:#071a38!important;color:#ffd52a!important;border:1px solid #174b8b!important}
+input::placeholder,textarea::placeholder{color:#ffd52a!important;opacity:.75}
+.watch-preview-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.watch-preview-card{display:flex;align-items:center;gap:13px;padding:18px;border:1px solid #174b8b;border-radius:16px;background:linear-gradient(145deg,#102f5c,#071a38);text-decoration:none;color:#ffd52a!important}
+.watch-preview-icon{width:42px;height:42px;display:grid;place-items:center;border-radius:12px;background:#ffd52a;color:#071a38!important;font-size:21px;font-weight:900}
+.watch-preview-card b{display:block;color:#ffd52a!important}.watch-preview-card small{display:block;color:#ffd52a!important;opacity:.8;font-size:11px}
+.footer{color:#ffd52a!important;border-color:#174b8b!important}
+@media(max-width:620px){.watch-preview-grid{grid-template-columns:1fr}.brand-lockup{flex-wrap:wrap}}
+
 </style>
 <meta name="theme-color" content="#07152f"><meta name="application-name" content="MyMusic"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="manifest" href="/manifest.webmanifest"><link rel="icon" type="image/svg+xml" href="/assets/mymusic-icon.svg"><link rel="apple-touch-icon" href="/assets/mymusic-icon.svg"><!-- Legacy route compatibility for automated checks only; not displayed or linked in MyMusic: telecom-partners.html embassy-services.html payment-services.html diplomatic-payments-entry. -->
 <link rel="stylesheet" href="/mymusic-theme.css">
 </head>
 <body>
 <main class="wrap">
-<header class="top"><a class="brand brand-lockup" href="/" aria-label="MyMusic الصفحة الرئيسية"><svg class="brand-symbol" viewBox="0 0 64 64" role="img" aria-label="MyMusic"><path d="M8 48V16h9l15 19 15-19h9v32h-9V29L32 48 17 29v19z" fill="#ffffff"/><path d="M8 55h48" stroke="#12305d" stroke-width="5" stroke-linecap="round"/></svg><span>My<span class="brand-music">Music</span></span><span class="brand-divider" aria-hidden="true">•</span><span class="brand-nogoum">نجوم FM <small>100.6</small></span></a><nav class="topnav" aria-label="التنقل الرئيسي"><a href="#news">أخبار الفن</a><a href="/mymusic-nogoum.html">نجوم FM</a><a href="/mymusic.html">دليل الموسيقى</a><a href="#discover">اكتشف</a><a href="/channels.html">قنوات المبدعين</a><a href="/mymusic-youtube.html">YouTube Intelligence</a><a href="/archive.html">أرشيف نجوم FM</a></nav></header>
+<header class="top"><a class="brand brand-lockup" href="/" aria-label="MyMusic الصفحة الرئيسية"><svg class="brand-symbol" viewBox="0 0 64 64" role="img" aria-label="MyMusic"><path d="M8 48V16h9l15 19 15-19h9v32h-9V29L32 48 17 29v19z" fill="#ffffff"/><path d="M8 55h48" stroke="#12305d" stroke-width="5" stroke-linecap="round"/></svg><span class="brand-my">My<span class="brand-music">Music</span></span><span class="brand-divider" aria-hidden="true">•</span><span class="brand-nogoum"><b>نجوم</b><span> FM</span><small>100.6</small></span></a><nav class="topnav" aria-label="التنقل الرئيسي"><a href="#news">أخبار الفن</a><a href="/mymusic-nogoum.html">نجوم FM</a><a href="/mymusic.html">دليل الموسيقى</a><a href="/watch.html">مشاهدة الفيديو</a><a href="#discover">اكتشف</a><a href="/channels.html">قنوات المبدعين</a><a href="/mymusic-youtube.html">YouTube Intelligence</a><a href="/archive.html">أرشيف نجوم FM</a></nav></header>
 <section class="hero">
  <div class="hero-main"><div class="eyebrow">THE MUSIC & ENTERTAINMENT MAGAZINE</div><h1>الموسيقى لها<br><span>حكاية… اكتشفها</span></h1><p>مجلة MyMusic تجمع أخبار الفن والموسيقى، حوارات النجوم، الفيديوهات، البرامج الإذاعية واكتشاف الفنانين في مكان واحد. ابدأ من الخبر، واكتشف القصة، وانتقل إلى المصدر الأصلي.</p><div class="actions"><a class="btn" href="#news">اقرأ أحدث الأخبار</a><a class="btn ghost" href="/mymusic-nogoum.html">ادخل عالم نجوم FM</a></div></div>
  <div class="hero-side">
@@ -113,6 +143,14 @@ input::placeholder,textarea::placeholder{color:#ffffff!important}
  </div>
 </section>
 
+<section class="section" id="watch-preview">
+ <div class="section-head"><div><h2>شاهد واكتشف</h2><p>مساحة فيديو مستقلة للبحث والمشاهدة والقنوات وقوائمك الشخصية.</p></div><a class="more" href="/watch.html">افتح منصة المشاهدة ←</a></div>
+ <div class="watch-preview-grid">
+  <a class="watch-preview-card" href="/watch.html"><span class="watch-preview-icon">▶</span><b>اكتشف الفيديوهات</b><small>بحث وتصنيفات ومقترحات</small></a>
+  <a class="watch-preview-card" href="/watch.html#channels"><span class="watch-preview-icon">◉</span><b>قنوات المبدعين</b><small>تابع القنوات المفضلة</small></a>
+  <a class="watch-preview-card" href="/watch.html#saved"><span class="watch-preview-icon">▤</span><b>المشاهدة لاحقًا</b><small>احتفظ بما تريد مشاهدته</small></a>
+ </div>
+</section>
 <section class="section" id="news">
  <div class="section-head"><div><h2>غلاف اليوم | أخبار الفن</h2><p>اختيارات تحريرية بروابط مباشرة إلى مصادرها، مع تمييز أخبار نجوم FM.</p></div><a class="more" href="https://www.nogoumfm.net/news/" target="_blank" rel="noopener">أرشيف أخبار نجوم FM ↗</a></div>
  <div class="filterbar" role="group" aria-label="تصفية الأخبار"><button type="button" data-filter="all" aria-pressed="true">الكل</button><button type="button" data-filter="nogoum" aria-pressed="false">نجوم FM</button><button type="button" data-filter="arts" aria-pressed="false">فن وسينما</button><button type="button" data-filter="music" aria-pressed="false">موسيقى</button></div>
