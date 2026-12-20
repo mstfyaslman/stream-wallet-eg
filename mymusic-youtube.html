@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#071a38">
+<meta name="theme-color" content="#07152f">
 <meta name="description" content="MyMusic YouTube Intelligence — اكتشاف الفيديوهات والقنوات وقوائم التشغيل ومشاهدتها داخل تجربة MyMusic.">
 <title>MyMusic Intelligence | اكتشف وشاهد</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -28,8 +28,34 @@
 .official-content-card a{color:#f4d21f;font-weight:800;text-decoration:none}
 @media(max-width:760px){.official-content-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.brand-symbol{width:37px;height:37px}}
 @media(max-width:520px){.official-content-grid{grid-template-columns:1fr}}
+
+/* MyMusic x Nogoum FM approved palette target: navy, blue, yellow and white only */
+:root{color-scheme:dark;--bg:#07152f!important;--panel:#0d2347!important;--panel2:#12305d!important;--line:#2f80ed!important;--red:#f4d21f!important;--wine:#0b2b55!important;--gold:#f4d21f!important;--ink:#fff!important;--muted:#d6e0ef!important;--soft:#fff!important;--soft-yellow:#f4d21f!important}
+html,body{background:#07152f!important;color:#fff!important}
+body{background-image:radial-gradient(ellipse at 12% 0%,#173d70 0,transparent 35%),radial-gradient(ellipse at 90% 42%,#102d58 0,transparent 34%)!important}
+header,nav,.top,.mast,.panel,.card,.tile,.feature,.simple-link,.news-card,.side-story,.slot,.radio,.dial,.section,.nogo-co-brand,.privacy-note,.footer,.hero,.hero-main,.hero-side,.notice,.tabs button,.tabs [role=tab],.filterbar button,.art,.cover,.official-content-card,.ad-dialog,.ad-dialog-head{border-color:#2f80ed!important}
+.panel,.card,.tile,.feature,.simple-link,.news-card,.side-story,.slot,.radio,.dial,.nogo-co-brand,.privacy-note,.footer,.hero,.hero-main,.notice,.official-content-card,.ad-dialog{background-color:#0d2347!important;background-image:linear-gradient(145deg,#12305d,#0a1c39)!important;color:#fff!important}
+h1,h2,h3,h4,p,small,strong,label,span,li{color:inherit}
+a,.more,.meta,.eyebrow,.news-body a,.footer a,.official-content-card a{color:#f4d21f!important}
+button,.btn,.actions .btn,.tabs button[aria-selected=true],.filterbar button[aria-pressed=true]{background:#f4d21f!important;color:#07152f!important;border:1px solid #f4d21f!important}
+.btn.ghost,.share-row a,.share-row button{background:#12305d!important;color:#fff!important;border-color:#2f80ed!important}
+input,select,textarea{background:#07152f!important;color:#fff!important;border:1px solid #2f80ed!important}
+input::placeholder,textarea::placeholder{color:#d6e0ef!important}
+.status,.pill,.tag{background:#0d2347!important;color:#f4d21f!important;border-color:#2f80ed!important}
+.brand-divider{color:#2f80ed!important}.brand-music,.station-mark,.nfm-wordmark{color:#f4d21f!important}
+.nfm-wordmark{display:inline-flex;align-items:center;gap:8px;font-weight:900;letter-spacing:.4px}
+.nfm-wordmark b{color:#fff!important}.nfm-wordmark small{display:block;color:#2f80ed!important;font-size:10px;letter-spacing:1px}
+.nfm-social{display:flex;flex-wrap:wrap;gap:9px;margin:12px 0}
+.nfm-social a{display:inline-flex;align-items:center;justify-content:center;border:1px solid #2f80ed;border-radius:11px;padding:9px 13px;background:#0d2347;color:#f4d21f!important;text-decoration:none;font-weight:800;font-size:12px}
+.nfm-contact-panel{border:1px solid #2f80ed;border-radius:18px;background:linear-gradient(145deg,#12305d,#0a1c39);padding:18px;margin:22px 0}
+.nfm-contact-panel h2,.nfm-contact-panel h3{color:#f4d21f!important}
+.nfm-login-status{border:1px dashed #2f80ed;border-radius:12px;padding:12px;background:#07152f;color:#fff!important;line-height:1.9}
+.nfm-login-status b{color:#f4d21f!important}
+.nfm-form-frame{width:100%;height:620px;border:1px solid #2f80ed;border-radius:12px;background:#fff}
+@media(max-width:600px){.nfm-form-frame{height:720px}.nfm-social a{flex:1 1 42%}}
+
 </style>
-<meta name="theme-color" content="#071a38"><meta name="application-name" content="MyMusic"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="manifest" href="/manifest.webmanifest"><link rel="icon" type="image/svg+xml" href="/assets/mymusic-icon.svg"><link rel="apple-touch-icon" href="/assets/mymusic-icon.svg"></head>
+<meta name="theme-color" content="#07152f"><meta name="application-name" content="MyMusic"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="manifest" href="/manifest.webmanifest"><link rel="icon" type="image/svg+xml" href="/assets/mymusic-icon.svg"><link rel="apple-touch-icon" href="/assets/mymusic-icon.svg"></head>
 <body><main class="wrap">
 <header class="top"><a class="brand brand-lockup" href="/" aria-label="MyMusic الصفحة الرئيسية"><svg class="brand-symbol" viewBox="0 0 64 64" role="img" aria-label="MyMusic"><path d="M8 48V16h9l15 19 15-19h9v32h-9V29L32 48 17 29v19z" fill="#f4d21f"/><path d="M8 55h48" stroke="#2f80ed" stroke-width="5" stroke-linecap="round"/></svg><span>My<span class="brand-music">Music</span></span></a><nav class="nav"><a href="/">الرئيسية</a><a href="/mymusic-nogoum.html">نجوم FM</a><a href="/mymusic.html">دليل الموسيقى</a><a href="/archive.html">الأرشيف</a></nav></header>
 <section class="hero"><div class="eyebrow">DISCOVER • WATCH • ORGANIZE</div><h1>اكتشف YouTube<br><span>بتجربة MyMusic</span></h1><p>ابحث عن الفيديوهات والقنوات وقوائم التشغيل، شاهد الفيديو المتاح داخل المجلة، واجمع اختياراتك في تجربة واحدة. MyMusic تضيف طبقة اكتشاف وتنظيم خاصة بها؛ والمحتوى يظل منسوبًا إلى قناته وصاحبه.</p><div class="pill">واجهة بحث رسمية — المفتاح محفوظ على الخادم عند تفعيله</div></section>
@@ -47,6 +73,16 @@
 <section class="section" id="nogoum-hub"><div class="head"><div><h2>نجوم FM داخل MyMusic</h2><p>مساحة مستقلة للمحطة ضمن مركز الفيديو والاكتشاف.</p></div><span class="pending">بانتظار موافقة وربط رسمي</span></div><div class="nogoum-card"><div><div class="eyebrow">NOGOUM FM • FEATURED RADIO PARTNER</div><h3>برامج المحطة ولقاءاتها وأرشيفها في مكان واحد</h3><p>بعد استلام معرّفات القناة الرسمية ونطاق الإذن وروابط البث أو قوائم التشغيل المعتمدة من فريق نجوم FM، يمكن تخصيص هذه المساحة لفيديوهات البرامج والمقابلات والحلقات والبث المباشر المتاح، مع صفحات للمذيعين والضيوف وفهرس تحريري داخل MyMusic.</p><div class="nogoum-links"><a href="/mymusic-nogoum.html">افتح مجلة نجوم FM داخل MyMusic</a><a href="https://www.nogoumfm.net/" target="_blank" rel="noopener">الموقع الرسمي لنجوم FM ↗</a></div></div><div><span class="pending">لا يوجد محتوى خاص مفعّل بعد</span><p>لن نعرض محتوى خاصًا أو نعيد نشره أو ننسب ملكيته إلى MyMusic قبل موافقة أصحاب الحقوق. يمكن لاحقًا تفعيل تحليلات القناة وإدارتها فقط عبر OAuth وصلاحيات مالك القناة.</p></div></div></section>
 <section class="section"><div class="notice"><b>حدود الربط والحقوق:</b> البحث العام يعرض بيانات متاحة عبر YouTube Data API. بيانات YouTube Analytics وإدارة القنوات والتعليقات الخاصة تتطلب تفويض OAuth من مالك القناة وصلاحيات مناسبة. عرض محتوى نجوم FM داخل MyMusic أو تحقيق دخل منه يحتاج موافقة وترخيصًا منفصلين من أصحاب الحقوق. لا يتم تفعيل أي شراكة أو استخدام تجاري تلقائيًا.</div></section>
 <footer class="foot">MyMusic — منصة اكتشاف وترفيه مستقلة. <a href="https://developers.google.com/youtube/terms/api-services-terms-of-service" target="_blank" rel="noopener">شروط YouTube API</a> · <a href="https://www.youtube.com/t/terms" target="_blank" rel="noopener">شروط YouTube</a></footer>
+<section class="nfm-contact-panel"><h3>نجوم FM — القنوات الرسمية</h3><p>تابع الموقع والقنوات الرسمية، أو راسل فريق المحطة عبر قنوات الرسائل.</p>
+<div class="nfm-social" aria-label="قنوات نجوم FM الرسمية للرسائل والمتابعة">
+<a href="https://m.me/nogoumfm" target="_blank" rel="noopener">رسالة Facebook</a>
+<a href="https://ig.me/m/nogoumfm" target="_blank" rel="noopener">رسالة Instagram</a>
+<a href="mailto:socialmedia@nrp.net.eg">رسالة البريد الرسمي</a>
+<a href="https://x.com/nogoumfm" target="_blank" rel="noopener">حساب X الرسمي</a>
+<a href="https://www.youtube.com/@NogoumFM" target="_blank" rel="noopener">قناة YouTube الرسمية</a>
+<a href="https://www.tiktok.com/@nogoumfm" target="_blank" rel="noopener">TikTok الرسمي</a>
+<a href="https://www.nogoumfm.net/contact-us/" target="_blank" rel="noopener">صفحة التواصل الرسمية</a>
+</div></section>
 </main>
 <script>
 const form=document.getElementById("searchForm"),query=document.getElementById("query"),kind=document.getElementById("kind"),button=document.getElementById("searchButton"),statusBox=document.getElementById("status"),results=document.getElementById("results"),player=document.getElementById("player"),frame=document.getElementById("youtubeFrame"),playerTitle=document.getElementById("playerTitle");
