@@ -1,40 +1,83 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#07152f">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#123b70">
 <title>أرشيف المشاريع | MyMusic</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#07152f;--panel:#07152f;--line:#07152f;--red:#ffffff;--ink:#ffffff;--muted:#12305d}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 10% 0%,#12305d 0,transparent 30%),var(--bg);color:var(--ink);font-family:Cairo,system-ui,sans-serif}.wrap{width:min(960px,92%);margin:auto;padding:24px 0 45px}a{color:#ffffff}.top{display:flex;justify-content:space-between;gap:12px;align-items:center;border-bottom:1px solid var(--line);padding-bottom:16px}.brand{font-size:25px;font-weight:900}.brand b{color:var(--red)}.btn{display:inline-block;border:1px solid #ffffff;border-radius:10px;background:#f4d21f;padding:8px 13px;text-decoration:none;font-size:12px}.hero{padding:35px 0 20px}.eyebrow{font-size:11px;color:#ffffff;font-weight:800;letter-spacing:1px}.hero h1{font-size:clamp(30px,5vw,48px);margin:9px 0}.hero p{color:var(--muted);line-height:2}.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.card{border:1px solid var(--line);border-radius:17px;background:linear-gradient(145deg,#07152f,#07152f);padding:20px}.card h2{margin:8px 0;font-size:22px}.card p{font-size:13px;color:var(--muted);line-height:1.9}.status{display:inline-block;padding:5px 10px;border:1px solid #12305d;background:#07152f;color:#ffffff;border-radius:99px;font-size:11px}.note{border-right:3px solid var(--red);background:#07152f;padding:13px;border-radius:8px;color:#ffffff;font-size:12px;line-height:1.9;margin:18px 0}.links{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}.links a{font-size:12px;text-decoration:none;border:1px solid var(--line);border-radius:9px;padding:7px 10px}.foot{margin-top:28px;border-top:1px solid var(--line);padding-top:18px;color:#12305d;font-size:12px;line-height:2}
+:root{color-scheme:dark;--bg:#123b70;--panel:#123b70;--line:#123b70;--red:#ffffff;--ink:#ffffff;--muted:#123b70}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 10% 0%,#123b70 0,transparent 30%),var(--bg);color:var(--ink);font-family:Cairo,system-ui,sans-serif}.wrap{width:min(960px,92%);margin:auto;padding:24px 0 45px}a{color:#ffffff}.top{display:flex;justify-content:space-between;gap:12px;align-items:center;border-bottom:1px solid var(--line);padding-bottom:16px}.brand{font-size:25px;font-weight:900}.brand b{color:var(--red)}.btn{display:inline-block;border:1px solid #ffffff;border-radius:10px;background:#ffdf32;padding:8px 13px;text-decoration:none;font-size:12px}.hero{padding:35px 0 20px}.eyebrow{font-size:11px;color:#ffffff;font-weight:800;letter-spacing:1px}.hero h1{font-size:clamp(30px,5vw,48px);margin:9px 0}.hero p{color:var(--muted);line-height:2}.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.card{border:1px solid var(--line);border-radius:17px;background:linear-gradient(145deg,#123b70,#123b70);padding:20px}.card h2{margin:8px 0;font-size:22px}.card p{font-size:13px;color:var(--muted);line-height:1.9}.status{display:inline-block;padding:5px 10px;border:1px solid #123b70;background:#123b70;color:#ffffff;border-radius:99px;font-size:11px}.note{border-right:3px solid var(--red);background:#123b70;padding:13px;border-radius:8px;color:#ffffff;font-size:12px;line-height:1.9;margin:18px 0}.links{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}.links a{font-size:12px;text-decoration:none;border:1px solid var(--line);border-radius:9px;padding:7px 10px}.foot{margin-top:28px;border-top:1px solid var(--line);padding-top:18px;color:#123b70;font-size:12px;line-height:2}
 @media(max-width:650px){.grid{grid-template-columns:1fr}.top{align-items:flex-start;flex-direction:column}}
-.brand-lockup{display:inline-flex;align-items:center;gap:9px;text-decoration:none;color:#ffffff!important;font-weight:900}.brand-symbol{width:43px;height:43px;flex:0 0 auto}.brand-music{color:#ffffff!important}:root{color-scheme:dark;--bg:#12305d;--panel:#12305d;--panel2:#12305d;--line:#12305d;--red:#ffffff;--ink:#ffffff;--muted:#2f80ed}body{background:#12305d;color:#ffffff}a{color:#ffffff}.btn,.button,.active{background:#ffffff!important;color:#12305d!important;border-color:#ffffff!important} .brand-lockup{color:#ffffff!important}
+.brand-lockup{display:inline-flex;align-items:center;gap:9px;text-decoration:none;color:#ffffff!important;font-weight:900}.brand-symbol{width:43px;height:43px;flex:0 0 auto}.brand-music{color:#ffffff!important}:root{color-scheme:dark;--bg:#123b70;--panel:#123b70;--panel2:#123b70;--line:#123b70;--red:#ffffff;--ink:#ffffff;--muted:#2f80ed}body{background:#123b70;color:#ffffff}a{color:#ffffff}.btn,.button,.active{background:#ffffff!important;color:#123b70!important;border-color:#ffffff!important} .brand-lockup{color:#ffffff!important}
 /* MyMusic x Nogoum FM approved palette target: navy, blue, yellow and white only */
-:root{color-scheme:dark;--bg:#12305d!important;--panel:#12305d!important;--panel2:#12305d!important;--line:#2f80ed!important;--red:#ffffff!important;--wine:#12305d!important;--gold:#ffffff!important;--ink:#ffffff!important;--muted:#2f80ed!important;--soft:#ffffff!important;--soft-yellow:#ffffff!important}
-html,body{background:#12305d!important;color:#ffffff!important}
-body{background-image:radial-gradient(ellipse at 12% 0%,#12305d 0,transparent 35%),radial-gradient(ellipse at 90% 42%,#12305d 0,transparent 34%)!important}
+:root{color-scheme:dark;--bg:#123b70!important;--panel:#123b70!important;--panel2:#123b70!important;--line:#2f80ed!important;--red:#ffffff!important;--wine:#123b70!important;--gold:#ffffff!important;--ink:#ffffff!important;--muted:#2f80ed!important;--soft:#ffffff!important;--soft-yellow:#ffffff!important}
+html,body{background:#123b70!important;color:#ffffff!important}
+body{background-image:radial-gradient(ellipse at 12% 0%,#123b70 0,transparent 35%),radial-gradient(ellipse at 90% 42%,#123b70 0,transparent 34%)!important}
 header,nav,.top,.mast,.panel,.card,.tile,.feature,.simple-link,.news-card,.side-story,.slot,.radio,.dial,.section,.nogo-co-brand,.privacy-note,.footer,.hero,.hero-main,.hero-side,.notice,.tabs button,.tabs [role=tab],.filterbar button,.art,.cover,.official-content-card,.ad-dialog,.ad-dialog-head{border-color:#2f80ed!important}
-.panel,.card,.tile,.feature,.simple-link,.news-card,.side-story,.slot,.radio,.dial,.nogo-co-brand,.privacy-note,.footer,.hero,.hero-main,.notice,.official-content-card,.ad-dialog{background-color:#12305d!important;background-image:linear-gradient(145deg,#12305d,#12305d)!important;color:#ffffff!important}
+.panel,.card,.tile,.feature,.simple-link,.news-card,.side-story,.slot,.radio,.dial,.nogo-co-brand,.privacy-note,.footer,.hero,.hero-main,.notice,.official-content-card,.ad-dialog{background-color:#123b70!important;background-image:linear-gradient(145deg,#123b70,#123b70)!important;color:#ffffff!important}
 h1,h2,h3,h4,p,small,strong,label,span,li{color:inherit}
 a,.more,.meta,.eyebrow,.news-body a,.footer a,.official-content-card a{color:#ffffff!important}
-button,.btn,.actions .btn,.tabs button[aria-selected=true],.filterbar button[aria-pressed=true]{background:#ffffff!important;color:#12305d!important;border:1px solid #ffffff!important}
-.btn.ghost,.share-row a,.share-row button{background:#12305d!important;color:#ffffff!important;border-color:#2f80ed!important}
-input,select,textarea{background:#12305d!important;color:#ffffff!important;border:1px solid #2f80ed!important}
+button,.btn,.actions .btn,.tabs button[aria-selected=true],.filterbar button[aria-pressed=true]{background:#ffffff!important;color:#123b70!important;border:1px solid #ffffff!important}
+.btn.ghost,.share-row a,.share-row button{background:#123b70!important;color:#ffffff!important;border-color:#2f80ed!important}
+input,select,textarea{background:#123b70!important;color:#ffffff!important;border:1px solid #2f80ed!important}
 input::placeholder,textarea::placeholder{color:#2f80ed!important}
-.status,.pill,.tag{background:#12305d!important;color:#ffffff!important;border-color:#2f80ed!important}
+.status,.pill,.tag{background:#123b70!important;color:#ffffff!important;border-color:#2f80ed!important}
 .brand-divider{color:#2f80ed!important}.brand-music,.station-mark,.nfm-wordmark{color:#ffffff!important}
 .nfm-wordmark{display:inline-flex;align-items:center;gap:8px;font-weight:900;letter-spacing:.4px}
 .nfm-wordmark b{color:#ffffff!important}.nfm-wordmark small{display:block;color:#2f80ed!important;font-size:10px;letter-spacing:1px}
 .nfm-social{display:flex;flex-wrap:wrap;gap:9px;margin:12px 0}
-.nfm-social a{display:inline-flex;align-items:center;justify-content:center;border:1px solid #2f80ed;border-radius:11px;padding:9px 13px;background:#12305d;color:#ffffff!important;text-decoration:none;font-weight:800;font-size:12px}
-.nfm-contact-panel{border:1px solid #2f80ed;border-radius:18px;background:linear-gradient(145deg,#12305d,#12305d);padding:18px;margin:22px 0}
+.nfm-social a{display:inline-flex;align-items:center;justify-content:center;border:1px solid #2f80ed;border-radius:11px;padding:9px 13px;background:#123b70;color:#ffffff!important;text-decoration:none;font-weight:800;font-size:12px}
+.nfm-contact-panel{border:1px solid #2f80ed;border-radius:18px;background:linear-gradient(145deg,#123b70,#123b70);padding:18px;margin:22px 0}
 .nfm-contact-panel h2,.nfm-contact-panel h3{color:#ffffff!important}
-.nfm-login-status{border:1px dashed #2f80ed;border-radius:12px;padding:12px;background:#12305d;color:#ffffff!important;line-height:1.9}
+.nfm-login-status{border:1px dashed #2f80ed;border-radius:12px;padding:12px;background:#123b70;color:#ffffff!important;line-height:1.9}
 .nfm-login-status b{color:#ffffff!important}
 .nfm-form-frame{width:100%;height:620px;border:1px solid #2f80ed;border-radius:12px;background:#ffffff}
 @media(max-width:600px){.nfm-form-frame{height:720px}.nfm-social a{flex:1 1 42%}}
 
-</style><meta name="theme-color" content="#07152f"><meta name="application-name" content="MyMusic"><link rel="manifest" href="/manifest.webmanifest"><link rel="icon" type="image/svg+xml" href="/assets/mymusic-icon.svg"></head>
+
+/* MyMusic unified BLUE + YELLOW palette: no navy, no gold */
+:root{
+ color-scheme:dark!important;
+ --bg:#123b70!important;
+ --panel:#17477f!important;
+ --panel2:#17477f!important;
+ --line:#2f80ed!important;
+ --accent-yellow:#ffdf32!important;
+ --gold:#ffdf32!important;
+ --ink:#ffffff!important;
+ --muted:#d7e7ff!important;
+ --soft:#ffffff!important;
+}
+html,body{background:#123b70!important;color:#fff!important}
+body{background-image:radial-gradient(ellipse at 12% 0%,#17477f 0,transparent 36%),radial-gradient(ellipse at 90% 42%,#17477f 0,transparent 35%)!important}
+header,.top,nav,.panel,.card,.tile,.feature,.simple-link,.news-card,.side-story,.slot,.radio,.dial,.section,.nogo-co-brand,.privacy-note,.footer,.hero,.hero-main,.hero-side,.notice,.official-content-card,.ad-dialog,.nfm-contact-panel,.feature-list,.schedule{
+ border-color:#2f80ed!important;
+}
+.panel,.card,.tile,.feature,.simple-link,.news-card,.side-story,.slot,.radio,.dial,.nogo-co-brand,.privacy-note,.official-content-card,.ad-dialog,.nfm-contact-panel,.hero,.hero-main,.notice{
+ background-color:#17477f!important;
+ background-image:linear-gradient(145deg,#17477f,#123b70)!important;
+ color:#fff!important;
+}
+h1,h2,h3,h4,p,small,strong,label,span,li{color:inherit}
+a,.more,.meta,.eyebrow,.news-body a,.footer a,.official-content-card a{color:#fff}
+a:hover,.more:hover,.news-body a:hover{color:#ffdf32!important}
+button,.btn,.actions .btn,.tabs button[aria-selected=true],.filterbar button[aria-pressed=true]{
+ background:#ffdf32!important;color:#123b70!important;border:1px solid #ffdf32!important;
+}
+.btn.ghost,.share-row a,.share-row button{
+ background:#123b70!important;color:#fff!important;border-color:#2f80ed!important;
+}
+input,select,textarea{background:#123b70!important;color:#fff!important;border:1px solid #2f80ed!important}
+input::placeholder,textarea::placeholder{color:#d7e7ff!important}
+.status,.pill,.tag,.chips span{background:#123b70!important;color:#fff!important;border-color:#2f80ed!important}
+.eyebrow,.meta,.hero h1 span,.brand b,.brand-music,.station-mark,.nfm-wordmark b{color:#ffdf32!important}
+.dot{background:#ffdf32!important}
+.cover,.cover.alt,.cover.music,.art{background:linear-gradient(135deg,#2f80ed,#123b70)!important;color:#ffdf32!important}
+.nfm-social a{background:#123b70!important;color:#fff!important;border-color:#2f80ed!important}
+.ad-modal{background:#123b70ed!important}
+::selection{background:#ffdf32!important;color:#123b70!important}
+
+</style><meta name="theme-color" content="#123b70"><meta name="application-name" content="MyMusic"><link rel="manifest" href="/manifest.webmanifest"><link rel="icon" type="image/svg+xml" href="/assets/mymusic-icon.svg"></head>
 <body><main class="wrap">
 <header class="top"><a class="brand brand-lockup" href="/" aria-label="MyMusic الصفحة الرئيسية"><svg class="brand-symbol" viewBox="0 0 64 64" role="img" aria-label="MyMusic"><path d="M8 48V16h9l15 19 15-19h9v32h-9V29L32 48 17 29v19z" fill="#ffffff"/><path d="M8 55h48" stroke="#2f80ed" stroke-width="5" stroke-linecap="round"/></svg><span>My<span class="brand-music">Music</span></span></a><a class="btn" href="/">العودة إلى المجلة</a></header>
 <section class="hero"><div class="eyebrow">PROJECTS PRESERVED • NOT ACTIVE</div><h1>أرشيف المشاريع المحفوظة</h1><p>هذه الصفحة تحفظ حضور Stream Wallet وStream Sales في سجل المشروع، وتفصلها عن تجربة MyMusic الحالية. لا يتم حذف الملفات أو المستودعات أو إعدادات التكامل؛ ولا تظهر خدمات الدفع على أنها متاحة للتشغيل قبل اعتماد مزود دفع واتفاق تشغيل مناسب.</p></section>
