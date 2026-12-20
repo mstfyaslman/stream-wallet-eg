@@ -3,84 +3,40 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#07152f">
+<meta name="theme-color" content="#09090d">
 <meta name="description" content="MyMusic مجلة رقمية للموسيقى والفن والفيديو والأخبار، مع مساحة تحريرية خاصة بنجوم FM.">
 <title>MyMusic | مجلة الموسيقى والفن</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
 <style>
-:root{color-scheme:dark;--bg:#12305d;--panel:#07152f;--panel2:#07152f;--line:#07152f;--red:#ffffff;--wine:#12305d;--ink:#ffffff;--muted:#12305d;--soft:#ffffff}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 8% 0%,#12305d 0,transparent 27%),radial-gradient(ellipse at 92% 36%,#12305d 0,transparent 28%),var(--bg);color:var(--ink);font-family:Cairo,system-ui,sans-serif}a{color:inherit}button,input{font:inherit}.wrap{width:min(1240px,94%);margin:auto}.top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:17px 0;border-bottom:1px solid var(--line)}.brand{font-size:29px;font-weight:900;letter-spacing:.2px}.brand b{color:var(--red)}.topnav{display:flex;gap:8px;flex-wrap:wrap}.topnav a,.tag{border:1px solid var(--line);border-radius:99px;padding:7px 12px;text-decoration:none;font-size:12px;color:var(--soft)}.topnav a:hover,.tag.active{border-color:#ffffff;background:#f4d21f}.eyebrow{font-size:11px;letter-spacing:1.2px;color:#ffffff;font-weight:800}.hero{display:grid;grid-template-columns:1.45fr .8fr;gap:14px;margin:22px 0}.hero-main{position:relative;overflow:hidden;min-height:350px;border:1px solid #f4d21f;border-radius:23px;padding:clamp(24px,4vw,46px);background:linear-gradient(120deg,#12305d,#12305d 63%,#07152f)}.hero-main:after{content:"♫";position:absolute;left:4%;top:-10%;font-size:clamp(180px,30vw,340px);font-weight:900;color:#ffffff0a;line-height:1}.hero-main>*{position:relative;z-index:1}.hero h1{font-size:clamp(34px,5.6vw,62px);line-height:1.18;margin:12px 0}.hero h1 span{color:#ffffff}.hero p{max-width:700px;color:#ffffff;line-height:2;font-size:14px}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:19px}.btn{display:inline-flex;align-items:center;justify-content:center;padding:10px 15px;border:1px solid #ffffff;border-radius:11px;text-decoration:none;background:linear-gradient(110deg,#ffffff,var(--red));font-weight:800;font-size:13px}.btn.ghost{background:#ffffff08;border-color:#0d2347}.hero-side{display:grid;grid-template-rows:1fr 1fr;gap:14px}.side-story{border:1px solid var(--line);border-radius:18px;padding:19px;background:linear-gradient(145deg,#12305d,#12305d);display:flex;flex-direction:column;justify-content:space-between;min-height:165px}.side-story h2{font-size:19px;line-height:1.55;margin:8px 0}.side-story p{font-size:12px;color:var(--muted);line-height:1.8;margin:0}.section{margin:30px 0}.section-head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin-bottom:14px}.section h2{font-size:clamp(22px,3vw,29px);margin:0}.section-head p{color:var(--muted);font-size:12px;margin:4px 0 0}.more{font-size:12px;color:#ffffff;text-decoration:none;white-space:nowrap}.filterbar{display:flex;gap:7px;flex-wrap:wrap;margin:13px 0}.filterbar button{border:1px solid var(--line);border-radius:99px;padding:7px 13px;background:#07152f;color:#ffffff;font-size:12px;cursor:pointer}.filterbar button[aria-pressed=true]{background:#f4d21f;border-color:#ffffff}.news-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}.news-card{min-width:0;overflow:hidden;border:1px solid var(--line);border-radius:17px;background:linear-gradient(145deg,#07152f,#07152f);display:flex;flex-direction:column}.news-card[hidden]{display:none}.cover{height:145px;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 35%,#f4d21f,#07152f 62%,#07152f);font-size:54px;color:#ffffff;position:relative}.cover:after{content:"";position:absolute;inset:14px;border:1px solid #ffffff16;border-radius:9px}.cover.alt{background:radial-gradient(circle at 50% 35%,#07152f,#07152f 62%,#07152f)}.cover.music{background:radial-gradient(circle at 50% 35%,#f4d21f,#07152f 62%,#07152f)}.news-body{padding:15px;display:flex;flex-direction:column;flex:1}.meta{display:flex;gap:8px;flex-wrap:wrap;color:#ffffff;font-size:10px;font-weight:800}.news-body h3{font-size:16px;line-height:1.65;margin:8px 0}.news-body p{font-size:12px;color:var(--muted);line-height:1.85;margin:0 0 13px}.news-body a{margin-top:auto;color:#ffffff;text-decoration:none;font-size:12px;font-weight:800}.split{display:grid;grid-template-columns:1.2fr .8fr;gap:14px}.panel{border:1px solid var(--line);border-radius:18px;padding:19px;background:linear-gradient(145deg,#07152f,#07152f)}.nogoum-panel{border-color:#f4d21f;background:linear-gradient(125deg,#07152f,#07152f 72%)}.panel h3{margin:5px 0 8px;font-size:20px}.panel p{color:var(--muted);font-size:13px;line-height:1.9}.chips{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0}.chips span{border:1px solid #0d2347;border-radius:99px;padding:5px 9px;font-size:11px;color:#ffffff}.feature-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.feature{border:1px solid var(--line);border-radius:14px;background:#07152f;padding:15px}.feature .ico{font-size:24px;color:#ffffff}.feature b{display:block;margin:7px 0 4px;font-size:14px}.feature p{font-size:11px;color:var(--muted);line-height:1.8;margin:0}.simple-links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.simple-link{border:1px solid var(--line);border-radius:13px;background:#07152f;padding:14px;text-decoration:none}.simple-link b{display:block;font-size:13px}.simple-link span{font-size:11px;color:var(--muted)}.footer{border-top:1px solid var(--line);margin-top:35px;padding:23px 0 34px;color:#12305d;font-size:11px;line-height:2}.footer a{color:#ffffff}.empty{color:var(--muted);font-size:12px;padding:12px;display:none}
+:root{color-scheme:dark;--bg:#08090d;--panel:#11131a;--panel2:#181820;--line:#302d37;--red:#e32643;--wine:#571426;--ink:#f7f5f6;--muted:#b8b3bd;--soft:#e9e4e8}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 8% 0%,#35101c 0,transparent 27%),radial-gradient(ellipse at 92% 36%,#24121c 0,transparent 28%),var(--bg);color:var(--ink);font-family:system-ui,Tahoma,Arial,sans-serif}a{color:inherit}button,input{font:inherit}.wrap{width:min(1240px,94%);margin:auto}.top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:17px 0;border-bottom:1px solid var(--line)}.brand{font-size:29px;font-weight:900;letter-spacing:.2px}.brand b{color:var(--red)}.topnav{display:flex;gap:8px;flex-wrap:wrap}.topnav a,.tag{border:1px solid var(--line);border-radius:99px;padding:7px 12px;text-decoration:none;font-size:12px;color:var(--soft)}.topnav a:hover,.tag.active{border-color:#a82a43;background:#38121d}.eyebrow{font-size:11px;letter-spacing:1.2px;color:#ff91a2;font-weight:800}.hero{display:grid;grid-template-columns:1.45fr .8fr;gap:14px;margin:22px 0}.hero-main{position:relative;overflow:hidden;min-height:350px;border:1px solid #622238;border-radius:23px;padding:clamp(24px,4vw,46px);background:linear-gradient(120deg,#35111e,#160f17 63%,#23121b)}.hero-main:after{content:"♫";position:absolute;left:4%;top:-10%;font-size:clamp(180px,30vw,340px);font-weight:900;color:#ffffff0a;line-height:1}.hero-main>*{position:relative;z-index:1}.hero h1{font-size:clamp(34px,5.6vw,62px);line-height:1.18;margin:12px 0}.hero h1 span{color:#ff526d}.hero p{max-width:700px;color:#d1c6ce;line-height:2;font-size:14px}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:19px}.btn{display:inline-flex;align-items:center;justify-content:center;padding:10px 15px;border:1px solid #b52b46;border-radius:11px;text-decoration:none;background:linear-gradient(110deg,#9e1831,var(--red));font-weight:800;font-size:13px}.btn.ghost{background:#ffffff08;border-color:#5a4650}.hero-side{display:grid;grid-template-rows:1fr 1fr;gap:14px}.side-story{border:1px solid var(--line);border-radius:18px;padding:19px;background:linear-gradient(145deg,#19151e,#101116);display:flex;flex-direction:column;justify-content:space-between;min-height:165px}.side-story h2{font-size:19px;line-height:1.55;margin:8px 0}.side-story p{font-size:12px;color:var(--muted);line-height:1.8;margin:0}.section{margin:30px 0}.section-head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin-bottom:14px}.section h2{font-size:clamp(22px,3vw,29px);margin:0}.section-head p{color:var(--muted);font-size:12px;margin:4px 0 0}.more{font-size:12px;color:#ff9bad;text-decoration:none;white-space:nowrap}.filterbar{display:flex;gap:7px;flex-wrap:wrap;margin:13px 0}.filterbar button{border:1px solid var(--line);border-radius:99px;padding:7px 13px;background:#15141b;color:#e9e4e8;font-size:12px;cursor:pointer}.filterbar button[aria-pressed=true]{background:#4a1424;border-color:#a72a45}.news-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}.news-card{min-width:0;overflow:hidden;border:1px solid var(--line);border-radius:17px;background:linear-gradient(145deg,#17151d,#101016);display:flex;flex-direction:column}.news-card[hidden]{display:none}.cover{height:145px;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 35%,#76243b,#29121d 62%,#111016);font-size:54px;color:#ff8297;position:relative}.cover:after{content:"";position:absolute;inset:14px;border:1px solid #ffffff16;border-radius:9px}.cover.alt{background:radial-gradient(circle at 50% 35%,#4c243b,#1c1721 62%,#111016)}.cover.music{background:radial-gradient(circle at 50% 35%,#782036,#26121d 62%,#111016)}.news-image-link{display:block;overflow:hidden;background:#171923}.cover-img{display:block;width:100%;height:190px;object-fit:cover;aspect-ratio:16/9;background:#1b2130}.news-card h3 a{color:inherit;text-decoration:none}.news-card h3 a:hover{color:#ff9bad}.story-link{display:block;margin-top:auto;color:#ff9bad;text-decoration:none;font-size:12px;font-weight:800}.news-body{padding:15px;display:flex;flex-direction:column;flex:1}.meta{display:flex;gap:8px;flex-wrap:wrap;color:#ff91a2;font-size:10px;font-weight:800}.news-body h3{font-size:16px;line-height:1.65;margin:8px 0}.news-body p{font-size:12px;color:var(--muted);line-height:1.85;margin:0 0 13px}.news-body a{margin-top:auto;color:#ff9bad;text-decoration:none;font-size:12px;font-weight:800}.split{display:grid;grid-template-columns:1.2fr .8fr;gap:14px}.panel{border:1px solid var(--line);border-radius:18px;padding:19px;background:linear-gradient(145deg,#17151d,#101016)}.nogoum-panel{border-color:#67263a;background:linear-gradient(125deg,#2b101b,#141117 72%)}.panel h3{margin:5px 0 8px;font-size:20px}.panel p{color:var(--muted);font-size:13px;line-height:1.9}.chips{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0}.chips span{border:1px solid #51404a;border-radius:99px;padding:5px 9px;font-size:11px;color:#e8dce2}.feature-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.feature{border:1px solid var(--line);border-radius:14px;background:#111219;padding:15px}.feature .ico{font-size:24px;color:#ff7288}.feature b{display:block;margin:7px 0 4px;font-size:14px}.feature p{font-size:11px;color:var(--muted);line-height:1.8;margin:0}.simple-links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.simple-link{border:1px solid var(--line);border-radius:13px;background:#111219;padding:14px;text-decoration:none}.simple-link b{display:block;font-size:13px}.simple-link span{font-size:11px;color:var(--muted)}.footer{border-top:1px solid var(--line);margin-top:35px;padding:23px 0 34px;color:#938c98;font-size:11px;line-height:2}.footer a{color:#ff8a9c}.empty{color:var(--muted);font-size:12px;padding:12px;display:none}
 @media(max-width:800px){.hero{grid-template-columns:1fr}.hero-side{grid-template-columns:1fr 1fr;grid-template-rows:auto}.news-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.feature-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.split{grid-template-columns:1fr}}
 @media(max-width:560px){.top{align-items:flex-start;flex-direction:column}.brand{font-size:25px}.hero-side,.news-grid,.simple-links{grid-template-columns:1fr}.hero-main{min-height:310px}.section-head{align-items:flex-start;flex-direction:column}.cover{height:125px}}
 
-:root{color-scheme:dark;--bg:#12305d;--panel:#12305d;--panel2:#12305d;--line:#12305d;--red:#ffffff;--wine:#12305d;--ink:#ffffff;--muted:#2f80ed;--soft:#ffffff}
-body{background:radial-gradient(ellipse at 12% 0%,#12305d 0,transparent 35%),radial-gradient(ellipse at 90% 40%,#12305d 0,transparent 32%),#12305d;color:#ffffff}
-.brand b,.hero h1 span,.eyebrow,.meta,.more,.news-body a,.footer a{color:#ffffff}
-.topnav a,.tag,.filterbar button,.panel,.news-card,.side-story,.feature,.simple-link{border-color:#12305d;background-color:#12305d;color:#ffffff}
-.hero-main,.nogoum-panel{background:linear-gradient(125deg,#12305d,#12305d 72%);border-color:#ffffff}
-.btn{background:#ffffff;color:#12305d;border-color:#ffffff}.btn.ghost{background:#12305d;color:#ffffff;border-color:#2f80ed}
-.filterbar button[aria-pressed=true]{background:#ffffff;color:#12305d;border-color:#ffffff}
-.cover,.cover.alt,.cover.music{background:linear-gradient(135deg,#12305d,#12305d);color:#ffffff}
-.news-card,.side-story,.panel{background:linear-gradient(145deg,#12305d,#12305d)}
-.nogo-co-brand{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 16px;border:1px solid #ffffff;border-radius:16px;background:#12305d;margin:14px 0}
-.nogo-co-brand .station-mark{font-weight:900;color:#ffffff;border-right:2px solid #ffffff;padding-right:12px}
-.nogo-co-brand .station-mark small{display:block;color:#ffffff;font-size:10px;letter-spacing:1px}
-.ad-modal{position:fixed;inset:0;z-index:9999;background:#12305def;display:none;align-items:center;justify-content:center;padding:14px}
-.ad-modal.open{display:flex}.ad-dialog{width:min(760px,100%);height:min(90vh,850px);background:#12305d;border:1px solid #ffffff;border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
-.ad-dialog-head{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;color:#ffffff;border-bottom:1px solid #12305d}
-.ad-dialog-head button{background:#ffffff;color:#12305d;border:0;border-radius:9px;padding:7px 13px;font-weight:900}
-.ad-dialog iframe{width:100%;height:100%;border:0;background:#ffffff;flex:1}
-.privacy-note{font-size:12px;color:#2f80ed;line-height:1.9;border:1px solid #12305d;border-radius:12px;padding:12px;background:#12305d}
-
-.brand-lockup{display:inline-flex;align-items:center;gap:9px;text-decoration:none;color:#ffffff!important;font-weight:900;letter-spacing:.2px}
-.brand-symbol{width:43px;height:43px;flex:0 0 auto}
-.brand-music{color:#ffffff!important}
-.brand-divider{color:#2f80ed;font-weight:900;padding:0 5px}
-.install-hint{border:1px solid #2f80ed;background:#12305d;color:#ffffff;border-radius:12px;padding:10px 14px;font-weight:800}
-.share-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-.share-row a,.share-row button{display:inline-flex;align-items:center;justify-content:center;border:1px solid #2f80ed;border-radius:10px;padding:8px 12px;background:#12305d;color:#ffffff;text-decoration:none;font:inherit;font-size:12px;font-weight:800;cursor:pointer}
-.official-content-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.official-content-card{overflow:hidden;border:1px solid #12305d;border-radius:16px;background:#12305d}
-.official-content-card img{display:block;width:100%;height:190px;object-fit:cover;background:#12305d}
-.official-content-card .content-pad{padding:14px}
-.official-content-card h3{font-size:16px;line-height:1.7;margin:7px 0}
-.official-content-card p{font-size:12px;color:#2f80ed;line-height:1.8}
-.official-content-card a{color:#ffffff;font-weight:800;text-decoration:none}
-@media(max-width:760px){.official-content-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.brand-symbol{width:37px;height:37px}}
-@media(max-width:520px){.official-content-grid{grid-template-columns:1fr}}
-
-/* MyMusic x Nogoum FM approved palette target: navy, blue, yellow and white only */
-:root{color-scheme:dark;--bg:#12305d!important;--panel:#12305d!important;--panel2:#12305d!important;--line:#2f80ed!important;--red:#ffffff!important;--wine:#12305d!important;--gold:#ffffff!important;--ink:#ffffff!important;--muted:#2f80ed!important;--soft:#ffffff!important;--soft-yellow:#ffffff!important}
-html,body{background:#12305d!important;color:#ffffff!important}
-body{background-image:radial-gradient(ellipse at 12% 0%,#12305d 0,transparent 35%),radial-gradient(ellipse at 90% 42%,#12305d 0,transparent 34%)!important}
-header,nav,.top,.mast,.panel,.card,.tile,.feature,.simple-link,.news-card,.side-story,.slot,.radio,.dial,.section,.nogo-co-brand,.privacy-note,.footer,.hero,.hero-main,.hero-side,.notice,.tabs button,.tabs [role=tab],.filterbar button,.art,.cover,.official-content-card,.ad-dialog,.ad-dialog-head{border-color:#2f80ed!important}
-.panel,.card,.tile,.feature,.simple-link,.news-card,.side-story,.slot,.radio,.dial,.nogo-co-brand,.privacy-note,.footer,.hero,.hero-main,.notice,.official-content-card,.ad-dialog{background-color:#12305d!important;background-image:linear-gradient(145deg,#12305d,#12305d)!important;color:#ffffff!important}
-h1,h2,h3,h4,p,small,strong,label,span,li{color:inherit}
-a,.more,.meta,.eyebrow,.news-body a,.footer a,.official-content-card a{color:#ffffff!important}
-button,.btn,.actions .btn,.tabs button[aria-selected=true],.filterbar button[aria-pressed=true]{background:#ffffff!important;color:#12305d!important;border:1px solid #ffffff!important}
-.btn.ghost,.share-row a,.share-row button{background:#12305d!important;color:#ffffff!important;border-color:#2f80ed!important}
-input,select,textarea{background:#12305d!important;color:#ffffff!important;border:1px solid #2f80ed!important}
-input::placeholder,textarea::placeholder{color:#2f80ed!important}
-.status,.pill,.tag{background:#12305d!important;color:#ffffff!important;border-color:#2f80ed!important}
-.brand-divider{color:#2f80ed!important}.brand-music,.station-mark,.nfm-wordmark{color:#ffffff!important}
-.nfm-wordmark{display:inline-flex;align-items:center;gap:8px;font-weight:900;letter-spacing:.4px}
-.nfm-wordmark b{color:#ffffff!important}.nfm-wordmark small{display:block;color:#2f80ed!important;font-size:10px;letter-spacing:1px}
-.nfm-social{display:flex;flex-wrap:wrap;gap:9px;margin:12px 0}
-.nfm-social a{display:inline-flex;align-items:center;justify-content:center;border:1px solid #2f80ed;border-radius:11px;padding:9px 13px;background:#12305d;color:#ffffff!important;text-decoration:none;font-weight:800;font-size:12px}
-.nfm-contact-panel{border:1px solid #2f80ed;border-radius:18px;background:linear-gradient(145deg,#12305d,#12305d);padding:18px;margin:22px 0}
-.nfm-contact-panel h2,.nfm-contact-panel h3{color:#ffffff!important}
-.nfm-login-status{border:1px dashed #2f80ed;border-radius:12px;padding:12px;background:#12305d;color:#ffffff!important;line-height:1.9}
-.nfm-login-status b{color:#ffffff!important}
-.nfm-form-frame{width:100%;height:620px;border:1px solid #2f80ed;border-radius:12px;background:#ffffff}
-@media(max-width:600px){.nfm-form-frame{height:720px}.nfm-social a{flex:1 1 42%}}
-
-</style>
-<meta name="theme-color" content="#07152f"><meta name="application-name" content="MyMusic"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="manifest" href="/manifest.webmanifest"><link rel="icon" type="image/svg+xml" href="/assets/mymusic-icon.svg"><link rel="apple-touch-icon" href="/assets/mymusic-icon.svg"></head>
+.theme-tools{display:flex;align-items:center;gap:9px;margin:12px 0;color:var(--muted);font-size:12px}.theme-tools select{background:#11131a;color:var(--ink);border:1px solid var(--line);border-radius:9px;padding:7px 10px}
+body[data-skin="editorial"]{--bg:#10131a;--panel:#171d27;--panel2:#202a37;--line:#3b4655;--red:#4b86c6;--wine:#1a2d59}
+body[data-skin="contrast"]{--bg:#05070b;--panel:#0b111a;--panel2:#142235;--line:#63758b;--red:#ffb02e;--wine:#1a2d59}
+.news-card{content-visibility:auto;contain-intrinsic-size:360px}.cover-img{transition:transform .25s ease}.news-card:hover .cover-img{transform:scale(1.025)}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+ .member-login{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:end}.member-login label{display:grid;gap:7px;font-weight:800}.member-login input{width:100%;padding:12px;border-radius:10px}.member-login button{min-height:44px}@media(max-width:650px){.member-login{grid-template-columns:1fr}}\n</style>
+<style id="mymusic-nogoum-yellow-navy">
+:root{color-scheme:dark;--bg:#071a33;--panel:#0a2140;--panel2:#102b50;--line:#ffd21a;--red:#ffd21a;--wine:#071a33;--ink:#ffd21a;--muted:#e8d36a;--soft:#ffd21a}
+html,body{background:#071a33!important;background-image:none!important;color:#ffd21a!important}
+body,body *{color:#ffd21a!important;border-color:#ffd21a!important;box-shadow:none!important}
+body *{background-color:#071a33!important;background-image:none!important}
+body,.wrap,.top,.mast,.hero,.hero-main,.hero-side,.panel,.section,.card,.news-card,.side-story,.feature,.radio,.tab-panel,.tabs,.nav,.topnav,.theme-tools,.footer,.foot{background-color:#071a33!important}
+button,.btn,.pill,.tag,.nav a,.nav button,.topnav a,.actions a{background:#102b50!important;color:#ffd21a!important;border:1px solid #ffd21a!important}
+button:hover,.btn:hover,.pill:hover,.nav button.active,.tag.active{background:#ffd21a!important;color:#071a33!important}
+input,select,textarea{background:#071a33!important;color:#ffd21a!important;border:1px solid #ffd21a!important}
+::placeholder{color:#d9c35c!important;opacity:1}
+.brand,.brand b,.brand-partner,.eyebrow,.meta,.more{color:#ffd21a!important}
+a{color:#ffd21a!important}
+img,video,iframe{background:transparent!important}
+</style></head>
 <body>
 <main class="wrap">
-<header class="top"><a class="brand brand-lockup" href="/" aria-label="MyMusic الصفحة الرئيسية"><svg class="brand-symbol" viewBox="0 0 64 64" role="img" aria-label="MyMusic"><path d="M8 48V16h9l15 19 15-19h9v32h-9V29L32 48 17 29v19z" fill="#ffffff"/><path d="M8 55h48" stroke="#2f80ed" stroke-width="5" stroke-linecap="round"/></svg><span>My<span class="brand-music">Music</span></span></a><nav class="topnav" aria-label="التنقل الرئيسي"><a href="#news">أخبار الفن</a><a href="/mymusic-nogoum.html">نجوم FM</a><a href="/mymusic.html">دليل الموسيقى</a><a href="#discover">اكتشف</a><a href="/mymusic-youtube.html">YouTube Intelligence</a><a href="/archive.html">الأرشيف</a></nav></header><div class="nogo-co-brand"><strong>MyMusic</strong><span class="brand-divider" aria-hidden="true">•</span><div class="station-mark">نجوم FM <small>100.6 • RADIO</small></div><span>مساحة تحريرية مقترحة — بانتظار الاعتماد الرسمي من المحطة</span></div>
+<header class="top"><div class="brand">MyMusic <b class="brand-partner">نجوم FM 100.6</b></div><nav class="topnav" aria-label="أقسام المجلة"><a href="#news">الأخبار</a><a href="/mymusic-nogoum.html#listen">الراديو</a><a href="/mymusic-nogoum.html#video">الفيديو</a><a href="/mymusic.html">الموسيقى والفن</a><a href="#nogoum">نجوم FM 100.6</a><a href="#member-access">دخول الأعضاء</a></nav></header>
+
 <section class="hero">
  <div class="hero-main"><div class="eyebrow">THE MUSIC & ENTERTAINMENT MAGAZINE</div><h1>الموسيقى لها<br><span>حكاية… اكتشفها</span></h1><p>مجلة MyMusic تجمع أخبار الفن والموسيقى، حوارات النجوم، الفيديوهات، البرامج الإذاعية واكتشاف الفنانين في مكان واحد. ابدأ من الخبر، واكتشف القصة، وانتقل إلى المصدر الأصلي.</p><div class="actions"><a class="btn" href="#news">اقرأ أحدث الأخبار</a><a class="btn ghost" href="/mymusic-nogoum.html">ادخل عالم نجوم FM</a></div></div>
  <div class="hero-side">
@@ -90,24 +46,21 @@ input::placeholder,textarea::placeholder{color:#2f80ed!important}
 </section>
 
 <section class="section" id="news">
- <div class="section-head"><div><h2>غلاف اليوم | أخبار الفن</h2><p>اختيارات تحريرية بروابط مباشرة إلى مصادرها، مع تمييز أخبار نجوم FM.</p></div><a class="more" href="https://www.nogoumfm.net/news/" target="_blank" rel="noopener">أرشيف أخبار نجوم FM ↗</a></div>
+ <div class="section-head"><div><h2>غلاف اليوم | أخبار الفن</h2><p>صور الخبر من مصدره، وكل بطاقة تفتح صفحة متابعة مستقلة داخل MyMusic مع رابط المصدر الأصلي.</p></div><a class="more" href="https://www.nogoumfm.net/news/" target="_blank" rel="noopener">أرشيف أخبار نجوم FM ↗</a></div>
  <div class="filterbar" role="group" aria-label="تصفية الأخبار"><button type="button" data-filter="all" aria-pressed="true">الكل</button><button type="button" data-filter="nogoum" aria-pressed="false">نجوم FM</button><button type="button" data-filter="arts" aria-pressed="false">فن وسينما</button><button type="button" data-filter="music" aria-pressed="false">موسيقى</button></div>
  <div class="news-grid" id="newsGrid">
-  <article class="news-card" data-category="nogoum"><div class="cover">🏆</div><div class="news-body"><div class="meta"><span>نجوم FM</span><span>15 ديسمبر 2026</span></div><h3>«نجوم إف.إم» تحصد جائزة أفضل محطة راديو موسيقية ضمن جوائز MEMA 2026</h3><p>المحطة أعلنت فوزها بالجائزة، كما استعرضت جوائز لبرامج ومذيعين خلال العام.</p><a href="https://www.nogoumfm.net/2026/12/%D9%86%D8%AC%D9%88%D9%85-%D8%A5%D9%81-%D8%A5%D9%85-%D8%AA%D8%AD%D8%B5%D8%AF-%D8%AC%D8%A7%D8%A6%D8%B2%D8%A9-%D8%A3%D9%81%D8%B6%D9%84-%D9%85%D8%AD%D8%B7%D8%A9-%D8%B1%D8%A7%D8%AF%D9%8A%D9%88/" target="_blank" rel="noopener">قراءة الخبر الأصلي ↗</a></div></article>
-  <article class="news-card" data-category="nogoum arts"><div class="cover alt">🎙</div><div class="news-body"><div class="meta"><span>حصري نجوم FM</span><span>16 ديسمبر 2026</span></div><h3>نهال عنبر في «بينه وبينها»: احترام الوالدين أساس تربية الأبناء</h3><p>مداخلة الفنانة في برنامج المحطة حول التربية والمسؤولية المشتركة بين الأب والأم.</p><a href="https://www.nogoumfm.net/2026/12/%D8%A7%D9%84%D9%81%D9%86%D8%A7%D9%86%D8%A9-%D9%86%D9%87%D8%A7%D9%84-%D8%B9%D9%86%D8%A8%D8%B1-%D9%84%D9%80%D8%A8%D9%8A%D9%86%D9%87-%D9%88%D8%A8%D9%8A%D9%86%D9%87%D8%A7-%D8%A7%D8%AD%D8%AA/" target="_blank" rel="noopener">قراءة الحوار لدى نجوم FM ↗</a></div></article>
-  <article class="news-card" data-category="nogoum arts"><div class="cover">🎬</div><div class="news-body"><div class="meta"><span>سينما • نجوم FM</span><span>16 ديسمبر 2026</span></div><h3>«غوز» للمصرية نوران فكري يصل إلى القائمة القصيرة للأوسكار</h3><p>الفيلم القصير للرسوم المتحركة وصل إلى قوائم الترشيحات القصيرة في دورته الـ99.</p><a href="https://www.nogoumfm.net/2026/12/%D9%81%D9%8A%D9%84%D9%85-%D8%A7%D9%84%D8%B1%D8%B3%D9%88%D9%85-%D8%A7%D9%84%D9%85%D8%AA%D8%AD%D8%B1%D9%83%D8%A9-%D8%BA%D9%88%D8%B2-%D9%84%D9%84%D9%85%D8%B5%D8%B1%D9%8A%D8%A9-%D9%86%D9%88/" target="_blank" rel="noopener">اقرأ التغطية ↗</a></div></article>
-  <article class="news-card" data-category="nogoum"><div class="cover music">🎧</div><div class="news-body"><div class="meta"><span>حصري نجوم FM</span><span>16 ديسمبر 2026</span></div><h3>محمد نجاتي ضيف «بينه وبينها» على نجوم FM</h3><p>الفنان يتحدث عن أهمية مشاركة الأب والأم في تربية الأبناء خلال مداخلة إذاعية.</p><a href="https://www.nogoumfm.net/2026/12/%D8%A7%D9%84%D9%81%D9%86%D8%A7%D9%86-%D9%85%D8%AD%D9%85%D8%AF-%D9%86%D8%AC%D8%A7%D8%AA%D9%8A-%D9%84%D9%80%D8%A8%D9%8A%D9%86%D9%87-%D9%88%D8%A8%D9%8A%D9%86%D9%87%D8%A7-%D8%AA%D8%B1%D8%A8/" target="_blank" rel="noopener">اقرأ الحوار ↗</a></div></article>
-  <article class="news-card" data-category="nogoum arts"><div class="cover alt">🎭</div><div class="news-body"><div class="meta"><span>أسرار النجوم</span><span>10 ديسمبر 2026</span></div><h3>ميشيل ميلاد يتحدث عن رحلته الفنية في «أسرار النجوم»</h3><p>لقاء مع إنجي علي عن أعماله وتجربته في التمثيل ومحطات من مشواره الفني.</p><a href="https://www.nogoumfm.net/2026/12/%D9%85%D9%8A%D8%B4%D9%8A%D9%84-%D9%85%D9%8A%D9%84%D8%A7%D8%AF-%D9%84%D9%80%D8%A3%D8%B3%D8%B1%D8%A7%D8%B1-%D8%A7%D9%84%D9%86%D8%AC%D9%88%D9%85-2026-%D9%83%D8%A7%D9%86%D8%AA-%D8%B3%D9%86/" target="_blank" rel="noopener">اقرأ الحوار ↗</a></div></article>
-  <article class="news-card" data-category="music"><div class="cover">♫</div><div class="news-body"><div class="meta"><span>موسيقى • اكتشاف</span><span>مصادر خارجية</span></div><h3>اكتشف أخبار الإصدارات والموسيقى الجديدة</h3><p>انتقال إلى بحث الأخبار الموسيقية الحديثة من مصادر متعددة، بدلاً من عرض أخبار قديمة على أنها جديدة.</p><a href="https://news.google.com/search?q=music%20industry%20new%20releases&hl=ar&gl=EG&ceid=EG%3Aar" target="_blank" rel="noopener">استكشف أخبار الموسيقى ↗</a></div></article>
- </div><p class="empty" id="emptyState">لا توجد أخبار في هذا التصنيف حالياً.</p>
+<article class="news-card" data-category="nogoum"><a class="news-image-link" href="/article.html?story=nogoum-award"><img class="cover-img" src="https://www.nogoumfm.net/wp-content/uploads/2026/12/ab7a7bbc-whatsapp-image-2026-12-15-at-15.29.06-3.jpeg" alt="صورة خبر فوز نجوم FM بجائزة MEMA 2026" loading="lazy" decoding="async" width="900" height="506"></a><div class="news-body"><div class="meta"><span>نجوم FM 100.6</span><span>15 ديسمبر 2026</span></div><h3><a href="/article.html?story=nogoum-award">نجوم FM تحصد جائزة أفضل محطة راديو موسيقية ضمن MEMA 2026</a></h3><p>المحطة حصدت جائزة أفضل محطة راديو موسيقية، وتسلمت الجائزة هالة حجازي، وفق الخبر المنشور على موقع المحطة.</p><a class="story-link" href="/article.html?story=nogoum-award">افتح صفحة الخبر والمتابعة ←</a></div></article>
+<article class="news-card" data-category="arts"><a class="news-image-link" href="/article.html?story=egyptian-concert"><img class="cover-img" src="https://img.youm7.com/xlarge/2026122004030636_5595.jpg" alt="صورة حفل رأس السنة" loading="lazy" decoding="async" width="900" height="506"></a><div class="news-body"><div class="meta"><span>اليوم السابع</span><span>20 ديسمبر 2026</span></div><h3><a href="/article.html?story=egyptian-concert">ستة نجوم غناء يجتمعون في سهرة رأس السنة بالقاهرة</a></h3><p>أحمد شيبة ومحمود الليثي ومصطفى حجاج ورضا البحراوي ورحمة محسن وسالي خليل ضمن حفل استقبال 2027.</p><a class="story-link" href="/article.html?story=egyptian-concert">افتح صفحة الخبر والمتابعة ←</a></div></article>
+<article class="news-card" data-category="arts"><a class="news-image-link" href="/article.html?story=ayman-qamar"><img class="cover-img" src="https://img.youm7.com/xlarge/202312311049134913.jpg" alt="صورة أرشيفية للشاعر أيمن بهجت قمر" loading="lazy" decoding="async" width="900" height="506"></a><div class="news-body"><div class="meta"><span>اليوم السابع • صورة أرشيفية</span><span>20 ديسمبر 2026</span></div><h3><a href="/article.html?story=ayman-qamar">أيمن بهجت قمر يوضح تفاصيل اعتراض أسرة المنتصر بالله على كليب التكريم</a></h3><p>قال إنه حذف ظهور الفنان الراحل من الكليب واستبدله بفنان آخر احتراماً لرغبة الأسرة، بحسب تصريحاته المنشورة.</p><a class="story-link" href="/article.html?story=ayman-qamar">افتح صفحة الخبر والمتابعة ←</a></div></article>
+<article class="news-card" data-category="music"><a class="news-image-link" href="/article.html?story=music-awards"><img class="cover-img" src="https://img.youm7.com/ArticleImgs/2026/12/19/102356-%D8%AA%D9%83%D8%B1%D9%8A%D9%85-%D9%85%D8%B5%D8%B7%D9%81%D9%89-%D9%82%D9%85%D8%B1-%D9%88%D8%AD%D9%83%D9%8A%D9%85-%D9%81%D9%8A-%D8%AD%D9%81%D9%84-%D8%A7%D9%81%D8%AA%D8%AA%D8%A7%D8%AD-%D8%A7%D9%84%D9%85%D9%82%D8%B1-%D8%A7%D9%84%D8%AC%D8%AF%D9%8A%D8%AF-%D9%84%D9%86%D9%82%D8%A7%D8%A8%D8%A9-%D8%A7%D9%84%D9%85%D9%88%D8%B3%D9%8A%D9%82%D9%8A%D9%8A%D9%86-%281%29.jpg" alt="تكريم مصطفى قمر وحكيم في افتتاح مقر نقابة الموسيقيين" loading="lazy" decoding="async" width="900" height="506"></a><div class="news-body"><div class="meta"><span>اليوم السابع</span><span>19 ديسمبر 2026</span></div><h3><a href="/article.html?story=music-awards">تكريم مصطفى قمر وحكيم في افتتاح مقر نقابة الموسيقيين الجديد</a></h3><p>شهد حفل افتتاح المقر الجديد تكريم عدد من نجوم الغناء وصناع الموسيقى تقديراً لمسيرتهم الفنية.</p><a class="story-link" href="/article.html?story=music-awards">افتح صفحة الخبر والمتابعة ←</a></div></article></div><p class="empty" id="emptyState">لا توجد أخبار في هذا التصنيف حالياً.</p>
 </section>
 
 <section class="section split" id="nogoum">
- <article class="panel nogoum-panel"><div class="eyebrow">NOGOUM FM • DEDICATED EDITION</div><h3>نجوم FM — مجلة داخل المجلة</h3><p>مساحة مستقلة لبرامج المحطة ومذيعيها وحواراتها وفيديوهاتها وأخبارها وأرشيفها. المحتوى المعروض بروابط المصادر الرسمية، والربط المباشر للبث أو إدارة محتوى المحطة ينتظر موافقتها وتسليم صلاحياتها.</p><div class="chips"><span>أخبار حصرية</span><span>برامج ومذيعون</span><span>فيديو ومقابلات</span><span>بودكاست</span><span>أرشيف</span></div><div class="actions"><a class="btn" href="/mymusic-nogoum.html">افتح مساحة نجوم FM</a><a class="btn ghost" href="https://www.nogoumfm.net/" target="_blank" rel="noopener">الموقع الرسمي للمحطة ↗</a></div></article>
+ <article class="panel nogoum-panel"><div class="eyebrow">NOGOUM FM • DEDICATED EDITION</div><h3>نجوم FM 100.6</h3><p>مجلة نجوم FM 100.6 داخل MyMusic: الراديو والبرامج والمذيعون والفيديوهات واللقاءات والأخبار في تجربة تحريرية واحدة.</p><div class="chips"><span>أخبار حصرية</span><span>برامج ومذيعون</span><span>فيديو ومقابلات</span><span>بودكاست</span><span>أرشيف</span></div><div class="actions"><a class="btn" href="/mymusic-nogoum.html">افتح مساحة نجوم FM</a><a class="btn ghost" href="https://www.nogoumfm.net/" target="_blank" rel="noopener">الموقع الرسمي للمحطة ↗</a></div></article>
  <article class="panel"><div class="eyebrow">WATCH • LISTEN • FOLLOW</div><h3>الفيديو والصوت</h3><p>استكشف الفيديوهات والمقابلات المنشورة من القنوات الرسمية، وشغّل ملفاتك الخاصة داخل أدوات MyMusic. لا نعيد رفع محتوى محمي دون تصريح.</p><div class="actions"><a class="btn" href="https://www.youtube.com/@NogoumFM" target="_blank" rel="noopener">قناة نجوم FM الرسمية ↗</a><a class="btn ghost" href="/mymusic.html">دليل الفنانين والمشغل</a></div></article>
 </section>
 
-<section class="section"><div class="section-head"><div><h2>بوابة نجوم FM داخل MyMusic</h2><p>الأخبار والفن والرياضة والفيديو والإصدارات في واجهة واحدة، مع الرجوع للمصدر الرسمي.</p></div><a class="more" href="/mymusic-nogoum.html">افتح بوابة نجوم FM</a></div><div class="share-row"><a target="_blank" rel="noopener" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwww.nogoumfm.net%2Fnews%2F">مشاركة Facebook</a><a target="_blank" rel="noopener" href="https://wa.me/?text=https%3A%2F%2Fwww.nogoumfm.net%2Fnews%2F">مشاركة WhatsApp</a><a target="_blank" rel="noopener" href="https://www.instagram.com/nogoumfm/">Instagram الرسمي</a><a target="_blank" rel="noopener" href="https://www.youtube.com/@NogoumFM">YouTube الرسمي</a></div></section><section class="section" id="discover">
+<section class="section" id="discover">
  <div class="section-head"><div><h2>اكتشف MyMusic</h2><p>أقسام واضحة وبسيطة للوصول إلى المحتوى والأدوات.</p></div></div>
  <div class="feature-grid">
   <a class="feature" href="/mymusic.html" style="text-decoration:none"><div class="ico">♬</div><b>دليل الفنانين</b><p>ابحث عن الفنانين والأعمال حسب الاسم والدولة.</p></a>
@@ -117,81 +70,23 @@ input::placeholder,textarea::placeholder{color:#2f80ed!important}
  </div>
 </section>
 
-<section class="section" id="sources">
- <div class="section-head"><div><h2>شبكة المصادر الصحفية الموثوقة</h2><p>مصادر مصرية وعالمية وفنية — كل خبر يحتفظ باسم الناشر ورابطه وتاريخ نشره.</p></div></div>
- <div class="panel" style="margin-bottom:14px"><div class="eyebrow">EGYPT • LOCAL NEWS</div><h3>مصادر مصرية</h3><div class="simple-links">
- <a class="simple-link" href="https://www.youm7.com/" target="_blank" rel="noopener"><b>اليوم السابع</b><span>الأخبار المصرية والعالمية والفن — <u>الموقع الرسمي</u></span></a>
- <a class="simple-link" href="https://www.youm7.com/rss/SectionRss?SectionID=286" target="_blank" rel="noopener"><b>RSS اليوم السابع — أخبار عالمية</b><span>موجز RSS للقسم، عند توفره من الناشر</span></a>
- <a class="simple-link" href="https://www.maspero.eg/" target="_blank" rel="noopener"><b>ماسبيرو — الهيئة الوطنية للإعلام</b><span>أخبار مصر، فن وثقافة، إذاعة، تلفزيون وكنوز ماسبيرو</span></a>
- <a class="simple-link" href="https://www.nogoumfm.net/news/" target="_blank" rel="noopener"><b>نجوم FM</b><span>أخبار الفن وحوارات المحطة والبرامج ونجوم ريكوردز</span></a>
- <a class="simple-link" href="https://www.mena.org.eg/" target="_blank" rel="noopener"><b>وكالة أنباء الشرق الأوسط — MENA</b><span>وكالة أنباء مصرية للأخبار المحلية والإقليمية والدولية</span></a>
- <a class="simple-link" href="https://gate.ahram.org.eg/" target="_blank" rel="noopener"><b>بوابة الأهرام</b><span>أخبار مصر والثقافة والفن</span></a>
- <a class="simple-link" href="https://www.almasryalyoum.com/" target="_blank" rel="noopener"><b>المصري اليوم</b><span>تغطية مصرية عامة وتحقيقات</span></a>
- <a class="simple-link" href="https://english.ahram.org.eg/" target="_blank" rel="noopener"><b>Ahram Online</b><span>Egypt, World, Arts & Culture — English</span></a>
- </div></div>
- <div class="panel" style="margin-bottom:14px"><div class="eyebrow">WORLD • INTERNATIONAL</div><h3>مصادر عالمية وعربية</h3><div class="simple-links">
- <a class="simple-link" href="https://www.reuters.com/" target="_blank" rel="noopener"><b>Reuters</b><span>وكالة أنباء دولية وتغطية متعددة القطاعات</span></a>
- <a class="simple-link" href="https://apnews.com/" target="_blank" rel="noopener"><b>Associated Press — AP</b><span>وكالة أنباء دولية وتقارير ميدانية</span></a>
- <a class="simple-link" href="https://www.bbc.com/arabic" target="_blank" rel="noopener"><b>BBC News عربي</b><span>أخبار دولية وشرح وتحليل</span></a>
- <a class="simple-link" href="https://www.dw.com/ar/" target="_blank" rel="noopener"><b>DW عربية</b><span>تغطية دولية وأوروبية</span></a>
- <a class="simple-link" href="https://www.france24.com/ar/" target="_blank" rel="noopener"><b>France 24 عربي</b><span>أخبار وتحليلات دولية</span></a>
- <a class="simple-link" href="https://www.aljazeera.net/" target="_blank" rel="noopener"><b>الجزيرة نت</b><span>أخبار عربية ودولية</span></a>
- <a class="simple-link" href="https://www.skynewsarabia.com/" target="_blank" rel="noopener"><b>سكاي نيوز عربية</b><span>أخبار عربية وعالمية</span></a>
- <a class="simple-link" href="https://www.afp.com/ar" target="_blank" rel="noopener"><b>وكالة فرانس برس — AFP</b><span>وكالة أنباء دولية متعددة اللغات</span></a>
- </div></div>
- <div class="panel"><div class="eyebrow">ARTS • MUSIC • ENTERTAINMENT</div><h3>مصادر الفن والموسيقى العالمية</h3><div class="simple-links">
- <a class="simple-link" href="https://variety.com/" target="_blank" rel="noopener"><b>Variety</b><span>السينما والتلفزيون وصناعة الترفيه</span></a>
- <a class="simple-link" href="https://www.billboard.com/" target="_blank" rel="noopener"><b>Billboard</b><span>الموسيقى والإصدارات واللوائح</span></a>
- <a class="simple-link" href="https://www.hollywoodreporter.com/" target="_blank" rel="noopener"><b>The Hollywood Reporter</b><span>أخبار الصناعة والسينما والتلفزيون</span></a>
- <a class="simple-link" href="https://deadline.com/" target="_blank" rel="noopener"><b>Deadline</b><span>أخبار عاجلة عن السينما والتلفزيون والإنتاج</span></a>
- </div></div>
- <div class="note" style="margin-top:14px">سياسة النشر: نعرض عنواناً وملخصاً تحريرياً قصيراً مع اسم المصدر ورابط الخبر الأصلي وتاريخ النشر. لا ننسخ المقالات أو الصور أو الفيديوهات دون ترخيص. الأخبار العاجلة والحساسة تُراجع من مصدر أولي أو مصدرين مستقلين قبل النشر، وأي تصحيح يُسجل بوضوح. إدراج أي ناشر هنا لا يعني وجود شراكة أو اعتماد منه.</div>
-</section>
 
-<section class="section">
- <div class="section-head"><div><h2>مساحة المشاريع المحفوظة</h2><p>مشاريع الدفع ليست جزءاً من تشغيل المجلة حالياً، لكنها محفوظة للعودة إليها بعد اعتماد مزود مناسب.</p></div><a class="more" href="/archive.html">افتح الأرشيف ↗</a></div>
- <div class="simple-links"><a class="simple-link" href="/archive.html"><b>Stream Wallet</b><span>محفوظ مؤقتاً — لا استقبال مدفوعات</span></a><a class="simple-link" href="/archive.html"><b>Stream Sales</b><span>محفوظ مؤقتاً — بانتظار مزود الدفع</span></a><a class="simple-link" href="/archive.html"><b>سجل النسخ</b><span>ملفات المشروع وسجل الاستعادة</span></a></div>
-</section>
 
-<section class="nfm-contact-panel" id="nogoum-news-hub">
- <h2>قطاع أخبار نجوم FM داخل MyMusic</h2>
- <p>أقسام منفصلة تقود إلى أرشيف المحطة ومحتواها الأصلي. تحديث الأخبار والصور والفيديو داخل MyMusic تلقائيًا ينتظر تزويدنا بتغذية رسمية أو API وموافقة كتابية على العرض وإعادة الاستخدام.</p>
- <div class="nfm-social">
-  <a href="https://www.nogoumfm.net/news/" target="_blank" rel="noopener">كل أخبار نجوم FM</a>
-  <a href="https://www.nogoumfm.net/?s=%D9%81%D9%86" target="_blank" rel="noopener">فن ونجوم</a>
-  <a href="https://www.nogoumfm.net/?s=%D8%B3%D9%8A%D9%86%D9%85%D8%A7" target="_blank" rel="noopener">سينما</a>
-  <a href="https://www.nogoumfm.net/?s=%D8%B1%D9%8A%D8%A7%D8%B6%D8%A9" target="_blank" rel="noopener">رياضة</a>
-  <a href="https://www.nogoumfm.net/?s=%D9%85%D9%88%D8%B3%D9%8A%D9%82%D9%89" target="_blank" rel="noopener">موسيقى وإصدارات</a>
-  <a href="https://www.nogoumfm.net/media/videos" target="_blank" rel="noopener">الفيديوهات الرسمية</a>
-  <a href="https://www.nogoumfm.net/?s=%D9%86%D8%AC%D9%88%D9%85%20%D8%B1%D9%8A%D9%83%D9%88%D8%B1%D8%AF%D8%B2" target="_blank" rel="noopener">نجوم ريكوردز</a>
-  <a href="https://www.nogoumfm.net/?s=%D9%85%D9%8A%D9%88%D8%B2%D9%8A%D9%83%20%D9%87%D8%A8" target="_blank" rel="noopener">ميوزيك هب</a>
- </div>
- <p class="nfm-login-status">الصور والفيديوهات الحية غير مستنسخة هنا قبل الترخيص. الروابط تفتح صفحات نجوم FM الرسمية مباشرة، ولا تُعرض صور المحطة داخل MyMusic دون إذن.</p>
-</section>
-<section class="nfm-contact-panel" id="nogoum-contact">
- <h2>التواصل مع نجوم FM — رسائل فقط</h2>
- <p>استخدم الرسائل الخاصة أو البريد الرسمي. لا يوجد نموذج اتصال هاتفي أو اتصال صوتي ضمن هذه الصفحة.</p>
- 
-<div class="nfm-social" aria-label="قنوات نجوم FM الرسمية للرسائل والمتابعة">
-<a href="https://m.me/nogoumfm" target="_blank" rel="noopener">رسالة Facebook</a>
-<a href="https://ig.me/m/nogoumfm" target="_blank" rel="noopener">رسالة Instagram</a>
-<a href="mailto:socialmedia@nrp.net.eg">رسالة البريد الرسمي</a>
-<a href="https://x.com/nogoumfm" target="_blank" rel="noopener">حساب X الرسمي</a>
-<a href="https://www.youtube.com/@NogoumFM" target="_blank" rel="noopener">قناة YouTube الرسمية</a>
-<a href="https://www.tiktok.com/@nogoumfm" target="_blank" rel="noopener">TikTok الرسمي</a>
-<a href="https://www.nogoumfm.net/contact-us/" target="_blank" rel="noopener">صفحة التواصل الرسمية</a>
-</div>
- <h3>رسالة عبر MyMusic</h3>
- <p>يمكنك إرسال طلب مكتوب عبر النموذج. يُحفظ في حساب مالك MyMusic على Jotform ولا يصل تلقائيًا إلى المحطة قبل اعتماد مستلم رسمي منها.</p>
- <a class="btn" href="https://form.jotform.com/263536032307047" target="_blank" rel="noopener">افتح نموذج رسالة نجوم FM</a>
-</section>
-<section class="nfm-contact-panel" id="nogoum-access"><h2>الدخول والحسابات</h2><div class="nfm-wordmark" aria-label="علامة نصية تعريفية وليست الشعار الرسمي المعتمد"><b>نجوم</b> FM <small>100.6 • NOGOUM FM</small></div><p class="nfm-login-status"><b>تسجيل الدخول عبر نجوم FM وGoogle وFacebook وInstagram قيد الربط.</b><br>يتطلب ذلك موافقة المحطة على نظام العضوية وتوفير إعدادات OAuth الرسمية ومعرّفات التطبيقات وروابط العودة الآمنة. لا توجد جلسة دخول أو مصادقة مفعّلة الآن، ولن نطلب كلمة مرور حساباتك داخل MyMusic.</p></section>
-<footer class="footer">MyMusic — مجلة الموسيقى والفن والترفيه.<br>أخبار نجوم FM في هذه الصفحة تلخص مواد منشورة على موقع المحطة الرسمي وتربط إلى المصدر الأصلي. لا تعني هذه المساحة وجود شراكة أو اعتماد رسمي. حقوق الصور والتسجيلات والعلامات لأصحابها.<br><a href="/archive.html">أرشيف Stream Wallet وStream Sales</a> · <a href="https://www.nogoumfm.net/" target="_blank" rel="noopener">Nogoum FM الرسمي</a></footer>
-</main><section class="wrap section"><h2>الخصوصية والأمان</h2><div class="privacy-note">تُنقل بيانات طلب الإعلان عبر HTTPS وتُحفظ في حساب Jotform الخاص بمالك النموذج. لا تظهر الاستمارات في صفحات المجلة العامة. لا يمكن منح نجوم FM حق الاطلاع قبل اعتماد بريد رسمي للمحطة وربطه. لا ترسل كلمات مرور أو بيانات دفع. هذه معاينة تعاون مقترح وليست إعلانًا عن شراكة أو تفويض رسمي.</div></section>
-<!-- Legacy payment routes remain preserved for compatibility and future provider approval; intentionally not exposed in the active MyMusic magazine navigation: telecom-partners.html, embassy-services.html, payment-services.html, diplomatic-payments-entry. See /archive.html. -->
+
+<section class="section" id="member-access">
+ <div class="section-head"><div><h2>دخول الأعضاء</h2><p>MyMusic • نجوم FM 100.6</p></div></div>
+ <form class="member-login" aria-label="تسجيل دخول الأعضاء">
+  <label>البريد الإلكتروني<input type="email" name="email" autocomplete="username" placeholder="name@example.com" required></label>
+  <label>كلمة المرور<input type="password" name="password" autocomplete="current-password" placeholder="••••••••" required></label>
+  <button class="btn" type="button" disabled>تسجيل الدخول</button>
+ </form>
+</section>\n<footer class="footer">MyMusic <span>•</span> نجوم FM 100.6 — مجلة الراديو والفن والأخبار والفيديو.</footer>
+</main>
+
 <script>
 (()=>{'use strict';
 const buttons=[...document.querySelectorAll('[data-filter]')],cards=[...document.querySelectorAll('.news-card')],empty=document.getElementById('emptyState');
+
 buttons.forEach(button=>button.addEventListener('click',()=>{
  const filter=button.dataset.filter;let visible=0;
  buttons.forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
@@ -200,5 +95,5 @@ buttons.forEach(button=>button.addEventListener('click',()=>{
 }));
 })();
 </script>
-<script>if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('/mymusic-pwa-sw.js').catch(()=>{}));}</script></body>
+</body>
 </html>
