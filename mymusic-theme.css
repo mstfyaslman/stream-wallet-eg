@@ -1,0 +1,12 @@
+/* MyMusic brand palette: deep blue + dark navy + yellow */
+:root{color-scheme:dark;--mm-navy:#07152f;--mm-blue:#12305d;--mm-yellow:#ffd52a;--mm-text:#ffffff}
+html,body{background:var(--mm-navy)!important;color:var(--mm-text)!important}
+body{background-image:radial-gradient(ellipse at 10% 0%,var(--mm-blue) 0,transparent 38%)!important}
+header,.top,nav,.panel,.card,.hero,.hero-main,.hero-side,.news-card,.feature,.nfm-contact-panel,.section,.notice,.privacy-note,.footer,footer{background-color:var(--mm-navy)!important;border-color:var(--mm-blue)!important;color:var(--mm-text)!important}
+.panel,.card,.hero-main,.hero-side,.news-card,.feature,.nfm-contact-panel{background-image:linear-gradient(145deg,var(--mm-blue),var(--mm-navy))!important}
+h1,h2,h3,h4,.brand,.eyebrow,.section-head h2,.section-title,.meta,.tag.active{color:var(--mm-yellow)!important}
+a,.more,.simple-link b{color:var(--mm-yellow)!important}
+button,.btn,.button,[role=button]{background:var(--mm-yellow)!important;color:var(--mm-navy)!important;border-color:var(--mm-yellow)!important}
+.btn.ghost,.btn.secondary{background:transparent!important;color:var(--mm-yellow)!important;border-color:var(--mm-blue)!important}
+input,select,textarea{background:var(--mm-navy)!important;color:var(--mm-text)!important;border-color:var(--mm-blue)!important}
+hr,.divider{border-color:var(--mm-blue)!important}
