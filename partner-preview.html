@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#050b16">
+<meta name="description" content="معاينة MyMusic للشركاء والجهات الإعلامية — تجربة المجلة والأقسام والأدوات الإبداعية.">
+<meta name="robots" content="noindex,nofollow">
+<title>MyMusic | معاينة الشركاء</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}:root{color-scheme:dark;--bg:#050b16;--navy:#0b1b34;--panel:#102342;--line:#1b527d;--cyan:#27c6f2;--yellow:#f5d72a;--ink:#f4f8ff;--muted:#abc2d9}
+body{margin:0;background:radial-gradient(ellipse at 10% 0%,#0b3b65 0,transparent 34%),radial-gradient(ellipse at 95% 80%,#10264a 0,transparent 32%),var(--bg);color:var(--ink);font-family:Cairo,system-ui,sans-serif}
+.wrap{width:min(1100px,92%);margin:auto}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px 0;border-bottom:1px solid #183d65}.brand{font-size:27px;font-weight:900}.brand span{color:var(--cyan)}.top a{color:#aeeaff;text-decoration:none;font-size:13px}
+.hero{margin:24px 0;padding:clamp(24px,5vw,48px);border:1px solid #1674aa;border-radius:25px;background:linear-gradient(125deg,#0e3156,#09182e 70%);box-shadow:0 22px 70px #00152d80}
+.eyebrow{color:#65d9ff;font-size:11px;font-weight:900;letter-spacing:1px}.hero h1{font-size:clamp(32px,6vw,58px);line-height:1.2;margin:12px 0}.hero h1 span{color:var(--cyan)}.hero p{color:#c0d4e7;line-height:2;max-width:760px}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}.btn{border:1px solid #e7cb32;border-radius:11px;padding:11px 16px;text-decoration:none;font-weight:900;font-family:inherit;font-size:13px;cursor:pointer;background:linear-gradient(100deg,#1ba6d7,#2ac8f1);color:#031321}.btn.alt{background:linear-gradient(100deg,#f5d72a,#e7b71b);color:#111a29;border-color:#f5d72a}.btn.ghost{background:#ffffff08;border-color:#35678b;color:#eaf6ff}
+section{margin:28px 0}.head{margin-bottom:14px}.head h2{font-size:24px;margin:0}.head p{margin:4px 0;color:var(--muted);font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.card{border:1px solid #1b527d;border-radius:17px;padding:19px;background:linear-gradient(145deg,#102342,#09162b)}.card h3{margin:6px 0;font-size:19px}.card p{color:var(--muted);font-size:12px;line-height:1.9}.card a{color:#66dcff;text-decoration:none;font-weight:800;font-size:12px}
+.colors{display:flex;gap:8px;flex-wrap:wrap}.swatch{width:90px}.swatch i{display:block;height:34px;border-radius:8px;border:1px solid #ffffff22}.swatch small{display:block;color:#a9bfd6;margin-top:4px;font-size:10px}
+.list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.item{border:1px solid #1b527d;border-radius:13px;background:#0a1a30;padding:14px}.item b{display:block}.item small{color:var(--muted);line-height:1.8}
+.note{padding:14px;border-right:3px solid var(--yellow);background:#0b1b34;border-radius:10px;color:#c4d7e9;font-size:12px;line-height:2}
+footer{border-top:1px solid #183d65;margin-top:32px;padding:20px 0 35px;color:#91a9c2;font-size:11px;line-height:2}
+@media(max-width:650px){.grid,.list{grid-template-columns:1fr}.top{align-items:flex-start;flex-direction:column}.swatch{width:75px}}
+</style></head>
+<body><main class="wrap">
+<header class="top"><div class="brand">My<span>Music</span> ♫</div><a href="/">العودة إلى المجلة الرئيسية ↗</a></header>
+<section class="hero">
+<div class="eyebrow">PARTNER & MEDIA PREVIEW</div>
+<h1>مرحباً بكم في<br><span>MyMusic</span></h1>
+<p>معاينة تجربة مجلة رقمية للموسيقى والفن والترفيه، تجمع الأخبار والقصص والحوارات والمحتوى الصوتي والمرئي في واجهة تحريرية واحدة، مع صفحات مخصصة للاكتشاف ومساحة تحريرية لنجوم FM.</p>
+<div class="actions">
+<button class="btn alt" id="copyLink">نسخ رابط المعاينة</button>
+<button class="btn" id="shareLink">مشاركة المعاينة</button>
+<a class="btn ghost" href="/">فتح المجلة الرئيسية</a>
+</div>
+</section>
+<section><div class="head"><h2>استكشف أقسام المعاينة</h2><p>يمكن فتح كل قسم على حدة لمراجعة تجربة الاستخدام.</p></div>
+<div class="grid">
+<article class="card"><div class="eyebrow">EDITORIAL MAGAZINE</div><h3>المجلة الرئيسية</h3><p>الواجهة الرئيسية، الأخبار والقصص المختارة، المصادر، وأقسام الاكتشاف.</p><a href="/">فتح المجلة الرئيسية ↗</a></article>
+<article class="card"><div class="eyebrow">RADIO & PROGRAMS</div><h3>مساحة نجوم FM</h3><p>صفحة تحريرية مخصصة للمحطة وبرامجها ومحتواها المنشور، مع ربط بالمصادر الرسمية.</p><a href="/mymusic-nogoum.html">فتح مساحة نجوم FM ↗</a></article>
+<article class="card"><div class="eyebrow">MUSIC DISCOVERY</div><h3>دليل الموسيقى والفنانين</h3><p>تجربة استكشاف الفنانين والأعمال الموسيقية والتنقل بين الأقسام.</p><a href="/mymusic.html">فتح دليل الموسيقى ↗</a></article>
+<article class="card"><div class="eyebrow">VIDEO DISCOVERY</div><h3>اكتشاف الفيديو</h3><p>مساحة لاكتشاف القنوات والفيديوهات مع إبقاء المحتوى مرتبطاً بمصادره.</p><a href="/mymusic-youtube.html">فتح قسم الفيديو ↗</a></article>
+</div></section>
+<section><div class="head"><h2>هوية MyMusic البصرية</h2><p>ألوان المجلة المعتمدة في هذه المعاينة.</p></div>
+<div class="card"><div class="colors">
+<div class="swatch"><i style="background:#050b16"></i><small>أسود ليلي</small></div>
+<div class="swatch"><i style="background:#0b1b34"></i><small>كحلي غامق</small></div>
+<div class="swatch"><i style="background:#27c6f2"></i><small>أزرق سماوي</small></div>
+<div class="swatch"><i style="background:#f5d72a"></i><small>أصفر</small></div>
+<div class="swatch"><i style="background:#d94b55"></i><small>أحمر محدود ليوتيوب</small></div>
+</div></div></section>
+<section><div class="head"><h2>الأدوات الإبداعية</h2><p>روابط مباشرة للأدوات المستخدمة في تنظيم النماذج والتصميم.</p></div>
+<div class="grid">
+<article class="card"><div class="eyebrow">FORMS & SUBMISSIONS</div><h3>Jotform</h3><p>نماذج استقبال طلبات المحتوى والتعاون والملاحظات.</p><a href="https://form.jotform.com/263534595927067" target="_blank" rel="noopener">فتح بوابة Jotform ↗</a></article>
+<article class="card"><div class="eyebrow">CREATIVE DESIGN</div><h3>Canva</h3><p>مساحة تصميم المواد المرئية والأغلفة والعروض الخاصة بالمجلة.</p><a href="https://www.canva.com/d/mxemX0tijEljof2" target="_blank" rel="noopener">فتح تصميم MyMusic في Canva ↗</a></article>
+</div></section>
+<section><div class="head"><h2>مبادئ المحتوى والنشر</h2></div>
+<div class="list">
+<div class="item"><b>المصدر أولاً</b><small>روابط مباشرة إلى المصدر وتاريخ النشر واسم الناشر.</small></div>
+<div class="item"><b>احترام الحقوق</b><small>لا يُعاد نشر مواد محمية دون تصريح أو ترخيص مناسب.</small></div>
+<div class="item"><b>شفافية الشراكات</b><small>هذه معاينة للمناقشة؛ ولا تعني وجود شراكة أو اعتماد رسمي مسبق.</small></div>
+</div></section>
+<div class="note">هذه نسخة معاينة للمراجعة والتواصل مع الجهات الإعلامية والشركاء المحتملين. المحتوى والروابط التجريبية لا تمثل اتفاقاً أو تفويضاً، وأي تكامل مباشر أو استخدام لمواد مملوكة لجهة أخرى يتطلب موافقتها.</div>
+<footer>MyMusic — مجلة الموسيقى والفن والترفيه. <br>معاينة تعريفية عامة لا تعرض بيانات حساب أو معلومات شخصية أو مشاريع خاصة.</footer>
+</main>
+<script>
+(()=>{'use strict';
+const url=location.origin+'/partner-preview.html';
+const copy=async(text)=>{try{await navigator.clipboard.writeText(text);return true}catch(e){const t=document.createElement('textarea');t.value=text;document.body.appendChild(t);t.select();const ok=document.execCommand('copy');t.remove();return ok}};
+document.getElementById('copyLink').addEventListener('click',async()=>{const b=document.getElementById('copyLink');b.textContent=await copy(url)?'تم نسخ الرابط':'تعذر النسخ — انسخ الرابط من شريط العنوان';});
+document.getElementById('shareLink').addEventListener('click',async()=>{const data={title:'MyMusic — معاينة الشركاء',text:'ندعوكم لمراجعة معاينة MyMusic للمجلة الموسيقية والإعلامية:',url};if(navigator.share){try{await navigator.share(data)}catch(e){}}else{await copy(url);document.getElementById('shareLink').textContent='تم نسخ رابط المشاركة';}});
+})();
+</script></body></html>
