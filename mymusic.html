@@ -10,11 +10,24 @@
 :root{color-scheme:dark;--bg:#080a10;--panel:#111622;--panel2:#171e2b;--line:#293243;--red:#c9344d;--ink:#f4f5f8;--muted:#a6afbf}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Cairo,system-ui,sans-serif}a{color:#f08092}button,input,select,textarea{font:inherit}.wrap{width:min(1240px,94%);margin:auto;padding:20px 0 50px}.mast{display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid var(--line);padding:8px 0 17px}.brand{font-size:30px;font-weight:900}.brand b{color:var(--red)}.mast small,.muted{color:var(--muted)}.hero{padding:26px 0 18px}.hero h1{font-size:clamp(27px,5vw,48px);margin:0 0 8px;line-height:1.35}.hero p{max-width:850px;color:var(--muted);line-height:2;margin:0}.nav{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}.nav button,.btn{border:1px solid var(--line);background:var(--panel2);color:var(--ink);padding:9px 14px;border-radius:10px;cursor:pointer;font-weight:700}.nav button.active,.btn.main{background:var(--red);border-color:var(--red)}.section{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;margin:13px 0}.section h2{margin:0 0 5px;font-size:21px}.muted{font-size:13px;line-height:1.85}.tools{display:flex;gap:8px;flex-wrap:wrap;margin:13px 0}.tools input,.tools select,.translate textarea{background:#090e18;color:var(--ink);border:1px solid #374256;border-radius:9px;padding:10px;min-width:0}.tools input{flex:1;min-width:170px}.tools select{min-width:140px}.letters{display:flex;flex-wrap:wrap;gap:5px;margin:12px 0}.letters button{background:#0b111b;color:var(--ink);border:1px solid var(--line);border-radius:7px;min-width:31px;padding:5px;cursor:pointer}.letters button.active{background:var(--red)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin-top:13px}.tile{background:#0b1019;border:1px solid var(--line);border-radius:12px;padding:13px;min-width:0}.tile h3{font-size:15px;margin:0 0 4px;overflow-wrap:anywhere}.tile p{margin:3px 0}.tile button{margin-top:8px}.state{background:#0a1019;border-right:3px solid var(--red);padding:9px 12px;border-radius:7px;color:var(--muted);font-size:12px;margin:10px 0}.hidden{display:none}.player{width:100%;margin-top:12px}.video{width:100%;max-height:510px;background:#000;border-radius:11px;margin-top:12px}.feature{display:grid;grid-template-columns:1.2fr 1fr;gap:12px}.feature .tile{min-height:130px}.profile{display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap}.profile img{width:104px;height:104px;object-fit:cover;border-radius:12px;background:#202735}.profilebody{flex:1;min-width:220px}.translate textarea{width:100%;min-height:115px;margin-top:10px}.subtitle{background:#080b12;border:1px solid var(--line);border-radius:9px;padding:13px;margin-top:10px;white-space:pre-wrap;line-height:1.9}.foot{text-align:center;color:#778195;font-size:12px;padding:20px}.tag{font-size:11px;color:#c4ccda;border:1px solid #3a4558;border-radius:30px;padding:2px 8px}
 @media(max-width:650px){.feature{grid-template-columns:1fr}.section{padding:14px}.brand{font-size:25px}.mast small{font-size:11px}}
+</style><style id="mymusic-nogoum-yellow-navy">
+:root{color-scheme:dark;--bg:#071a33;--panel:#0a2140;--panel2:#102b50;--line:#ffd21a;--red:#ffd21a;--wine:#071a33;--ink:#ffd21a;--muted:#e8d36a;--soft:#ffd21a}
+html,body{background:#071a33!important;background-image:none!important;color:#ffd21a!important}
+body,body *{color:#ffd21a!important;border-color:#ffd21a!important;box-shadow:none!important}
+body *{background-image:none!important}
+body,.wrap,.top,.mast,.hero,.hero-main,.hero-side,.panel,.section,.card,.news-card,.side-story,.feature,.radio,.tab-panel,.tabs,.nav,.topnav,.theme-tools,.footer,.foot{background-color:#071a33!important}
+button,.btn,.pill,.tag,.nav a,.nav button,.topnav a,.actions a{background:#102b50!important;color:#ffd21a!important;border:1px solid #ffd21a!important}
+button:hover,.btn:hover,.pill:hover,.nav button.active,.tag.active{background:#ffd21a!important;color:#071a33!important}
+input,select,textarea{background:#071a33!important;color:#ffd21a!important;border:1px solid #ffd21a!important}
+::placeholder{color:#d9c35c!important;opacity:1}
+.brand,.brand b,.brand-partner,.eyebrow,.meta,.more{color:#ffd21a!important}
+a{color:#ffd21a!important}
+img,video,iframe{background:transparent!important}
 </style></head>
 <body><main class="wrap">
-<header class="mast"><div class="brand">My<b>Music</b> ♫</div><small>المجلة الموسيقية العالمية</small></header>
+<header class="mast"><div class="brand">MyMusic <b class="brand-partner">نجوم FM 100.6</b></div><small>مجلة الموسيقى والفن</small></header>
 <section class="hero"><h1>اكتشف صوت العالم</h1><p>دليل الفنانين حسب الحروف والدول، حكايات الموسيقى وأخبار الفنانين، واكتشاف الأغاني والفيديوهات. استمتع بما يتاح تشغيله قانونياً داخل MyMusic، واقرأ الترجمة دون مغادرة المجلة.</p></section>
-<nav class="nav" aria-label="أقسام المجلة"><button class="active" data-tab="artists">دليل الفنانين</button><a class="btn" href="/mymusic-nogoum.html" style="text-decoration:none">مساحة نجوم FM</a><button data-tab="discover">اكتشف الموسيقى</button><button data-tab="news">أخبار الفن</button><button data-tab="player">المشغل والترجمة</button><button data-tab="library">مكتبتي</button></nav>
+<nav class="nav" aria-label="أقسام المجلة"><button class="active" data-tab="artists">دليل الفنانين</button><a class="btn" href="/mymusic-nogoum.html" style="text-decoration:none">الراديو • نجوم FM 100.6</a><button data-tab="discover">اكتشف الموسيقى</button><button data-tab="news">أخبار الفن</button><button data-tab="player">المشغل والترجمة</button><button data-tab="library">مكتبتي</button></nav>
 
 <section id="artists" class="section page"><h2>دليل الفنانين حول العالم</h2><p class="muted">تصفح الفنانين أبجدياً، أو صفِّ النتائج بالدولة. افتح بطاقة الفنان لعرض بياناته وأعماله المسجلة في الدليل.</p>
 <div class="tools"><select id="country" aria-label="الدولة"><option value="">كل الدول</option></select><input id="artistQuery" type="search" placeholder="ابحث باسم الفنان"><button class="btn main" id="artistSearch">بحث</button></div>
@@ -38,7 +51,7 @@
 
 <section id="library" class="section page hidden"><h2>مكتبتي الخاصة</h2><p class="muted">ملفات الصوت والفيديو التي تختارها تعمل محلياً على جهازك، ولا تُرفع تلقائياً إلى الموقع.</p><div id="localList" class="grid"></div><div class="state">يمكنك إضافة الملفات من قسم المشغل.</div></section>
 <div class="state">حقوق المحتوى: يعتمد الدليل على بيانات فهرسة عامة، والتشغيل على معاينات أو ملفات ومصادر تسمح بالاستخدام. لا يوفّر MyMusic نسخاً غير مرخصة من الأغاني أو الفيديوهات.</div>
-<footer class="foot">MyMusic — مجلة الموسيقى والفنانين حول العالم.</footer>
+<footer class="foot">MyMusic • نجوم FM 100.6 — الموسيقى والفن والأخبار.</footer>
 </main>
 <script>
 (()=>{'use strict';
