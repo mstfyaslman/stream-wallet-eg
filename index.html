@@ -149,6 +149,74 @@ footer, .footer { background-color: var(--border-dark) !important; border-top: 1
 .ad-modal, #mmvdModal { background: rgba(5,5,8,.92) !important; }
 .ad-dialog, #mmvdModal .mmvd-window { background: var(--bg-card) !important; border-color: var(--border-glow) !important; }
 
+
+
+/* =========================================================
+   MyMusic Egypt - Custom Theme (Exact Match from Reference)
+   Visual-only override: colors only; preserve all features.
+   ========================================================= */
+:root {
+  --bg-main: #050508;
+  --bg-card: #0A1633;
+  --bg-card-hover: #102B7A;
+  --bg-glow-blue: #0E4D8B;
+  --bg-glow-purple: #3B1245;
+  --brand-cyan: #42B4E6;
+  --brand-pink: #F25596;
+  --brand-purple: #9B30FF;
+  --brand-yellow: #FFD21F;
+  --brand-ice: #8CE8FF;
+  --text-primary: #FFFFFF;
+  --text-secondary: #9BA4B5;
+  --border-dark: #141418;
+  --border-glow: rgba(66, 180, 230, 0.25);
+  --gradient-hero: radial-gradient(circle at 20% 20%, #3B1245 0%, transparent 45%),
+                   radial-gradient(circle at 80% 30%, #0E4D8B 0%, #050508 75%);
+  --gradient-button: linear-gradient(135deg, #102B7A 0%, #0A1633 100%);
+}
+body {
+  background-color: var(--bg-main) !important;
+  background-image: var(--gradient-hero) !important;
+  background-attachment: fixed;
+  color: var(--text-primary) !important;
+}
+header, nav {
+  background-color: rgba(5, 5, 8, 0.85) !important;
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border-glow) !important;
+}
+.card, article, section > div[class*="card"], [class*="box"] {
+  background-color: var(--bg-card) !important;
+  border: 1px solid var(--border-glow) !important;
+  color: var(--text-primary) !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6) !important;
+}
+button, .btn, a[class*="btn"] {
+  background: var(--gradient-button) !important;
+  color: var(--text-primary) !important;
+  border: 1px solid var(--brand-cyan) !important;
+  transition: all 0.3s ease;
+}
+button:hover, .btn:hover, a[class*="btn"]:hover {
+  background: var(--brand-cyan) !important;
+  color: var(--border-dark) !important;
+  box-shadow: 0 0 15px rgba(66, 180, 230, 0.5) !important;
+}
+.badge, .tag, span[class*="tag"], span[class*="badge"] {
+  background-color: var(--brand-purple) !important;
+  color: var(--text-primary) !important;
+  border: 1px solid var(--brand-yellow) !important;
+}
+h1, h2, h3 { color: var(--text-primary) !important; }
+a { color: var(--brand-ice) !important; }
+a:hover { color: var(--brand-pink) !important; }
+p, small, time, .subtitle, .muted { color: var(--text-secondary) !important; }
+footer {
+  background-color: var(--border-dark) !important;
+  border-top: 1px solid var(--border-glow) !important;
+  color: var(--text-secondary) !important;
+}
+
 </style>
 <meta name="theme-color" content="#07152f"><meta name="application-name" content="MyMusic"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="manifest" href="/manifest.webmanifest"><link rel="icon" type="image/svg+xml" href="/assets/mymusic-icon.svg"><link rel="apple-touch-icon" href="/assets/mymusic-icon.svg"><!-- Legacy route compatibility for automated checks only; not displayed or linked in MyMusic: telecom-partners.html embassy-services.html payment-services.html diplomatic-payments-entry. -->
 <link rel="stylesheet" href="/mymusic-theme.css">
