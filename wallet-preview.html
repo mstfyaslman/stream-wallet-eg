@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080a10">
+<title>Meta Wallet — تصور مقترح للعرض على Meta</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#080a10;--panel:#101522;--panel2:#151d2d;--line:#273149;--text:#f5f6fa;--muted:#a8b0c1;--red:#9e1834;--red2:#d12b4b;--blue:#243e68;--green:#4ac28b;--radius:20px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 82% -10%,#20243a 0,transparent 38%),var(--bg);color:var(--text);font-family:Cairo,system-ui,sans-serif;line-height:1.7}
+button,a{font:inherit}a{color:inherit;text-decoration:none}.shell{width:min(1240px,94%);margin:auto}
+.top{position:sticky;top:0;z-index:10;background:#090c14ed;backdrop-filter:blur(14px);border-bottom:1px solid #252d40}.topin{height:76px;display:flex;align-items:center;justify-content:space-between;gap:18px}.brand{display:flex;align-items:center;gap:12px;font-weight:800;font-size:20px}.mark{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(145deg,#1d3155,#101827);border:1px solid #3b4b6b;color:#fff;font-size:30px;line-height:1}.brand small{display:block;font-size:10px;color:var(--muted);font-weight:500;margin-top:-5px}.links{display:flex;gap:8px;flex-wrap:wrap}.links a{padding:8px 12px;border-radius:12px;color:#c1c8d6;font-size:12px}.links a:hover{background:#20283a;color:white}.user{width:40px;height:40px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;background:#161d2b}
+.notice{margin:18px auto 0;padding:10px 14px;border:1px solid #60404b;background:#24131b;color:#f2cbd4;border-radius:12px;font-size:11px;text-align:center}
+.hero{margin:20px auto 24px;padding:30px;border-radius:26px;border:1px solid #34405a;background:linear-gradient(115deg,#101a2d 0%,#121827 58%,#29121c 100%);display:grid;grid-template-columns:1.1fr .9fr;gap:24px;align-items:center;overflow:hidden;position:relative}.eyebrow{color:#e8a8b6;font-size:12px;font-weight:700}.hero h1{font-size:clamp(28px,4vw,46px);line-height:1.25;margin:10px 0}.hero p{color:#c0c7d4;font-size:14px;max-width:650px}.hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}.btn{border:0;cursor:pointer;padding:11px 18px;border-radius:12px;background:var(--red);color:white;font-weight:700;font-size:12px;display:inline-flex;align-items:center;justify-content:center;gap:7px}.btn:hover{background:var(--red2)}.btn.alt{background:#202b40;border:1px solid #3b4b68}.btn.small{padding:8px 12px;font-size:11px}.wallet-art{min-height:210px;display:grid;place-items:center}.wallet-card{width:min(330px,100%);padding:24px;border-radius:24px;background:linear-gradient(145deg,#1b2b47,#101827 65%,#321522);border:1px solid #64708a;box-shadow:0 24px 70px #0009;transform:rotate(-4deg)}.wallet-card .infinity{font-size:46px;color:#e6eaf2}.wallet-card strong{display:block;font-size:20px}.wallet-card span{font-size:11px;color:#c0c8d6}.chip{display:inline-block;border:1px solid #8c6571;border-radius:8px;padding:3px 8px;font-size:9px;color:#f3c5d0;margin-top:20px}
+.section{margin:26px auto}.heading{display:flex;align-items:end;justify-content:space-between;gap:12px;margin-bottom:14px}.heading h2{font-size:21px;margin:0}.heading p{font-size:11px;color:var(--muted);margin:3px 0 0}.muted{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.panel{background:linear-gradient(145deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:var(--radius);padding:17px}.balance{grid-column:span 2;background:linear-gradient(130deg,#1b2941,#111827);position:relative;overflow:hidden}.balance:after{content:"";position:absolute;width:180px;height:180px;border:1px solid #ffffff14;border-radius:50%;left:-60px;top:-80px;box-shadow:0 0 0 25px #ffffff08,0 0 0 50px #ffffff05}.label{font-size:11px;color:#c1c9d7}.amount{font-size:32px;font-weight:800;direction:ltr;text-align:right;margin:4px 0}.demo{font-size:9px;color:#e8c3cb;border:1px solid #704552;border-radius:20px;padding:3px 8px;display:inline-block}.actions{grid-column:span 2;display:grid;grid-template-columns:repeat(4,1fr);gap:9px}.action{border:1px solid var(--line);background:#101827;border-radius:15px;padding:14px 8px;text-align:center;cursor:pointer;color:#e8edf6;font-size:11px}.action:hover{border-color:#8e3449;background:#211722}.action i{font-style:normal;font-size:22px;display:block;margin-bottom:4px}
+.shop-banner{display:grid;grid-template-columns:1fr auto;gap:20px;align-items:center;background:linear-gradient(110deg,#2a101b,#17243a 75%);border:1px solid #663347;border-radius:22px;padding:22px}.shop-banner h3{font-size:23px;margin:4px 0}.shop-banner p{color:#c3c9d5;font-size:12px;margin:0}.bag{font-size:66px;filter:drop-shadow(0 8px 15px #0008)}
+.store-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.store{padding:16px;text-align:center;min-height:130px}.store .ico{font-size:29px}.store b{display:block;font-size:13px}.store span{font-size:10px;color:var(--muted)}
+.offer-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.offer{overflow:hidden;padding:0}.offer-art{height:110px;background:linear-gradient(130deg,#3b1423,#1a2b48);display:grid;place-items:center;font-size:42px}.offer:nth-child(2) .offer-art{background:linear-gradient(130deg,#1a2741,#29344a)}.offer:nth-child(3) .offer-art{background:linear-gradient(130deg,#3a1c22,#30263a)}.offer-body{padding:14px}.offer-body b{font-size:13px}.offer-body p{font-size:10px;color:var(--muted);margin:5px 0 10px}
+.marketing{display:grid;grid-template-columns:1fr 1fr;gap:12px}.marketing .panel{min-height:190px}.socials{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}.social{background:#0b111d;border:1px solid #35405a;padding:8px 12px;border-radius:12px;font-size:11px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.step b{font-size:13px}.step p{font-size:10px;color:var(--muted);margin:5px 0 0}.step .num{width:28px;height:28px;display:grid;place-items:center;border-radius:9px;background:#3a1825;color:#f0b9c5;margin-bottom:10px;font-weight:800}
+.footer{border-top:1px solid var(--line);padding:24px 0 36px;text-align:center;color:var(--muted);font-size:10px}.footer strong{color:#e4e8f0}
+.modal{position:fixed;inset:0;background:#000a;display:none;place-items:center;z-index:30;padding:18px}.modal.open{display:grid}.dialog{width:min(440px,100%);background:#111827;border:1px solid #46516a;border-radius:20px;padding:22px;box-shadow:0 25px 80px #000b}.dialog h3{margin:0 0 8px}.dialog p{font-size:12px;color:#c2c9d5}.close{float:left;background:#222c3f;color:white;border:0;border-radius:9px;padding:5px 10px;cursor:pointer}
+@media(max-width:850px){.hero{grid-template-columns:1fr}.wallet-art{min-height:160px}.grid{grid-template-columns:repeat(2,1fr)}.balance,.actions{grid-column:span 2}.store-grid{grid-template-columns:repeat(2,1fr)}.links a{font-size:10px;padding:6px}.topin{height:auto;min-height:68px}.user{display:none}}
+@media(max-width:560px){.brand{font-size:15px}.brand small{font-size:9px}.mark{width:36px;height:36px}.links{max-width:55%;justify-content:flex-end}.links a{padding:5px 7px;font-size:9px}.hero{padding:20px}.hero h1{font-size:29px}.hero p{font-size:12px}.grid{gap:8px}.panel{padding:13px}.actions{grid-template-columns:repeat(2,1fr)}.balance,.actions{grid-column:span 2}.amount{font-size:27px}.shop-banner{grid-template-columns:1fr}.bag{display:none}.offer-grid,.marketing,.steps{grid-template-columns:1fr}.heading h2{font-size:18px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="shell topin">
+<a class="brand" href="#home"><span class="mark">∞</span><span>Meta Wallet<small>تصور مقترح لمنظومة دفع وتسوق</small></span></a>
+<nav class="links"><a href="#wallet">المحفظة</a><a href="#shopping">التسوق</a><a href="#marketing">التسويق</a><a href="#joint-model">الشراكة</a><a href="#journey">طريقة الاستخدام</a><a href="#security">الأمان</a></nav>
+<div class="user" aria-label="حساب تجريبي">👤</div>
+</div></header>
+<main class="shell" id="home">
+<div class="notice">نموذج تصوري غير رسمي للعرض على Meta — ليس خدمة مالية متاحة، ولا توجد شراكة أو موافقة أو ترخيص معلن حتى الآن.</div>
+<section class="hero">
+<div><div class="eyebrow">تجربة موحدة عبر الويب والهاتف • تشغيل مشترك</div><h1>ادفع. تسوّق. روّج لمتجرك.<br><span style="color:#e8b7c3">كل ذلك في تجربة واحدة.</span></h1>
+<p>مقترح لمحفظة رقمية تعمل من الموقع والهواتف، وتجمع الدفع والتسوق والتسويق. يتولى الشريك المالي المرخّص الخدمات المالية، بينما يدير مالك المشروع تجربة المنصة والتجارة والتسويق وفق عقد يحدد المسؤوليات والحقوق.</p>
+<div class="hero-actions"><a class="btn" href="#shopping">اكتشف التسوق ←</a><a class="btn alt" href="#marketing">حلول التجار والإعلانات</a></div></div>
+<div class="wallet-art"><div class="wallet-card"><div class="infinity">∞</div><strong>Meta Wallet</strong><span>PAYMENTS • SHOPPING • BUSINESS</span><div class="chip">CONCEPT PRESENTATION</div></div></div>
+</section>
+<section class="section grid" id="wallet">
+<div class="panel balance"><div class="label">واجهة رصيد توضيحية — لا يوجد رصيد حقيقي</div><div class="amount">0.00 <small style="font-size:13px">EGP</small></div><span class="demo">وضع العرض التجريبي</span><p class="muted" style="font-size:10px;margin:12px 0 0">تُعرض الأرصدة الفعلية فقط بعد ربط الخدمة بمؤسسة مالية مرخصة وتفعيل حساب العميل.</p></div>
+<div class="actions">
+<button class="action" data-action="إضافة أموال"><i>＋</i>إضافة أموال</button><button class="action" data-action="إرسال أموال"><i>➤</i>إرسال أموال</button><button class="action" data-action="دفع QR"><i>▦</i>دفع QR</button><button class="action" data-action="سجل العمليات"><i>↻</i>سجل العمليات</button>
+</div>
+</section>
+<section class="section" id="shopping">
+<div class="heading"><div><h2>سوق داخل المحفظة</h2><p>اكتشاف المنتجات والعروض والشراء من متاجر مشاركة</p></div><span class="demo">التسوق محور أساسي</span></div>
+<div class="shop-banner"><div><div class="eyebrow">تسوّق من مكان واحد</div><h3>اكتشف المتاجر والعروض المميزة</h3><p>تصفح المنتجات، قارن العروض، وادفع من خلال مزود الدفع المعتمد عند إطلاق الخدمة.</p><div class="hero-actions"><button class="btn" data-action="فتح السوق">ابدأ التسوق الآن</button></div></div><div class="bag">🛍️</div></div>
+<div class="store-grid" style="margin-top:12px">
+<div class="panel store"><div class="ico">🛒</div><b>متاجر إلكترونية</b><span>منتجات متنوعة وعروض</span></div>
+<div class="panel store"><div class="ico">👗</div><b>الأزياء والجمال</b><span>تسوق من علامات مشاركة</span></div>
+<div class="panel store"><div class="ico">📱</div><b>الإلكترونيات</b><span>أجهزة وإكسسوارات</span></div>
+<div class="panel store"><div class="ico">🏠</div><b>المنزل والحياة</b><span>احتياجات يومية</span></div>
+</div>
+</section>
+<section class="section" id="offers">
+<div class="heading"><div><h2>عروض ترويجية</h2><p>مساحات إعلانية واضحة وموسومة، بموافقة المستخدم</p></div></div>
+<div class="offer-grid">
+<article class="panel offer"><div class="offer-art">🎧</div><div class="offer-body"><b>عروض التقنية والصوتيات</b><p>حملات من المتاجر المشاركة — تفاصيل العرض تظهر عند فتحه.</p><button class="btn small" data-action="عرض عروض التقنية">شاهد العرض</button></div></article>
+<article class="panel offer"><div class="offer-art">👟</div><div class="offer-body"><b>اختيارات الموضة</b><p>اكتشف منتجات جديدة وتخفيضات يقدمها التجار.</p><button class="btn small" data-action="عرض عروض الموضة">اكتشف المنتجات</button></div></article>
+<article class="panel offer"><div class="offer-art">🎁</div><div class="offer-body"><b>مكافآت وعروض الشركاء</b><p>مزايا ترويجية وفق شروط معلنة وواضحة.</p><button class="btn small" data-action="عرض مكافآت الشركاء">اعرف المزيد</button></div></article>
+</div>
+</section>
+<section class="section" id="marketing">
+<div class="heading"><div><h2>مركز التسويق للتجار</h2><p>حوّل المحفظة إلى قناة نمو للمشروعات والمتاجر</p></div></div>
+<div class="marketing">
+<div class="panel"><div class="eyebrow">للتاجر وصاحب النشاط</div><h3>اعرض منتجاتك لجمهور مهتم</h3><p class="muted" style="font-size:11px">إنشاء واجهة متجر، إضافة المنتجات، إدارة الطلبات، متابعة المبيعات، وقياس أداء الحملات من لوحة واحدة.</p><div class="socials"><span class="social">متجري</span><span class="social">إدارة المنتجات</span><span class="social">تقارير الأداء</span></div><button class="btn small" data-action="فتح لوحة التاجر">لوحة التاجر</button></div>
+<div class="panel"><div class="eyebrow">قنوات الوصول والإعلان</div><h3>تكاملات تسويقية بموافقة الشركاء</h3><p class="muted" style="font-size:11px">إمكانية ربط الحملات والقنوات الإعلانية الرسمية بعد موافقات المنصات وتفعيل واجهاتها البرمجية.</p><div class="socials"><span class="social">Facebook</span><span class="social">Instagram</span><span class="social">WhatsApp Business</span><span class="social">Messenger</span></div><button class="btn small" data-action="إعداد حملة إعلانية">إعداد حملة تجريبية</button></div>
+</div>
+</section>
+
+<section class="section" id="joint">
+<div class="heading"><div><h2>كيف تعمل الشراكة المشتركة؟</h2><p>توزيع واضح للأدوار قبل تفعيل أي خدمة مالية</p></div><span class="demo">نموذج joint</span></div>
+<div class="marketing">
+<div class="panel"><div class="eyebrow">مالك المشروع / مشغّل المنصة</div><h3>إدارة تجربة المستخدم والتجارة</h3><p class="muted" style="font-size:11px">إدارة الموقع والواجهة المتوافقة مع الهاتف، حسابات العملاء والتجار على مستوى المنصة، عرض المتاجر والمنتجات، أدوات التسويق، الدعم غير المالي، وتحليلات النشاط المسموح بها.</p><div class="socials"><span class="social">الواجهة الرقمية</span><span class="social">السوق والتجار</span><span class="social">التسويق</span><span class="social">دعم المنصة</span></div></div>
+<div class="panel"><div class="eyebrow">البنك / مقدم خدمات الدفع المرخّص</div><h3>تشغيل الخدمات المالية</h3><p class="muted" style="font-size:11px">التحقق المالي المطلوب، فتح أو ربط الحساب المالي، تنفيذ الدفع والتحويل والاسترداد، إدارة التسوية والاعتراضات المالية، ومراقبة الاحتيال وفق الترخيص والعقد.</p><div class="socials"><span class="social">التحقق المالي</span><span class="social">الدفع والتحويل</span><span class="social">التسوية</span><span class="social">الامتثال</span></div></div>
+</div>
+<div class="panel" style="margin-top:12px"><b>ما الذي يجب أن يحسمه العقد المشترك؟</b><p class="muted" style="font-size:11px;margin-bottom:0">ملكية العلامة والبرمجيات والبيانات، مسؤوليات كل طرف، رسوم الخدمة وتقاسم الإيرادات، حماية البيانات، مستويات الخدمة، معالجة الشكاوى والنزاعات، التدقيق، التأمين والمسؤولية، مدة العقد وآلية الإنهاء ونقل الخدمة. لا يُفترض أي تقاسم أرباح أو ملكية قبل الاتفاق المكتوب.</p></div>
+</section>
+<section class="section" id="journey">
+<div class="heading"><div><h2>رحلة العميل والتاجر</h2><p>نفس الحساب والخدمات الأساسية على الويب والهاتف</p></div><span class="demo">Web + Mobile</span></div>
+<div class="steps">
+<div class="panel step"><div class="num">١</div><b>الدخول وإنشاء الحساب</b><p>يفتح العميل الموقع أو واجهة الهاتف، يختار حساب عميل أو تاجر، ويوافق على الشروط وسياسة الخصوصية.</p></div>
+<div class="panel step"><div class="num">٢</div><b>تفعيل المحفظة المالية</b><p>يُحوّل التحقق المالي إلى البنك أو مقدم الدفع عبر قناته الآمنة، ويُعرض وضع التفعيل بوضوح قبل استخدام أي خدمة.</p></div>
+<div class="panel step"><div class="num">٣</div><b>التسوق والدفع</b><p>يختار العميل منتجًا، يراجع السعر والرسوم وسياسة الاسترجاع، ثم ينتقل إلى صفحة دفع مستضافة لدى الشريك المالي.</p></div>
+<div class="panel step"><div class="num">٤</div><b>إدارة المتجر</b><p>يسجل التاجر بيانات نشاطه، يضيف المنتجات والأسعار والمخزون، ويتابع الطلبات من لوحة التاجر.</p></div>
+<div class="panel step"><div class="num">٥</div><b>الترويج والإعلانات</b><p>ينشئ التاجر حملة، يحدد الميزانية والجمهور والموافقة، وتُعرض الإعلانات بوضوح على أنها محتوى ترويجي.</p></div>
+<div class="panel step"><div class="num">٦</div><b>الطلبات والتسوية</b><p>يتابع العميل حالة الطلب، ويتولى الشريك المالي التسوية المالية للتاجر وفق جدول ورسوم العقد.</p></div>
+</div>
+</section>
+<section class="section" id="business-model">
+<div class="heading"><div><h2>قيمة متبادلة لجميع الأطراف</h2><p>نموذج تجاري مقترح يخضع للعقود والرسوم المعتمدة</p></div></div>
+<div class="steps">
+<div class="panel step"><div class="num">١</div><b>العميل</b><p>سهولة الدفع والتسوق، عروض ذات صلة، وتحكم واضح في البيانات والموافقات.</p></div>
+<div class="panel step"><div class="num">٢</div><b>التاجر والمعلن</b><p>قناة بيع وتسويق، أدوات ترويج، وبيانات أداء مجمعة وفق الخصوصية.</p></div>
+<div class="panel step"><div class="num">٣</div><b>الشركاء والمنصة</b><p>إيرادات محتملة من خدمات مرخصة ورسوم معلنة وخدمات تجارية وإعلانية بعقود واضحة.</p></div>
+</div>
+</section>
+
+<section class="section" id="joint-model">
+<div class="heading"><div><h2>كيف يعمل نموذج الشراكة المشتركة؟</h2><p>تقسيم واضح للمسؤوليات قبل بدء أي خدمة فعلية</p></div><span class="demo">Joint operating model</span></div>
+<div class="steps">
+<div class="panel step"><div class="num">١</div><b>مالك المنصة</b><p>يدير المنتج الرقمي وتجربة المستخدم والمتجر ولوحة التجار وخدمة العملاء غير المالية، وفق عقد يحدد الملكية والمسؤوليات.</p></div>
+<div class="panel step"><div class="num">٢</div><b>البنك / مقدم الدفع المرخص</b><p>يتولى التحقق المالي، وتنفيذ عمليات الدفع والتسوية والاسترداد والامتثال، ويستضيف صفحة الدفع أو يستخدم ترميزًا آمنًا للبطاقات.</p></div>
+<div class="panel step"><div class="num">٣</div><b>الشريك التقني والتسويقي</b><p>يوفر التكاملات والخدمات الإعلانية المتفق عليها فقط بعد موافقة مكتوبة وتفعيل واجهات الربط الرسمية.</p></div>
+</div>
+<div class="panel" style="margin-top:12px">
+<b>مبدأ أساسي لتجربة الدفع</b>
+<p class="muted" style="font-size:11px;margin-bottom:0">بيانات البطاقة تدخل مباشرة لدى مزود الدفع المرخص أو عبر صفحة دفع مستضافة منه. لا ينبغي أن تمر بيانات البطاقة الخام بخوادم المنصة أو تظهر لمالكها. يحدد التدقيق الأمني والعقد حدود البيانات التي يمكن للمنصة رؤيتها، مثل حالة العملية ورقم مرجعي ورصيد مستحق للتاجر.</p>
+</div>
+</section>
+<section class="section" id="journey">
+<div class="heading"><div><h2>رحلة الاستخدام من الهاتف والكمبيوتر</h2><p>حساب واحد وتجربة متسقة على الويب والهاتف</p></div><span class="demo">Both: Web + Mobile</span></div>
+<div class="marketing">
+<div class="panel"><div class="eyebrow">العميل</div><h3>ابدأ من أي جهاز وأكمل على جهاز آخر</h3><p class="muted" style="font-size:11px">١) إنشاء حساب والتحقق من الهوية حسب متطلبات الشريك المالي.<br>٢) ربط وسيلة دفع أو حساب لدى الشريك.<br>٣) تصفح المتاجر وإضافة المنتجات للسلة.<br>٤) مراجعة السعر والرسوم وسياسة الاسترجاع.<br>٥) الانتقال إلى صفحة الدفع الآمنة لدى المزود.<br>٦) استلام تأكيد الطلب والإيصال ومتابعة الشحنة.</p></div>
+<div class="panel"><div class="eyebrow">التاجر</div><h3>إدارة المتجر والحملات من لوحة واحدة</h3><p class="muted" style="font-size:11px">١) تسجيل النشاط والتحقق من بياناته.<br>٢) إضافة المنتجات والأسعار والمخزون.<br>٣) استقبال الطلبات وتحديث حالتها.<br>٤) اختيار حملة وميزانية ومدة وجمهور وفق سياسات المنصة.<br>٥) مراجعة النتائج والتسويات المالية لدى الشريك المرخص.</p></div>
+</div>
+</section>
+<section class="section" id="checkout">
+<div class="heading"><div><h2>شكل الدفع عند إتمام الشراء</h2><p>خطوات واضحة قبل اعتماد العملية — واجهة توضيحية فقط</p></div></div>
+<div class="steps">
+<div class="panel step"><div class="num">١</div><b>مراجعة الطلب</b><p>قيمة المنتجات، التوصيل، الضرائب والرسوم إن وجدت، واسم التاجر.</p></div>
+<div class="panel step"><div class="num">٢</div><b>الدفع لدى المزود</b><p>تحويل آمن إلى صفحة الشريك المرخص لإدخال بيانات الدفع والتحقق الإضافي عند الحاجة.</p></div>
+<div class="panel step"><div class="num">٣</div><b>تأكيد وتسوية</b><p>تعود للمنصة نتيجة العملية ورقمها المرجعي، ثم تتم التسوية للتاجر حسب اتفاق الشريك.</p></div>
+</div>
+</section>
+\n
+<section class="section" id="channels">
+<div class="heading"><div><h2>الدخول من الموقع والهاتف</h2><p>تصميم متجاوب كبداية، مع إمكانية تقديم تطبيق هاتف لاحقًا</p></div></div>
+<div class="marketing">
+<div class="panel"><div class="eyebrow">الموقع الإلكتروني</div><h3>تجربة كاملة من المتصفح</h3><p class="muted" style="font-size:11px">تسجيل الدخول، لوحة العميل، السوق، الدفع لدى الشريك، ولوحة التاجر. الواجهة تتكيف مع شاشة الكمبيوتر والتابلت والهاتف.</p></div>
+<div class="panel"><div class="eyebrow">الهاتف المحمول</div><h3>تجربة مهيأة للمس</h3><p class="muted" style="font-size:11px">واجهة هاتف متجاوبة، وإمكانية تثبيت نسخة ويب تقدم تجربة شبيهة بالتطبيق إذا تم إعداد PWA واختبارها. تطبيق Android أو iOS أصلي مرحلة منفصلة.</p></div>
+</div>
+</section>
+<section class="section" id="security">
+<div class="heading"><div><h2>الثقة والأمان من البداية</h2><p>التصميم يوضح المبادئ المطلوبة ولا يدّعي اعتمادًا لم يتم الحصول عليه</p></div></div>
+<div class="grid">
+<div class="panel"><b>🏦 جهة دفع مرخصة</b><p class="muted" style="font-size:10px">تنفيذ الخدمات المالية لدى الشريك المرخّص، مع إظهار جهة تقديم الخدمة وشروطها للعميل.</p></div>
+<div class="panel"><b>🔐 حماية البيانات</b><p class="muted" style="font-size:10px">تُرسل بيانات البطاقة مباشرة إلى صفحة الشريك المستضافة أو مسار ترميز معتمد؛ لا ينبغي أن تمر بيانات البطاقة الخام عبر خوادم المنصة.</p></div>
+<div class="panel"><b>🧾 شفافية الرسوم</b><p class="muted" style="font-size:10px">عرض الرسوم والشروط قبل التأكيد، وإيصالات وسجل عمليات واضح.</p></div>
+<div class="panel"><b>🛡️ تحكم المستخدم</b><p class="muted" style="font-size:10px">موافقة منفصلة للتسويق، إعدادات خصوصية، وإجراءات اعتراض ودعم.</p></div>
+</div>
+</section>
+</main>
+<footer class="footer"><div class="shell"><strong>Meta Wallet — Concept for Meta review</strong><br>تصميم تصوري مقدم للنقاش والاعتماد. لا يمثل منتجًا رسميًا أو شراكة قائمة أو ترخيصًا ماليًا. نموذج التشغيل المشترك المقترح لا يعني وجود شريك متعاقد حاليًا. جميع خدمات الدفع والإعلانات والتكاملات تتطلب موافقات وعقودًا منفصلة.</div></footer>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="dialog"><button class="close" id="close">إغلاق ×</button><h3 id="modalTitle">معاينة تجريبية</h3><p id="modalText">هذا زر توضيحي ضمن نموذج التصميم، ولا ينفذ معاملة مالية حقيقية.</p><button class="btn" id="ok">حسنًا</button></div></div>
+<script>
+const modal=document.getElementById('modal'),title=document.getElementById('modalTitle'),copy=document.getElementById('modalText');
+function showDemo(label){title.textContent=label;copy.textContent='هذه وظيفة استعراضية في نموذج التصميم فقط. لا يتم خصم أو تحويل أموال، ولا تُرسل بيانات شخصية أو مالية. تفعيل الوظيفة الفعلية يتطلب موافقات الشركاء وربطًا آمنًا بمزود مرخص.';modal.classList.add('open')}
+document.querySelectorAll('[data-action]').forEach(b=>b.addEventListener('click',()=>showDemo(b.dataset.action)));
+document.getElementById('close').addEventListener('click',()=>modal.classList.remove('open'));
+document.getElementById('ok').addEventListener('click',()=>modal.classList.remove('open'));
+modal.addEventListener('click',e=>{if(e.target===modal)modal.classList.remove('open')});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')modal.classList.remove('open')});
+</script>
+</body>
+</html>
