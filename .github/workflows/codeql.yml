@@ -1,5 +1,8 @@
 name: CodeQL Manual Deep Scan
 
+# GitHub's default CodeQL setup is enabled and owns automatic PR/push scanning.
+# This advanced configuration is intentionally manual-only to avoid duplicate
+# SARIF uploads and configuration conflicts with the default setup.
 on:
   workflow_dispatch:
 
