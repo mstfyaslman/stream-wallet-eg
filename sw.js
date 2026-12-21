@@ -1,5 +1,6 @@
-const CACHE_NAME = "mymusic-shell-v5";
-const CACHE_PREFIX = "mymusic-shell-";
+const CACHE_NAME = "mymusic-legacy-shell-v5";
+const CACHE_PREFIX = "mymusic-legacy-shell-";
+const LEGACY_CACHE_NAME = "mymusic-shell-v4";
 const APP_SHELL = ["/", "/manifest.json", "/icon.svg"];
 
 self.addEventListener("install", event => {
@@ -13,7 +14,7 @@ self.addEventListener("install", event => {
 self.addEventListener("activate", event => {
   event.waitUntil(
     caches.keys()
-      .then(keys => Promise.all(keys.filter(key => key.startsWith(CACHE_PREFIX) && key !== CACHE_NAME).map(key => caches.delete(key))))
+      .then(keys => Promise.all(keys.filter(key => (key.startsWith(CACHE_PREFIX) && key !== CACHE_NAME) || key === LEGACY_CACHE_NAME).map(key => caches.delete(key))))
       .then(() => self.clients.claim())
   );
 });
