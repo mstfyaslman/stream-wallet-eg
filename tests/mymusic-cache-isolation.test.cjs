@@ -34,3 +34,12 @@ test("public MyMusic pages identify the Nogoum FM area as an independent proposa
 test("PWA manifest presents MyMusic as an independent magazine", () => {
   assert.equal(manifest.name, "MyMusic • مجلة مستقلة");
 });
+
+const platformChoice = fs.readFileSync("platform-choice.html", "utf8");
+
+test("legacy platform entry points to MyMusic first and keeps Wallet separate", () => {
+  assert.match(platformChoice, /<title>MyMusic Egypt \| الصفحة الرئيسية<\/title>/);
+  assert.match(platformChoice, /href="\/">دخول MyMusic/);
+  assert.match(platformChoice, /href="https:\/\/streamwallet-eg\.com\//);
+  assert.match(platformChoice, /مشروع Stream Wallet المحفوظ/);
+});
