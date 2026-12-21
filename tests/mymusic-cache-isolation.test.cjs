@@ -29,6 +29,8 @@ test("public MyMusic pages identify the Nogoum FM area as an independent proposa
   assert.match(home, /ليست الموقع الرسمي للمحطة ولا تعلن عن شراكة أو تفويض/);
   assert.match(nogoumPage, /لا يمثل المحطة ولا يعلن عن شراكة أو اعتماد/);
   assert.doesNotMatch(home, /<span class="brand-nogoum">نجوم FM/);
+  assert.doesNotMatch(home, /حصري نجوم FM/);
+  assert.doesNotMatch(nogoumPage, /OFFICIAL RADIO PLAYER|حصري نجوم FM/);
 });
 
 test("PWA manifest presents MyMusic as an independent magazine", () => {
