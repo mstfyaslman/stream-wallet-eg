@@ -10,10 +10,12 @@ const nogoumPage = fs.readFileSync("mymusic-nogoum.html", "utf8");
 const manifest = JSON.parse(fs.readFileSync("manifest.webmanifest", "utf8"));
 
 test("MyMusic service workers only remove their own cache namespace", () => {
-  assert.match(myMusicWorker, /key\.startsWith\(CACHE_PREFIX\)/);
-  assert.match(legacyMyMusicWorker, /key\.startsWith\(CACHE_PREFIX\)/);
-  assert.doesNotMatch(myMusicWorker, /keys\.filter\(key\s*=>\s*key\s*!==\s*CACHE\)/);
-  assert.doesNotMatch(legacyMyMusicWorker, /keys\.filter\(key\s*=>\s*key\s*!==\s*CACHE_NAME\)/);
+  assert.match(myMusicWorker, /CACHE_PREFIX='mymusic-pwa-shell-'/);
+  assert.match(myMusicWorker, /key===LEGACY_CACHE/);
+  assert.match(legacyMyMusicWorker, /CACHE_PREFIX = "mymusic-legacy-shell-"/);
+  assert.match(legacyMyMusicWorker, /key === LEGACY_CACHE_NAME/);
+  assert.doesNotMatch(myMusicWorker, /CACHE_PREFIX='mymusic-shell-'/);
+  assert.doesNotMatch(legacyMyMusicWorker, /CACHE_PREFIX = "mymusic-shell-"/);
 });
 
 test("MyMusic workers do not cache same-origin API responses", () => {
