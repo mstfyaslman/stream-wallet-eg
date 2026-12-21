@@ -30,7 +30,7 @@ MyMusic منصة تحريرية وإبداعية مستقلة للموسيقى �
 - لا تعتبر وجود صفحة أو API دليلاً على أن الدفع أو مزود الخدمة معتمد أو مفعّل.
 - لا تغيّر أسرار Cloudflare أو إعدادات Webhook أو قواعد البيانات ضمن مهام تصميم MyMusic.
 - لا تحذف ملفات Wallet أو تنقلها إلى مستودع آخر قبل توثيق الروابط والاعتماديات وإنشاء نسخة استعادة والتحقق منها.
-- راجع `ARCHIVE-STREAM-WALLET-STREAM-SALES-AR.md` و`docs/MYMUSIC-P0-AUDIT.md` عند توفرهما في الفرع المعني.
+- راجع `ARCHIVE-STREAM-WALLET-STREAM-SALES-AR.md` و`docs/MYMUSIC-IMPLEMENTATION-STATUS-AR.md`.
 
 ## النشر على Cloudflare Pages
 
