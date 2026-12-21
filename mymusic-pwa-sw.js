@@ -1,5 +1,6 @@
-const CACHE='mymusic-shell-v2';
-const CACHE_PREFIX='mymusic-shell-';
+const CACHE='mymusic-pwa-shell-v2';
+const CACHE_PREFIX='mymusic-pwa-shell-';
+const LEGACY_CACHE='mymusic-shell-v1';
 const SHELL=['/','/mymusic-nogoum.html','/mymusic.html','/mymusic-youtube.html','/manifest.webmanifest','/assets/mymusic-icon.svg'];
 
 self.addEventListener('install',event=>{
@@ -9,7 +10,7 @@ self.addEventListener('install',event=>{
 self.addEventListener('activate',event=>{
   event.waitUntil(
     caches.keys()
-      .then(keys=>Promise.all(keys.filter(key=>key.startsWith(CACHE_PREFIX)&&key!==CACHE).map(key=>caches.delete(key))))
+      .then(keys=>Promise.all(keys.filter(key=>(key.startsWith(CACHE_PREFIX)&&key!==CACHE)||key===LEGACY_CACHE).map(key=>caches.delete(key))))
       .then(()=>self.clients.claim())
   );
 });
