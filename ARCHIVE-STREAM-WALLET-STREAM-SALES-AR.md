@@ -42,6 +42,7 @@
 
 ## روابط
 - [مستودع MyMusic](https://github.com/mstfyaslman/stream-wallet-eg)
-- [فرع النسخة الاحتياطية](https://github.com/mstfyaslman/stream-wallet-eg/tree/archive/pre-sales-platform-conversion-2026-12-13)
+- [الفرع المرجعي الجديد للحفظ](https://github.com/mstfyaslman/stream-wallet-eg/tree/archive/stream-wallet-preservation-2026-12-21)
+- [الفرع القديم الأسبق](https://github.com/mstfyaslman/stream-wallet-eg/tree/archive/pre-sales-platform-conversion-2026-12-13)
 - [خطة MyMusic](https://github.com/mstfyaslman/stream-wallet-eg/issues/122)
 - [تدقيق الحماية P0](https://github.com/mstfyaslman/stream-wallet-eg/pull/123)
