@@ -70,3 +70,50 @@
 #mmvdModal .mmvd-head{position:sticky;top:0;z-index:2}
 #mmvdModal .mmvd-head button{white-space:nowrap}
 @media(max-width:600px){#mmVisualDirectory .mmvd-region{font-size:.56rem;padding:2px 5px}#mmVisualDirectory .mmvd-body>button{min-width:0}}
+
+
+/* Palette-only override: keep all existing layout, gallery, modal and responsive rules. */
+#mmVisualDirectory{
+  background:var(--mm-navy,#07152f);
+  border-color:var(--mm-yellow,#ffd52a);
+  color:var(--mm-text,#ffffff);
+}
+#mmVisualDirectory .mmvd-card{
+  background:linear-gradient(145deg,var(--mm-blue,#12305d),var(--mm-navy,#07152f));
+  border-color:var(--mm-yellow,#ffd52a);
+}
+#mmVisualDirectory .mmvd-card:hover{border-color:var(--mm-yellow,#ffd52a)}
+#mmVisualDirectory .mmvd-body h3,
+#mmvdModal .mmvd-head h2{color:var(--mm-yellow,#ffd52a)}
+#mmVisualDirectory .mmvd-region{
+  background:var(--mm-navy,#07152f);
+  border-color:var(--mm-blue,#12305d);
+  color:var(--mm-text,#ffffff);
+}
+#mmVisualDirectory button,
+#mmvdModal button{
+  background:var(--mm-yellow,#ffd52a);
+  color:var(--mm-navy,#07152f);
+  border-color:var(--mm-yellow,#ffd52a);
+}
+#mmVisualDirectory .mmvd-ad,
+#mmvdModal .mmvd-ad{
+  background:var(--mm-navy,#07152f);
+  border-color:var(--mm-blue,#12305d);
+  color:var(--mm-text,#ffffff);
+}
+#mmvdModal{background:#000d}
+#mmvdModal .mmvd-window{
+  background:var(--mm-navy,#07152f);
+  border-color:var(--mm-yellow,#ffd52a);
+}
+#mmvdModal .mmvd-head{
+  background:var(--mm-blue,#12305d);
+  border-bottom-color:var(--mm-yellow,#ffd52a);
+}
+#mmvdModal .mmvd-gallery img,
+#mmvdModal .mmvd-frame{border-color:var(--mm-yellow,#ffd52a)}
+#mmvdModal .mmvd-frame{background:var(--mm-navy,#07152f)}
+#mmvdModal .mmvd-note{color:var(--mm-text,#ffffff)}
+#mmVisualDirectory button:focus-visible,
+#mmvdModal button:focus-visible{outline:2px solid var(--mm-text,#ffffff);outline-offset:2px}
