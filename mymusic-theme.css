@@ -10,3 +10,130 @@ button,.btn,.button,[role=button]{background:var(--mm-yellow)!important;color:va
 .btn.ghost,.btn.secondary{background:transparent!important;color:var(--mm-yellow)!important;border-color:var(--mm-blue)!important}
 input,select,textarea{background:var(--mm-navy)!important;color:var(--mm-text)!important;border-color:var(--mm-blue)!important}
 hr,.divider{border-color:var(--mm-blue)!important}
+
+
+/* =========================================================
+   MyMusic layout repair — home + Nogoum FM official area
+   Layout-only safeguards: retain existing colors, content and features.
+   ========================================================= */
+html{ -webkit-text-size-adjust:100%; text-size-adjust:100%; }
+body{ min-width:0; overflow-x:hidden; }
+.wrap, main, header, nav, section, article, .panel, .card,
+.hero, .hero-copy, .radio, .top, .toplinks, .topnav,
+.nfm-contact-panel, .official-content-grid, .official-content-card {
+  min-width:0;
+  max-width:100%;
+}
+h1,h2,h3,h4,p,small,strong,b,label,li,a,button,span,time {
+  overflow-wrap:anywhere;
+  word-break:normal;
+}
+h1,h2,h3,h4,p{line-height:1.55}
+p, .notice, .nfm-login-status, .privacy-note, .install-hint {
+  line-height:1.85;
+}
+.top, header.top {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:12px;
+}
+.brand, .brand-lockup, .nogo-co-brand {
+  min-width:0;
+  max-width:100%;
+  flex-wrap:wrap;
+  align-items:center;
+  line-height:1.5;
+}
+.topnav, .toplinks, .nfm-social, .share-row, .actions, .player-actions, .tabs {
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:8px;
+  min-width:0;
+  max-width:100%;
+}
+.topnav a, .toplinks a, .nfm-social a, .share-row a, .share-row button,
+.actions .btn, .player-actions .btn, .tabs button {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-height:40px;
+  max-width:100%;
+  white-space:normal;
+  text-align:center;
+  line-height:1.5;
+  padding:8px 12px;
+}
+.hero, .hero-main, .hero-side, .side-story, .radio, .dial,
+.section-head, .feature, .feature-list, .schedule, .grid,
+.news-grid, .simple-links, .official-content-grid {
+  min-width:0;
+}
+.news-body, .content-pad, .card, .side-story, .panel, .slot {
+  overflow-wrap:anywhere;
+}
+input, select, textarea, button {
+  max-width:100%;
+}
+input, select, textarea {
+  font-size:16px;
+  line-height:1.5;
+  min-height:42px;
+  padding:9px 11px;
+}
+textarea{min-height:110px;resize:vertical}
+iframe, .nfm-form-frame {
+  display:block;
+  width:100%;
+  max-width:100%;
+}
+.install-hint {
+  display:block;
+  width:fit-content;
+  max-width:100%;
+  white-space:normal;
+  text-align:center;
+  margin:10px 0;
+}
+:focus-visible {
+  outline:3px solid var(--mm-yellow,#ffd52a);
+  outline-offset:3px;
+}
+@media(max-width:760px){
+  .wrap{width:min(100% - 24px,100%);margin-inline:auto}
+  .top, header.top{align-items:stretch;flex-direction:column}
+  .brand-lockup{align-self:flex-start}
+  .topnav, .toplinks{width:100%;display:flex;flex-wrap:wrap;gap:7px}
+  .topnav a, .toplinks a{flex:1 1 auto}
+  .hero{grid-template-columns:minmax(0,1fr)}
+  .hero-side{grid-template-columns:minmax(0,1fr)}
+  .radio{grid-template-columns:minmax(0,1fr)}
+  .official-content-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .section-head{align-items:flex-start;flex-direction:column}
+  .section-head .more, .section-head .pill{white-space:normal}
+}
+@media(max-width:520px){
+  .wrap{width:calc(100% - 20px)}
+  .topnav a, .toplinks a, .nfm-social a, .share-row a, .share-row button{
+    flex:1 1 calc(50% - 8px);
+    min-width:0;
+    font-size:12px;
+    padding:9px 8px;
+  }
+  .official-content-grid, .news-grid, .simple-links, .grid, .schedule, .feature-list{
+    grid-template-columns:minmax(0,1fr);
+  }
+  .hero{padding:20px 16px}
+  .hero h1{font-size:clamp(30px,9vw,42px);line-height:1.35}
+  .hero p{font-size:14px;line-height:1.9}
+  .nfm-form-frame{height: min(76svh,760px);min-height:560px}
+  .ad-dialog{width:100%;height:90svh;max-height:90svh}
+  .ad-dialog-head{gap:10px;flex-wrap:wrap}
+  .ad-dialog-head strong{min-width:0;overflow-wrap:anywhere}
+}
+@media(max-width:360px){
+  .brand{font-size:22px}
+  .topnav a, .toplinks a, .nfm-social a{flex-basis:100%}
+}
