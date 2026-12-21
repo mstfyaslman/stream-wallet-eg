@@ -1,12 +1,98 @@
-/* MyMusic brand palette: deep blue + dark navy + yellow */
-:root{color-scheme:dark;--mm-navy:#07152f;--mm-blue:#12305d;--mm-yellow:#ffd52a;--mm-text:#ffffff}
-html,body{background:var(--mm-navy)!important;color:var(--mm-text)!important}
-body{background-image:radial-gradient(ellipse at 10% 0%,var(--mm-blue) 0,transparent 38%)!important}
-header,.top,nav,.panel,.card,.hero,.hero-main,.hero-side,.news-card,.feature,.nfm-contact-panel,.section,.notice,.privacy-note,.footer,footer{background-color:var(--mm-navy)!important;border-color:var(--mm-blue)!important;color:var(--mm-text)!important}
-.panel,.card,.hero-main,.hero-side,.news-card,.feature,.nfm-contact-panel{background-image:linear-gradient(145deg,var(--mm-blue),var(--mm-navy))!important}
-h1,h2,h3,h4,.brand,.eyebrow,.section-head h2,.section-title,.meta,.tag.active{color:var(--mm-yellow)!important}
-a,.more,.simple-link b{color:var(--mm-yellow)!important}
-button,.btn,.button,[role=button]{background:var(--mm-yellow)!important;color:var(--mm-navy)!important;border-color:var(--mm-yellow)!important}
-.btn.ghost,.btn.secondary{background:transparent!important;color:var(--mm-yellow)!important;border-color:var(--mm-blue)!important}
-input,select,textarea{background:var(--mm-navy)!important;color:var(--mm-text)!important;border-color:var(--mm-blue)!important}
-hr,.divider{border-color:var(--mm-blue)!important}
+/* MyMusic Egypt — shared visual theme
+   Visual-only stylesheet. Keep all page structure, links, content and behavior intact.
+   Approved palette: black, deep navy, dark blue, yellow, white and neutral gray only. */
+:root{
+  color-scheme:dark;
+  --mm-bg:#050508;
+  --mm-card:#07152F;
+  --mm-card-hover:#102B7A;
+  --mm-blue:#102B7A;
+  --mm-navy:#0A1633;
+  --mm-yellow:#FFD21F;
+  --mm-text:#FFFFFF;
+  --mm-muted:#AAB2C0;
+  --mm-border:rgba(255,210,31,.24);
+}
+html,body{background-color:var(--mm-bg)!important;color:var(--mm-text)!important}
+body{
+  background-image:radial-gradient(ellipse at 14% 0%,#0A1633 0,transparent 42%),
+    radial-gradient(ellipse at 88% 30%,#102B7A 0,var(--mm-bg) 72%)!important;
+  background-attachment:fixed;
+}
+header,.top,.mast,nav,.section,.panel,.card,.tile,.feature,.simple-link,
+.news-card,.side-story,.hero,.hero-main,.hero-side,.nogo-co-brand,
+.nfm-contact-panel,.official-content-card,.privacy-note,.notice,.slot,
+.radio,.dial,.schedule,.ad-dialog{
+  border-color:var(--mm-border)!important;
+  color:var(--mm-text)!important;
+}
+.panel,.card,.tile,.feature,.simple-link,.news-card,.side-story,.hero-main,
+.hero-side,.nogo-co-brand,.nfm-contact-panel,.official-content-card,
+.privacy-note,.notice,.slot,.radio,.dial,.schedule,.ad-dialog{
+  background-color:var(--mm-card)!important;
+  background-image:linear-gradient(145deg,var(--mm-card),var(--mm-bg))!important;
+}
+header,.top,.mast,nav{
+  background-color:rgba(5,5,8,.92)!important;
+  backdrop-filter:blur(10px);
+}
+h1,h2,h3,h4,.brand,.brand-lockup,.section-head h2,.section-title{
+  color:var(--mm-text)!important;
+}
+.eyebrow,.meta,.brand b,.brand-music,.station-mark,.nfm-wordmark b,
+.hero h1 span,.feature .ico,.freq{
+  color:var(--mm-yellow)!important;
+}
+a,.more,.news-body a,.footer a,.official-content-card a{
+  color:var(--mm-yellow)!important;
+}
+a:hover,.more:hover,.news-body a:hover,.footer a:hover{
+  color:var(--mm-text)!important;
+}
+p,small,time,.muted,.subtitle,.news-body p,.side-story p,.panel p,
+.feature p,.simple-link span,.footer{
+  color:var(--mm-muted)!important;
+}
+button,.btn,.button,a[class*="btn"],[role="button"],
+.filterbar button[aria-pressed="true"],.tabs button[aria-selected="true"]{
+  background:linear-gradient(135deg,var(--mm-blue),var(--mm-navy))!important;
+  color:var(--mm-text)!important;
+  border:1px solid var(--mm-yellow)!important;
+}
+button:hover,.btn:hover,.button:hover,a[class*="btn"]:hover,
+.filterbar button:hover,.tabs button:hover{
+  background:var(--mm-card-hover)!important;
+  border-color:var(--mm-yellow)!important;
+  box-shadow:0 0 14px rgba(255,210,31,.18)!important;
+}
+.btn.ghost,.btn.secondary,.share-row a,.share-row button,
+.topnav a,.tag,.pill,.chips span,.nfm-social a{
+  background:var(--mm-card)!important;
+  color:var(--mm-yellow)!important;
+  border:1px solid var(--mm-border)!important;
+}
+.badge,.tag.active,span[class*="badge"],span[class*="tag"]{
+  background:var(--mm-navy)!important;
+  color:var(--mm-yellow)!important;
+  border:1px solid var(--mm-yellow)!important;
+}
+input,select,textarea{
+  background:var(--mm-card)!important;
+  color:var(--mm-text)!important;
+  border:1px solid var(--mm-yellow)!important;
+}
+input::placeholder,textarea::placeholder{color:var(--mm-muted)!important}
+.cover,.cover.alt,.cover.music,.art{
+  background:radial-gradient(circle at 50% 35%,var(--mm-blue),var(--mm-card) 62%,var(--mm-bg))!important;
+  color:var(--mm-yellow)!important;
+}
+footer,.footer{
+  background-color:#050508!important;
+  border-color:var(--mm-border)!important;
+}
+.ad-modal,#mmvdModal{background:rgba(5,5,8,.92)!important}
+.ad-dialog,#mmvdModal .mmvd-window{
+  background:var(--mm-card)!important;
+  border-color:var(--mm-border)!important;
+}
+::selection{background:var(--mm-yellow)!important;color:var(--mm-bg)!important}
