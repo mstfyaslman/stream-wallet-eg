@@ -1,0 +1,50 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signed() { return request.auth != null; }
+    function mine(id) { return signed() && request.auth.uid == id; }
+    function now() { return request.resource.data.createdAt == request.time; }
+    function myName() { return get(/databases/$(database)/documents/users/$(request.auth.uid)).data.name; }
+    match /users/{uid} {
+      allow read: if signed();
+      allow create: if mine(uid) && request.resource.data.keys().hasOnly(['name','createdAt'])
+        && request.resource.data.name is string && request.resource.data.name.size() <= 40 && now();
+    }
+    match /channels/{id} {
+      allow read: if signed();
+      allow create: if mine(request.resource.data.uid) && request.resource.data.keys().hasOnly(['uid','name','createdAt'])
+        && request.resource.data.name is string && request.resource.data.name.size() <= 60 && now();
+      allow delete: if mine(resource.data.uid);
+    }
+    match /items/{id} {
+      allow read: if signed();
+      allow create: if mine(request.resource.data.uid)
+        && request.resource.data.keys().hasOnly(['uid','name','kind','channel','text','media','video','createdAt'])
+        && request.resource.data.name == myName() && request.resource.data.kind in ['post','reel','story']
+        && request.resource.data.text is string && request.resource.data.text.size() <= 2000
+        && request.resource.data.media is string && request.resource.data.video is bool && now()
+        && (request.resource.data.channel == ''
+          || get(/databases/$(database)/documents/channels/$(request.resource.data.channel)).data.uid == request.auth.uid);
+      allow delete: if mine(resource.data.uid);
+      match /likes/{uid} { allow read: if signed(); allow create, delete: if mine(uid); }
+      match /views/{uid} { allow read: if signed(); allow create: if mine(uid); }
+      match /comments/{c} {
+        allow read: if signed();
+        allow create: if mine(request.resource.data.uid) && request.resource.data.name == myName()
+          && request.resource.data.text is string && request.resource.data.text.size() <= 500 && now();
+      }
+    }
+    match /follows/{id} {
+      allow get: if signed() && id.split('_')[0] == request.auth.uid;
+      allow list: if signed();
+      allow create: if mine(request.resource.data.from) && id == request.auth.uid + '_' + request.resource.data.to;
+      allow delete: if mine(resource.data.from);
+    }
+    match /chats/{chat}/messages/{m} {
+      allow read: if signed() && request.auth.uid in chat.split('_');
+      allow create: if signed() && request.auth.uid in chat.split('_') && mine(request.resource.data.from)
+        && request.resource.data.text is string && request.resource.data.text.size() <= 1000 && now();
+    }
+    match /reports/{id} { allow create: if mine(request.resource.data.uid); }
+  }
+}
